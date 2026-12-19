@@ -64,5 +64,23 @@ json(path.join(out, "tapnova.server.json"), {
   api: { entry: "server.js", health: "/healthz", env: ["ADMIN_EMAIL", "ADMIN_PASSWORD_HASH"] },
   web: { dir: "web" },
 });
+// Tapnova takes a repository only when it holds a phone app; this one just says where the store is
+mkdirSync(path.join(out, "lib"));
+writeFileSync(
+  path.join(out, "pubspec.yaml"),
+  'name: magady\nenvironment:\n  sdk: ">=3.0.0 <4.0.0"\ndependencies:\n  flutter:\n    sdk: flutter\nflutter:\n  uses-material-design: true\n',
+);
+writeFileSync(
+  path.join(out, "lib", "main.dart"),
+  `import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(
+      home: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(body: Center(child: Text('المتجر يعمل كموقع: افتح رابط الموقع'))),
+      ),
+    ));
+`,
+);
 const all = globSync("**/*", { cwd: out, withFileTypes: true }).filter((f) => f.isFile());
 console.log(`${all.length} files in ${out}; external packages: ${Object.keys(externals).join(", ")}`);
