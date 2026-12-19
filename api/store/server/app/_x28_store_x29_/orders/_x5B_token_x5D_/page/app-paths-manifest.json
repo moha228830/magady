@@ -1,3 +1,0 @@
-{
-  "/(store)/orders/[token]/page": "app/(store)/orders/[token]/page.js"
-}

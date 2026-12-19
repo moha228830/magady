@@ -1,0 +1,15 @@
+module.exports=[81111,(a,b,c)=>{b.exports=a.x("node:stream",()=>require("node:stream"))},59155,a=>{"use strict";a.s(["M",0,(a,b)=>"on"===a.get(b),"n",0,(a,b)=>{let c=a.get(b);return"string"==typeof c?c.trim():""}])},2125,a=>{"use strict";let b=`code, kind, value, combines, min_fils, max_uses, uses, once, phone, ends_on::text AS ends_on, active, note, created_at,
+  COALESCE(ends_on < (now() AT TIME ZONE 'Asia/Dubai')::date, false) AS expired`;async function c(a,b){await a.query("UPDATE discounts SET uses = GREATEST(uses - 1, 0) WHERE code = $1",[b])}async function d(a,b){return(await a.query(`INSERT INTO discounts (code, kind, value, combines, min_fils, max_uses, once, phone, ends_on, note)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ON CONFLICT (code) DO NOTHING RETURNING code`,[b.code,b.kind,b.value,b.combines,b.min_fils,b.max_uses,b.once,b.phone,b.ends_on,b.note])).length>0}async function e(a,b,c){return(await a.query("UPDATE discounts SET active = $2 WHERE code = $1 RETURNING code",[b,c])).length>0}async function f(a,c){let[{n:d}]=await a.query("SELECT count(*)::int AS n FROM discounts");return{rows:await a.query(`SELECT ${b}, COALESCE(o.given, 0)::float8 AS given, COALESCE(o.sales, 0)::float8 AS sales
+     FROM discounts LEFT JOIN (
+       SELECT discount_code, sum(discount_fils) AS given, sum(subtotal_fils - discount_fils) AS sales
+       FROM orders WHERE discount_code IS NOT NULL AND status NOT IN ('cancelled','returned') GROUP BY discount_code
+     ) o ON o.discount_code = code
+     ORDER BY created_at DESC, code LIMIT 50 OFFSET $1`,[(c-1)*50]),total:d}}a.s(["i",0,50,"b",0,d,"C",0,f,"A",0,c,"D",0,e])},71676,a=>{"use strict";var b=a.i(11375);let c=globalThis;async function d(){return new Map((await (await (0,b.f)()).query(`SELECT handle, stock > reserved AS free, hidden, price_set, price_fils, compare_fils, r.rating, r.reviews
+     FROM products LEFT JOIN (
+       SELECT handle, avg(rating)::float8 AS rating, count(*)::int AS reviews
+       FROM reviews WHERE status = 'published' GROUP BY handle
+     ) r USING (handle)
+     WHERE stock IS NOT NULL OR price_set OR hidden OR r.reviews IS NOT NULL`)).map(a=>[a.handle,a]))}async function e(){(!c.svLive||Date.now()-c.svLive.at>1e4)&&(c.svLive={at:Date.now(),map:d()});try{return await c.svLive.map}catch(a){return console.error("live catalog:",a instanceof Error?a.message:"unknown"),new Map}}let f=a=>null==a?null:a/100;async function g(a){let b=await e();return b.size?a.filter(a=>!b.get(a.h)?.hidden).map(a=>{let c=b.get(a.h);return c?{...a,a:c.free??a.a,p:c.price_set?f(c.price_fils):a.p,c:c.price_set?f(c.compare_fils):a.c,r:c.rating??void 0,n:c.reviews??void 0}:a}):a}async function h(a){let b=(await e()).get(a.handle);return b?b.hidden?null:{...a,available:b.free??a.available,price:b.price_set?f(b.price_fils):a.price,compareAt:b.price_set?f(b.compare_fils):a.compareAt}:a}a.s(["U",0,function(){c.svLive=void 0},"Y",0,h,"o",0,g])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1tbfeteqi4dr-._.js.map

@@ -32,12 +32,36 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/admin/customers/[phone]",
+      "regex": "^/admin/customers/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPphone": "nxtPphone"
+      },
+      "namedRegex": "^/admin/customers/(?<nxtPphone>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/admin/orders/[number]",
       "regex": "^/admin/orders/([^/]+?)(?:/)?$",
       "routeKeys": {
         "nxtPnumber": "nxtPnumber"
       },
       "namedRegex": "^/admin/orders/(?<nxtPnumber>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/admin/orders/[number]/print",
+      "regex": "^/admin/orders/([^/]+?)/print(?:/)?$",
+      "routeKeys": {
+        "nxtPnumber": "nxtPnumber"
+      },
+      "namedRegex": "^/admin/orders/(?<nxtPnumber>[^/]+?)/print(?:/)?$"
+    },
+    {
+      "page": "/admin/products/[handle]",
+      "regex": "^/admin/products/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPhandle": "nxtPhandle"
+      },
+      "namedRegex": "^/admin/products/(?<nxtPhandle>[^/]+?)(?:/)?$"
     },
     {
       "page": "/blogs/news/[slug]",
@@ -123,10 +147,46 @@
       "namedRegex": "^/admin(?:/)?$"
     },
     {
+      "page": "/admin/activity",
+      "regex": "^/admin/activity(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/activity(?:/)?$"
+    },
+    {
+      "page": "/admin/customers",
+      "regex": "^/admin/customers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/customers(?:/)?$"
+    },
+    {
+      "page": "/admin/customers/export",
+      "regex": "^/admin/customers/export(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/customers/export(?:/)?$"
+    },
+    {
+      "page": "/admin/discounts",
+      "regex": "^/admin/discounts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/discounts(?:/)?$"
+    },
+    {
       "page": "/admin/login",
       "regex": "^/admin/login(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/login(?:/)?$"
+    },
+    {
+      "page": "/admin/orders",
+      "regex": "^/admin/orders(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/orders(?:/)?$"
+    },
+    {
+      "page": "/admin/orders/export",
+      "regex": "^/admin/orders/export(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/orders/export(?:/)?$"
     },
     {
       "page": "/admin/products",
@@ -139,6 +199,24 @@
       "regex": "^/admin/products/export(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/products/export(?:/)?$"
+    },
+    {
+      "page": "/admin/reports",
+      "regex": "^/admin/reports(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/reports(?:/)?$"
+    },
+    {
+      "page": "/admin/reports/export",
+      "regex": "^/admin/reports/export(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/reports/export(?:/)?$"
+    },
+    {
+      "page": "/admin/rescuers",
+      "regex": "^/admin/rescuers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/rescuers(?:/)?$"
     },
     {
       "page": "/admin/reviews",
@@ -157,6 +235,12 @@
       "regex": "^/api/cart(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/cart(?:/)?$"
+    },
+    {
+      "page": "/api/discount",
+      "regex": "^/api/discount(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/discount(?:/)?$"
     },
     {
       "page": "/api/orders",
@@ -187,6 +271,12 @@
       "regex": "^/favicon\\.ico(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/pages/animal-rescuers",
+      "regex": "^/pages/animal\\-rescuers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pages/animal\\-rescuers(?:/)?$"
     },
     {
       "page": "/search",

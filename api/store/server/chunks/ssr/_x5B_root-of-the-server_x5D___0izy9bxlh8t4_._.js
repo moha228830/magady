@@ -1,0 +1,10 @@
+module.exports=[81111,(a,b,c)=>{b.exports=a.x("node:stream",()=>require("node:stream"))},59155,a=>{"use strict";a.s(["M",0,(a,b)=>"on"===a.get(b),"n",0,(a,b)=>{let c=a.get(b);return"string"==typeof c?c.trim():""}])},78777,a=>{"use strict";var b=a.i(6366);a.s(["b",0,["أبوظبي","دبي","الشارقة","عجمان","أم القيوين","رأس الخيمة","الفجيرة"],"M",0,function(a){let c=(0,b.T)(a).replace(/[^\d]/g,"").match(/^(?:00971|971)?0?(5\d{8})$/);return c?`+971${c[1]}`:null}])},2125,a=>{"use strict";let b=`code, kind, value, combines, min_fils, max_uses, uses, once, phone, ends_on::text AS ends_on, active, note, created_at,
+  COALESCE(ends_on < (now() AT TIME ZONE 'Asia/Dubai')::date, false) AS expired`;async function c(a,b){await a.query("UPDATE discounts SET uses = GREATEST(uses - 1, 0) WHERE code = $1",[b])}async function d(a,b){return(await a.query(`INSERT INTO discounts (code, kind, value, combines, min_fils, max_uses, once, phone, ends_on, note)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ON CONFLICT (code) DO NOTHING RETURNING code`,[b.code,b.kind,b.value,b.combines,b.min_fils,b.max_uses,b.once,b.phone,b.ends_on,b.note])).length>0}async function e(a,b,c){return(await a.query("UPDATE discounts SET active = $2 WHERE code = $1 RETURNING code",[b,c])).length>0}async function f(a,c){let[{n:d}]=await a.query("SELECT count(*)::int AS n FROM discounts");return{rows:await a.query(`SELECT ${b}, COALESCE(o.given, 0)::float8 AS given, COALESCE(o.sales, 0)::float8 AS sales
+     FROM discounts LEFT JOIN (
+       SELECT discount_code, sum(discount_fils) AS given, sum(subtotal_fils - discount_fils) AS sales
+       FROM orders WHERE discount_code IS NOT NULL AND status NOT IN ('cancelled','returned') GROUP BY discount_code
+     ) o ON o.discount_code = code
+     ORDER BY created_at DESC, code LIMIT 50 OFFSET $1`,[(c-1)*50]),total:d}}a.s(["i",0,50,"b",0,d,"C",0,f,"A",0,c,"D",0,e])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0izy9bxlh8t4_._.js.map

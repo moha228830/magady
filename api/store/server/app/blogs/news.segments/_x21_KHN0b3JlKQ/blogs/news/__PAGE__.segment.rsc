@@ -2,10 +2,10 @@
 4:"/api/_next/static/chunks/3qfy96eoyh-ek.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-d:"/api/_next/static/chunks/1bas-oxi-rrf2.js"
-e:"/api/_next/static/chunks/3cuy-7she2kg_.js"
-f:"/api/_next/static/chunks/17s2o9fdmtpdj.js"
-10:"/api/_next/static/chunks/2ibcm2lbv9-vh.js"
+d:"/api/_next/static/chunks/3lzmx142ha3ll.js"
+e:"/api/_next/static/chunks/08z4r5ky8zk0j.js"
+f:"/api/_next/static/chunks/251x-whxk2cja.js"
+10:"/api/_next/static/chunks/3_w76cy4k112h.js"
 11:I[22016,["$4","$d","$e","$f","$10"],""]
 12:I[5500,["$4","$d","$e","$f","$10"],"Image"]
 1c:"ViewportBoundary"
@@ -21,7 +21,7 @@ c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$"
 a:[["children",{"s":"news","h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
 2:[["children",{"s":"blogs","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":"(store)","c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f7a3e"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"المقالات | شوبيفيت"}],["$","meta","1",{"name":"description","content":"شوبيفيت متخصص في بيع الأدوية البيطرية والمستلزمات والمطهرات ومبيدات الحشرات لكل الحيوانات من خيول، إبل،أبقار، أغنام، طيور، صقور، حمام، عصافير، دواجن، كلاب وقطط"}],["$","link","2",{"rel":"icon","href":"/api/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"a":"$@23","u":"$@24","b":"C9kDM4C6gxiBCXOwdFo0p"}
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f7a3e"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"المقالات | شوبيفيت"}],["$","meta","1",{"name":"description","content":"شوبيفيت متخصص في بيع الأدوية البيطرية والمستلزمات والمطهرات ومبيدات الحشرات لكل الحيوانات من خيول، إبل،أبقار، أغنام، طيور، صقور، حمام، عصافير، دواجن، كلاب وقطط"}],["$","link","2",{"rel":"icon","href":"/api/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"a":"$@23","u":"$@24","b":"Iy59-gFR2g6Sj6o62Onw6"}
 25:I[97367,["$4"],"OutletBoundary"]
 13:["$","$L12",null,{"src":"/sites/shopivet/blog/ilium-dermotic-ear-skin-suspension-20ml-844133.jpg","alt":"","width":400,"height":400}]
 14:["$","h2",null,{"children":"علاج فطريات والتهابات الجلد عند الكلاب: كيف تختار"}]
@@ -29,7 +29,7 @@ a:[["children",{"s":"news","h":96,"d":{"r":["$","$3","c",{"children":[null,["$",
 16:["$","p",null,{"children":"حكة وتساقط شعر وبقع حمراء عند كلبك؟ دليل مختصر لاختيار علاج فطريات والتهابات الجلد عند الكلاب: كريم، معلق موضعي، أقراص أو مكمل مناعة، مع منتجات متوفرة للطلب."}]
 17:["$","article","best-cat-dewormer-guide",{"children":[["$","$L11",null,{"href":"/blogs/news/best-cat-dewormer-guide","children":[["$","$L12",null,{"src":"/sites/shopivet/blog/caniverm-forte-tablets-07-g-per-10-kg-552150.jpg","alt":"","width":400,"height":400}],["$","h2",null,{"children":"أفضل علاج ديدان للقطط: الأنواع وكيف تختار"}]]}],["$","small",null,{"children":"5 ديسمبر 2026"}],["$","p",null,{"children":"تبحث عن أفضل علاج ديدان للقطط؟ دليل مختصر يشرح الفرق بين الأقراص والشراب، وكيف تختار حسب عمر قطتك ووزنها، مع منتجات متوفرة للطلب."}]]}]
 18:["$","article","sheep-goat-dewormer-guide",{"children":[["$","$L11",null,{"href":"/blogs/news/sheep-goat-dewormer-guide","children":[["$","$L12",null,{"src":"/sites/shopivet/blog/f806ca7c-b3b2-4935-9ad4-419f8c0ea3f3-Background_Removed.png","alt":"","width":400,"height":400}],["$","h2",null,{"children":"علاج الديدان في الأغنام والماعز: دليل اختيار مضاد الديدان"}]]}],["$","small",null,{"children":"30 نوفمبر 2026"}],["$","p",null,{"children":"هزال وإسهال وفقر دم في قطيعك؟ دليل طبيب بيطري لعلاج الديدان في الأغنام والماعز: العلامات، أنواع مضادات الديدان، الجرعة حسب النشرة وفترة السحب."}]]}]
-19:["$","script","script-0",{"src":"/api/_next/static/chunks/2ibcm2lbv9-vh.js","async":true}]
+19:["$","script","script-0",{"src":"/api/_next/static/chunks/3_w76cy4k112h.js","async":true}]
 1a:["$","$L25",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
 24:true
 9:300

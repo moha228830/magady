@@ -36,6 +36,10 @@
       "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
       "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
     ],
+    "[project]/src/app/(store)/pages/animal-rescuers/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
     "[project]/src/app/(store)/policies/[slug]/page": [
       "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
       "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
@@ -52,7 +56,31 @@
       "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
       "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
     ],
+    "[project]/src/app/admin/(panel)/activity/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
+    "[project]/src/app/admin/(panel)/customers/[phone]/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
+    "[project]/src/app/admin/(panel)/customers/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
+    "[project]/src/app/admin/(panel)/discounts/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
     "[project]/src/app/admin/(panel)/orders/[number]/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
+    "[project]/src/app/admin/(panel)/orders/[number]/print/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
+    "[project]/src/app/admin/(panel)/orders/page": [
       "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
       "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
     ],
@@ -60,7 +88,19 @@
       "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
       "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
     ],
+    "[project]/src/app/admin/(panel)/products/[handle]/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
     "[project]/src/app/admin/(panel)/products/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
+    "[project]/src/app/admin/(panel)/reports/page": [
+      "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
+      "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
+    ],
+    "[project]/src/app/admin/(panel)/rescuers/page": [
       "static/media/4fb4363ca5982ca4-s.p.40_3w74kn95bo.woff2",
       "static/media/f9a7f4f17784fbaa-s.p.08tn9snzkmifr.woff2"
     ],

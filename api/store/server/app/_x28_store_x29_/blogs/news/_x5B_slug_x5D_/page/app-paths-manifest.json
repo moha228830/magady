@@ -1,3 +1,0 @@
-{
-  "/(store)/blogs/news/[slug]/page": "app/(store)/blogs/news/[slug]/page.js"
-}
