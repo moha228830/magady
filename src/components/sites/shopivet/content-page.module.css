@@ -1,0 +1,234 @@
+/* articles, policies, guides and reviews */
+.text {
+  max-width: 860px;
+  margin-bottom: 60px;
+  color: #26332b;
+  font-size: 16px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.text p {
+  margin: 0 0 16px;
+}
+.text h2,
+.text h3 {
+  margin: 28px 0 10px;
+  color: #10291c;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.text h3 {
+  font-size: 17px;
+}
+.text a {
+  color: #0f7a3e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text ul,
+.text ol {
+  margin: 0 0 16px;
+  padding-inline-start: 22px;
+  list-style: revert;
+}
+.text small {
+  color: #56645c;
+}
+.text img {
+  max-width: 100%;
+  height: auto;
+}
+.text table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.text td,
+.text th {
+  padding: 8px 12px;
+  border: 1px solid #e3ebe6;
+  text-align: start;
+}
+.text details {
+  border-bottom: 1px solid #e3ebe6;
+}
+.text summary {
+  padding: 14px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.text .whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: #0f7a3e;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.whatsapp svg {
+  width: 20px;
+  height: 20px;
+}
+.guideText {
+  margin-top: -20px;
+  margin-bottom: 30px;
+  color: #56645c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.articles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  margin-bottom: 60px;
+}
+.articles img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background: #f5f8f6;
+  object-fit: contain;
+}
+.articles h2 {
+  margin: 12px 0 4px;
+  color: #10291c;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.articles small,
+.articles p {
+  margin: 0;
+  color: #56645c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+@media (min-width: 768px) {
+  .articles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1150px) {
+  .articles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stars,
+.pick {
+  display: inline-flex;
+  color: #01a652;
+}
+.stars svg {
+  width: 16px;
+  height: 16px;
+}
+.reviews {
+  margin-bottom: 40px;
+}
+.reviews h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.reviews h2 span,
+.reviews small {
+  color: #56645c;
+  font-size: 13px;
+  font-weight: 400;
+}
+.reviews ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reviews li {
+  padding: 14px 16px;
+  border: 1px solid #e3ebe6;
+  border-radius: 12px;
+}
+.reviews p {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.reviewForm {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e3ebe6;
+}
+.reviewForm fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.reviewForm legend {
+  font-size: 14px;
+  font-weight: 700;
+}
+.pick label {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: #c9d3cd;
+  cursor: pointer;
+}
+.pick .on {
+  color: #01a652;
+}
+.pick input {
+  position: absolute;
+  opacity: 0;
+}
+.pick label:focus-within {
+  outline: 2px solid #0f7a3e;
+  border-radius: 8px;
+}
+.pick svg {
+  width: 26px;
+  height: 26px;
+}
+.reviewForm textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c9d3cd;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+}
+.reviewForm button {
+  min-height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #0f7a3e;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reviewForm button:disabled {
+  opacity: 0.6;
+}
+.reviewForm [role="alert"] {
+  margin: 0;
+  color: #b3261e;
+  font-size: 13px;
+}

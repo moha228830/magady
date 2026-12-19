@@ -1,0 +1,51 @@
+# The whole store on one server: database, site, and automatic HTTPS. Steps: docs/commerce/deploy.md
+name: shopivet
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shopivet
+      POSTGRES_DB: shopivet
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopivet -d shopivet"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    image: shopivet-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NEXT_TELEMETRY_DISABLED: 1
+      SITE_URL: https://${DOMAIN}
+      DATABASE_URL: postgres://shopivet:${POSTGRES_PASSWORD}@db:5432/shopivet
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?run npm run admin:password and copy it to .env}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?run npm run admin:password and copy it to .env}
+    healthcheck:
+      # the slim image has neither wget nor curl
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    command: caddy reverse-proxy --from ${DOMAIN:?set it in .env} --to app:3000
+    ports: ["80:80", "443:443"]
+    volumes:
+      - certs:/data
+
+volumes:
+  db:
+  certs:

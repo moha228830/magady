@@ -1,0 +1,73 @@
+import webpush from "web-push";
+import type { Db } from "./db.ts";
+
+/** Who the browsers' push services may contact about these messages: the store's public address. */
+const CONTACT = "mailto:info@shopivet.com";
+
+export interface PushTarget {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
+}
+
+async function vapidKeys(db: Db) {
+  const fresh = webpush.generateVAPIDKeys();
+  // the first caller's keys stay; everyone reads back what was saved
+  await db.query("UPDATE settings SET vapid_public = $1, vapid_private = $2 WHERE vapid_public IS NULL", [
+    fresh.publicKey,
+    fresh.privateKey,
+  ]);
+  const [k] = await db.query<{ publicKey: string; privateKey: string }>(
+    `SELECT vapid_public AS "publicKey", vapid_private AS "privateKey" FROM settings`,
+  );
+  return k;
+}
+
+export const pushPublicKey = async (db: Db) => (await vapidKeys(db)).publicKey;
+
+/** Checks what the browser sent before it is stored and later contacted. */
+export function parsePushTarget(raw: string): PushTarget | null {
+  try {
+    const t = JSON.parse(raw) as PushTarget;
+    const url = new URL(t.endpoint);
+    const ok =
+      url.protocol === "https:" && !url.port && t.endpoint.length < 1000 &&
+      /^[\w-]{80,100}=*$/.test(t.keys.p256dh) && /^[\w-]{16,40}=*$/.test(t.keys.auth);
+    return ok ? { endpoint: t.endpoint, keys: { p256dh: t.keys.p256dh, auth: t.keys.auth } } : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function addPushTarget(db: Db, t: PushTarget) {
+  await db.query(
+    `INSERT INTO push_subscriptions (endpoint, p256dh, auth) VALUES ($1, $2, $3)
+     ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth`,
+    [t.endpoint, t.keys.p256dh, t.keys.auth],
+  );
+}
+export async function removePushTarget(db: Db, endpoint: string) {
+  await db.query("DELETE FROM push_subscriptions WHERE endpoint = $1", [endpoint]);
+}
+
+type Send = (target: PushTarget, payload: string, options: webpush.RequestOptions) => Promise<unknown>;
+
+/** Tells every registered device. Carries the order number only, no customer data. Returns how many got it. */
+export async function notifyNewOrder(db: Db, number: string, send: Send = webpush.sendNotification): Promise<number> {
+  const rows = await db.query<{ endpoint: string; p256dh: string; auth: string }>("SELECT endpoint, p256dh, auth FROM push_subscriptions");
+  if (!rows.length) return 0;
+  const options = { vapidDetails: { subject: CONTACT, ...(await vapidKeys(db)) }, TTL: 24 * 3600, timeout: 10_000 };
+  const sent = await Promise.all(
+    rows.map(async (r) => {
+      try {
+        await send({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, JSON.stringify({ number }), options);
+        return true;
+      } catch (e) {
+        const code = (e as { statusCode?: number }).statusCode;
+        if (code === 404 || code === 410) await removePushTarget(db, r.endpoint); // the device unsubscribed
+        else console.error("push failed:", code ?? "network");
+        return false;
+      }
+    }),
+  );
+  return sent.filter(Boolean).length;
+}

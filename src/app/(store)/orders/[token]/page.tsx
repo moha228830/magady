@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { WhatsAppIcon } from "@/components/sites/shopivet/icons";
+import { PageHeading } from "@/components/sites/shopivet/Listing";
+import { ReviewForm } from "@/components/sites/shopivet/ReviewForm";
+import { OrderLines } from "@/components/sites/shopivet/OrderLines";
+import s from "@/components/sites/shopivet/cart.module.css";
+import { formatPrice } from "@/lib/catalog";
+import { STATUS_LABELS } from "@/lib/order-status";
+import { getDb } from "@/server/db";
+import { getOrderByToken } from "@/server/orders";
+import { reviewedHandles } from "@/server/reviews";
+
+// the address is the only key to the order, so it must not leak to search engines or other sites
+export const metadata: Metadata = { title: "طلبك", robots: { index: false }, referrer: "no-referrer" };
+
+const WA_NUMBER = "971502907064";
+const fils = (n: number) => formatPrice(n / 100);
+
+export default async function OrderPage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
+  const o = await getOrderByToken(await getDb(), token);
+  if (!o) notFound();
+  const done = o.status === "delivered" ? await reviewedHandles(await getDb(), token) : [];
+  const toReview = o.status === "delivered" ? o.items.filter((i) => !done.includes(i.handle)) : [];
+
+  const message = [
+    `مرحباً شوبيفيت، طلبي رقم ${o.number}`,
+    ...o.items.map((i) => `- ${i.title} × ${i.qty}`),
+    `المجموع الفرعي: ${fils(o.subtotal_fils)}`,
+  ].join("\n");
+
+  return (
+    <>
+      <PageHeading title={`طلب رقم ${o.number}`} crumbs={[{ title: `طلب رقم ${o.number}` }]} />
+      <div className={`sv-container ${s.page}`}>
+        <section className={s.receipt}>
+          <h2>{o.status === "pending" ? "استلمنا طلبك، شكراً لك" : `حالة الطلب: ${STATUS_LABELS[o.status]}`}</h2>
+          {o.status === "pending" && (
+            <p>سيتواصل معك فريق شوبيفيت لتأكيد الطلب ورسوم الشحن. احفظ رابط هذه الصفحة لمتابعة حالة الطلب.</p>
+          )}
+          <dl>
+            <dt>الحالة</dt>
+            <dd>{STATUS_LABELS[o.status]}</dd>
+            <dt>الدفع</dt>
+            <dd>الدفع عند الاستلام</dd>
+            <dt>الاسم</dt>
+            <dd>{o.name}</dd>
+            <dt>الجوال</dt>
+            <dd>
+              <bdi dir="ltr">{o.phone}</bdi>
+            </dd>
+            <dt>العنوان</dt>
+            <dd>
+              {o.emirate}، {o.address}
+            </dd>
+            {o.notes && (
+              <>
+                <dt>ملاحظات</dt>
+                <dd>{o.notes}</dd>
+              </>
+            )}
+          </dl>
+          <a
+            href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={s.primary}
+          >
+            <WhatsAppIcon />
+            تواصل معنا بخصوص الطلب
+          </a>
+          <Link href="/" className={s.secondary}>
+            متابعة التسوق
+          </Link>
+          {toReview.length > 0 && (
+            <div>
+              <h2>قيّم مشترياتك</h2>
+              <p>يظهر تقييمك مع اسمك الأول في صفحة المنتج بعد مراجعته.</p>
+              {toReview.map((i) => (
+                <ReviewForm key={i.handle} token={token} handle={i.handle} title={i.title} />
+              ))}
+            </div>
+          )}
+          {done.length > 0 && <p>شكراً، وصلنا تقييمك.</p>}
+        </section>
+        <aside className={s.summary} aria-label="ملخص الطلب">
+          <h2>المنتجات</h2>
+          <OrderLines
+            lines={o.items.map((i) => ({
+              id: i.handle,
+              title: i.title,
+              image: i.image,
+              qty: i.qty,
+              total: fils(i.unit_fils * i.qty),
+            }))}
+          />
+          <div className={s.totalRow}>
+            <span>الشحن</span>
+            <span>{o.shipping_fils == null ? "يُحدَّد عند التأكيد" : fils(o.shipping_fils)}</span>
+          </div>
+          <div className={`${s.totalRow} ${s.grand}`}>
+            <span>{o.shipping_fils == null ? "المجموع الفرعي" : "الإجمالي"}</span>
+            <strong>{fils(o.subtotal_fils + (o.shipping_fils ?? 0))}</strong>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}

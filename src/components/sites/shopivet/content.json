@@ -1,0 +1,2761 @@
+{
+ "header": {
+  "logo": "/sites/shopivet/brand/shopivet-logo-transparent.png",
+  "flag": "/sites/shopivet/brand/united-kingdom.png",
+  "animals": [
+   {
+    "title": "خيول",
+    "href": "/collections/equine",
+    "children": [
+     {
+      "title": "أدوية الخيول",
+      "href": "/collections/horse-medicines",
+      "children": [
+       {
+        "title": "مشاكل الحافر",
+        "href": "/collections/horse-hoof-problems"
+       },
+       {
+        "title": "مشاكل الحساسية",
+        "href": "/collections/horse-allergy"
+       },
+       {
+        "title": "مشاكل المفاصل",
+        "href": "/collections/horse-joint-problems"
+       },
+       {
+        "title": "طفيليات الدم",
+        "href": "/collections/horse-blood-parasites"
+       },
+       {
+        "title": "مشاكل الأذن",
+        "href": "/collections/horse-ear-problems"
+       },
+       {
+        "title": "مشاكل العيون",
+        "href": "/collections/horse-eye-problems"
+       },
+       {
+        "title": "إجهاد العضلات",
+        "href": "/collections/horse-muscle-fatigue"
+       },
+       {
+        "title": "منتجات الطاقة",
+        "href": "/collections/horse-energy"
+       },
+       {
+        "title": "مشاكل الكبد",
+        "href": "/collections/horse-liver-problems"
+       },
+       {
+        "title": "مشاكل الكلية",
+        "href": "/collections/horse-kidney-problems"
+       },
+       {
+        "title": "المشاكل المعوية",
+        "href": "/collections/horse-intestinal-problems"
+       },
+       {
+        "title": "مشاكل الهضم",
+        "href": "/collections/horse-digestive-problems"
+       },
+       {
+        "title": "الكوكسيديا",
+        "href": "/collections/horse-coccidiosis"
+       },
+       {
+        "title": "مضادات الالتهاب",
+        "href": "/collections/horse-anti-inflammatory"
+       },
+       {
+        "title": "المشاكل الجلدية",
+        "href": "/collections/horse-skin-problems"
+       },
+       {
+        "title": "معالجة الجروح",
+        "href": "/collections/horse-wound-care"
+       },
+       {
+        "title": "طفيليات خارجية",
+        "href": "/collections/horse-external-parasites"
+       },
+       {
+        "title": "طفيليات داخلية",
+        "href": "/collections/horse-internal-parasites"
+       },
+       {
+        "title": "مكافحة الحشرات",
+        "href": "/collections/horse-insect-control"
+       },
+       {
+        "title": "المشاكل التناسلية",
+        "href": "/collections/horse-reproductive-problems"
+       },
+       {
+        "title": "المشاكل التنفسية",
+        "href": "/collections/horse-respiratory-problems"
+       }
+      ]
+     },
+     {
+      "title": "فيتامينات وأملاح خيول",
+      "href": "/collections/vitamins-and-salts-for-horses"
+     },
+     {
+      "title": "طعام الخيول",
+      "href": "/collections/horse-food"
+     },
+     {
+      "title": "شامبو وجيل خيول",
+      "href": "/collections/shampoo-and-gel-for-horse"
+     },
+     {
+      "title": "المطهرات",
+      "href": "/collections/horse-disinfectants"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "إبل",
+    "href": "/collections/camel",
+    "children": [
+     {
+      "title": "أدوية إبل",
+      "href": "/collections/camel-medicines",
+      "children": [
+       {
+        "title": "مشاكل العيون",
+        "href": "/collections/camel-eye-problems"
+       },
+       {
+        "title": "طفيليات الدم",
+        "href": "/collections/camel-blood-parasites"
+       },
+       {
+        "title": "مشاكل المفاصل",
+        "href": "/collections/camel-joint-problems"
+       },
+       {
+        "title": "إجهاد العضلات",
+        "href": "/collections/camel-muscle-fatigue"
+       },
+       {
+        "title": "منتجات الطاقة",
+        "href": "/collections/camel-energy"
+       },
+       {
+        "title": "مشاكل الكبد",
+        "href": "/collections/camel-liver-problems"
+       },
+       {
+        "title": "مشاكل الكلية",
+        "href": "/collections/camel-kidney-problems"
+       },
+       {
+        "title": "المشاكل المعوية",
+        "href": "/collections/camel-intestinal-problems"
+       },
+       {
+        "title": "مشاكل الهضم",
+        "href": "/collections/camel-digestive-problems"
+       },
+       {
+        "title": "الكوكسيديا",
+        "href": "/collections/camel-coccidiosis"
+       },
+       {
+        "title": "مضادات الالتهاب",
+        "href": "/collections/camel-anti-inflammatory"
+       },
+       {
+        "title": "المشاكل الجلدية",
+        "href": "/collections/camel-skin-problems"
+       },
+       {
+        "title": "مشاكل الحساسية",
+        "href": "/collections/camel-allergy"
+       },
+       {
+        "title": "معالجة الجروح",
+        "href": "/collections/camel-wound-care"
+       },
+       {
+        "title": "طفيليات خارجية",
+        "href": "/collections/camel-external-parasites"
+       },
+       {
+        "title": "طفيليات داخلية",
+        "href": "/collections/camel-internal-parasites"
+       },
+       {
+        "title": "مكافحة الحشرات",
+        "href": "/collections/camel-insect-control"
+       },
+       {
+        "title": "المشاكل التناسلية",
+        "href": "/collections/camel-reproductive-problems"
+       },
+       {
+        "title": "المشاكل التنفسية",
+        "href": "/collections/camel-respiratory-problems"
+       }
+      ]
+     },
+     {
+      "title": "فيتامينات وأملاح إبل",
+      "href": "/collections/vitamins-and-salts-for-camels"
+     },
+     {
+      "title": "شامبو وجيل إبل",
+      "href": "/collections/shampoo-and-gel-for-camel"
+     },
+     {
+      "title": "مستلزمات العناية بالإبل",
+      "href": "/collections/camel-care-tools"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "صقور",
+    "href": "/collections/falcon",
+    "children": [
+     {
+      "title": "أدوية الصقور",
+      "href": "/collections/falcon-medicines",
+      "children": [
+       {
+        "title": "مشاكل العيون",
+        "href": "/collections/falcon-eye-problems"
+       },
+       {
+        "title": "المشاكل التنفسية",
+        "href": "/collections/falcon-respiratory-problems"
+       },
+       {
+        "title": "المشاكل الجلدية",
+        "href": "/collections/falcon-skin-problems"
+       },
+       {
+        "title": "المشاكل المعوية",
+        "href": "/collections/falcon-intestinal-problems"
+       },
+       {
+        "title": "مشاكل الكبد",
+        "href": "/collections/falcon-liver-problems"
+       },
+       {
+        "title": "مشاكل الكلية",
+        "href": "/collections/falcon-kidney-problems"
+       },
+       {
+        "title": "مشاكل الهضم",
+        "href": "/collections/falcon-digestive-problems"
+       },
+       {
+        "title": "الكوكسيديا",
+        "href": "/collections/falcon-coccidiosis"
+       },
+       {
+        "title": "طفيليات خارجية",
+        "href": "/collections/falcon-external-parasites"
+       },
+       {
+        "title": "طفيليات داخلية",
+        "href": "/collections/falcon-internal-parasites"
+       },
+       {
+        "title": "مكافحة الحشرات",
+        "href": "/collections/falcon-insect-control"
+       },
+       {
+        "title": "معالجة الجروح",
+        "href": "/collections/falcon-wound-care"
+       },
+       {
+        "title": "إجهاد العضلات",
+        "href": "/collections/falcon-muscle-fatigue"
+       },
+       {
+        "title": "مضادات الالتهاب",
+        "href": "/collections/falcon-anti-inflammatory"
+       },
+       {
+        "title": "منتجات الطاقة",
+        "href": "/collections/falcon-energy"
+       },
+       {
+        "title": "المشاكل التناسلية",
+        "href": "/collections/falcon-reproductive-problems"
+       }
+      ]
+     },
+     {
+      "title": "فيتامينات وأملاح صقور",
+      "href": "/collections/vitamins-and-salts-for-falcons"
+     },
+     {
+      "title": "المطهرات",
+      "href": "/collections/falcon-disinfectants"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "حمام",
+    "href": "/collections/pigeon",
+    "children": [
+     {
+      "title": "أدوية حمام",
+      "href": "/collections/pigeon-medicines",
+      "children": [
+       {
+        "title": "مشاكل العيون",
+        "href": "/collections/pigeon-eye-problems"
+       },
+       {
+        "title": "المشاكل التنفسية",
+        "href": "/collections/pigeon-respiratory-problems"
+       },
+       {
+        "title": "المشاكل الجلدية",
+        "href": "/collections/pigeon-skin-problems"
+       },
+       {
+        "title": "المشاكل المعوية",
+        "href": "/collections/pigeon-intestinal-problems"
+       },
+       {
+        "title": "مشاكل الكبد",
+        "href": "/collections/pigeon-liver-problems"
+       },
+       {
+        "title": "مشاكل الكلية",
+        "href": "/collections/pigeon-kidney-problems"
+       },
+       {
+        "title": "مشاكل الهضم",
+        "href": "/collections/pigeon-digestive-problems"
+       },
+       {
+        "title": "الكوكسيديا",
+        "href": "/collections/pigeon-coccidiosis"
+       },
+       {
+        "title": "طفيليات خارجية",
+        "href": "/collections/pigeon-external-parasites"
+       },
+       {
+        "title": "طفيليات داخلية",
+        "href": "/collections/pigeon-internal-parasites"
+       },
+       {
+        "title": "مكافحة الحشرات",
+        "href": "/collections/pigeon-insect-control"
+       }
+      ]
+     },
+     {
+      "title": "فيتامينات وأملاح حمام",
+      "href": "/collections/vitamins-and-salts-for-pigeons"
+     },
+     {
+      "title": "شامبو حمام",
+      "href": "/collections/pigeon-shampoo"
+     },
+     {
+      "title": "المطهرات",
+      "href": "/collections/pigeon-disinfectants"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "طيور",
+    "href": "/collections/bird",
+    "children": [
+     {
+      "title": "أدوية طيور",
+      "href": "/collections/bird-medicines"
+     },
+     {
+      "title": "فيتامينات وأملاح طيور",
+      "href": "/collections/vitamins-and-salts-for-birds"
+     },
+     {
+      "title": "مطهرات",
+      "href": "/collections/bird-disinfectants"
+     },
+     {
+      "title": "رذاذ ضد البراغيث والقراد",
+      "href": "/collections/bird-flea-tick-spray"
+     },
+     {
+      "title": "طعام جاف طيور",
+      "href": "/collections/dry-food-for-bird"
+     },
+     {
+      "title": "الغذاء التكميلي للطيور",
+      "href": "/collections/bird-complementary-food"
+     },
+     {
+      "title": "أغذية أخرى للطيور",
+      "href": "/collections/other-bird-foods"
+     },
+     {
+      "title": "ألعاب طيور",
+      "href": "/collections/bird-toys"
+     },
+     {
+      "title": "شامبو وجيل طيور",
+      "href": "/collections/shampoo-and-gel-for-birds"
+     },
+     {
+      "title": "قفص الطيور والحامل",
+      "href": "/collections/bird-cage-stand"
+     },
+     {
+      "title": "مستلزمات طيور",
+      "href": "/collections/bird-accessories",
+      "children": [
+       {
+        "title": "أوعية الطيور",
+        "href": "/collections/bird-bowls-feeders"
+       },
+       {
+        "title": "مستلزمات العش والتكاثر",
+        "href": "/collections/bird-nests-breeding-supplies"
+       },
+       {
+        "title": "مقاود وأحزمة الطيور",
+        "href": "/collections/bird-leashes-harness"
+       },
+       {
+        "title": "ماسحات الشرائح الدقيقة",
+        "href": "/collections/bird-microchip-scanners"
+       },
+       {
+        "title": "نظام إضاءة الطيور",
+        "href": "/collections/bird-light-system"
+       }
+      ]
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "قطط",
+    "href": "/collections/cat",
+    "children": [
+     {
+      "title": "أدوية قطط",
+      "href": "/collections/cat-medications",
+      "children": [
+       {
+        "title": "مهدئات للقطط",
+        "href": "/collections/cat-calming"
+       },
+       {
+        "title": "مشاكل الأذن",
+        "href": "/collections/cat-ear-problems"
+       },
+       {
+        "title": "مشاكل العيون",
+        "href": "/collections/cat-eye-problems"
+       },
+       {
+        "title": "المشاكل الجلدية",
+        "href": "/collections/cat-skin-problems"
+       },
+       {
+        "title": "معالجة الجروح",
+        "href": "/collections/cat-wound-care"
+       },
+       {
+        "title": "طفيليات خارجية",
+        "href": "/collections/cat-external-parasites"
+       },
+       {
+        "title": "طفيليات داخلية",
+        "href": "/collections/cat-internal-parasites"
+       }
+      ]
+     },
+     {
+      "title": "رعاية صحة القطط ونظافتها",
+      "href": "/collections/%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%B5%D8%AD%D8%A9-%D8%A7%D9%84%D9%82%D8%B7%D8%B7-%D9%88%D9%86%D8%B8%D8%A7%D9%81%D8%AA%D9%87%D8%A7",
+      "children": [
+       {
+        "title": "فيتامينات وأملاح قطط",
+        "href": "/collections/vitamins-and-salts-for-cats"
+       },
+       {
+        "title": "مطهرات",
+        "href": "/collections/cat-disinfectants"
+       },
+       {
+        "title": "رذاذ ضد البراغيث والقراد",
+        "href": "/collections/cat-flea-tick-spray"
+       },
+       {
+        "title": "مناديل القطط",
+        "href": "/collections/cat-wipes"
+       },
+       {
+        "title": "مزيلات الروائح والمنظفات",
+        "href": "/collections/cat-deodorizers-cleaners"
+       },
+       {
+        "title": "ملابس نظافة القطط",
+        "href": "/collections/cat-hygiene-clothes"
+       },
+       {
+        "title": "قفازات القطط",
+        "href": "/collections/cat-gloves"
+       }
+      ]
+     },
+     {
+      "title": "طعام ومكافآت للقطط",
+      "href": "/collections/%D8%B7%D8%B9%D8%A7%D9%85-%D9%88%D9%85%D9%83%D8%A7%D9%81%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%B7%D8%B7",
+      "children": [
+       {
+        "title": "طعام جاف قطط",
+        "href": "/collections/dry-food-for-cats"
+       },
+       {
+        "title": "طعام رطب قطط",
+        "href": "/collections/%D8%B7%D8%B9%D8%A7%D9%85-%D8%B1%D8%B7%D8%A8-%D9%82%D8%B7%D8%B7"
+       },
+       {
+        "title": "حليب قطط",
+        "href": "/collections/milk-for-cats"
+       },
+       {
+        "title": "طعام مكمل للقطط",
+        "href": "/collections/cat-supplementary-food"
+       },
+       {
+        "title": "طعام بيطري للقطط",
+        "href": "/collections/cat-veterinary-food"
+       },
+       {
+        "title": "مكافآت للقطط",
+        "href": "/collections/cat-chews-treats"
+       }
+      ]
+     },
+     {
+      "title": "أوعية ومعالف القطط",
+      "href": "/collections/cat-bowls-feeders",
+      "children": [
+       {
+        "title": "أوعية القطط",
+        "href": "/collections/cat-bowls"
+       },
+       {
+        "title": "معالف وزجاجات القطط",
+        "href": "/collections/cat-feeders-bottles"
+       },
+       {
+        "title": "معالف القطط الأوتوماتيكية",
+        "href": "/collections/cat-auto-feeders"
+       },
+       {
+        "title": "مخازن وحاويات القطط",
+        "href": "/collections/cat-storages-containers"
+       },
+       {
+        "title": "موزعات ونوافير القطط",
+        "href": "/collections/cat-dispensers-fountains"
+       }
+      ]
+     },
+     {
+      "title": "حاملات القطط ولوازم السفر",
+      "href": "/collections/%D8%AD%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%B7%D8%B7-%D9%88%D9%84%D9%88%D8%A7%D8%B2%D9%85-%D8%A7%D9%84%D8%B3%D9%81%D8%B1",
+      "children": [
+       {
+        "title": "حاملات القطط الناعمة",
+        "href": "/collections/cat-soft-carriers"
+       },
+       {
+        "title": "حاملة القطط – IATA",
+        "href": "/collections/cat-carriers-iata-approved"
+       },
+       {
+        "title": "حاملات القطط - عادية",
+        "href": "/collections/cat-carriers-standard"
+       },
+       {
+        "title": "مستلزمات وملابس سفر القطط",
+        "href": "/collections/cat-travel-supplies-clothings"
+       },
+       {
+        "title": "صناديق وأقفاص القطط",
+        "href": "/collections/cat-crates-cages"
+       },
+       {
+        "title": "ماسحات الشرائح الدقيقة",
+        "href": "/collections/cat-microchip-scanners"
+       }
+      ]
+     },
+     {
+      "title": "خدّاشات القطط وأعمدة الخدش",
+      "href": "/collections/%D8%AE%D8%AF%D8%B4%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%B7%D8%B7-%D9%88%D8%A3%D8%B9%D9%85%D8%AF%D8%A9-%D8%A7%D9%84%D8%AE%D8%AF%D8%B4",
+      "children": [
+       {
+        "title": "خدّاشات القطط",
+        "href": "/collections/cat-scratchers"
+       },
+       {
+        "title": "عمود الخدش وشجرة القطط",
+        "href": "/collections/scratch-post-cat-tree"
+       }
+      ]
+     },
+     {
+      "title": "أطواق وأحزمة القطط",
+      "href": "/collections/%D8%A3%D8%B7%D9%88%D8%A7%D9%82-%D9%88%D8%A3%D8%AD%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%82%D8%B7%D8%B7",
+      "children": [
+       {
+        "title": "أطواق القطط",
+        "href": "/collections/cat-collars"
+       },
+       {
+        "title": "طوق القطط ضد البراغيث والقراد",
+        "href": "/collections/cat-flea-tick-collar"
+       },
+       {
+        "title": "أطواق الحماية",
+        "href": "/collections/protection-collars"
+       },
+       {
+        "title": "حزام القطط",
+        "href": "/collections/cat-harness"
+       }
+      ]
+     },
+     {
+      "title": "رمل القطط وصناديق الفضلات",
+      "href": "/collections/cat-litter-litter-trays",
+      "children": [
+       {
+        "title": "صندوق الفضلات بغطاء",
+        "href": "/collections/hooded-cat-litter-trays"
+       },
+       {
+        "title": "صندوق الفضلات المفتوح",
+        "href": "/collections/open-cat-litter-trays"
+       },
+       {
+        "title": "رمل القطط الكريستالي",
+        "href": "/collections/crystal-cat-litter"
+       },
+       {
+        "title": "حصائر فضلات القطط",
+        "href": "/collections/cat-litter-mats"
+       },
+       {
+        "title": "رمل القطط المتكتل",
+        "href": "/collections/clumping-cat-litter"
+       },
+       {
+        "title": "رمل القطط غير المتكتل",
+        "href": "/collections/non-clumping-cat-litter"
+       },
+       {
+        "title": "مجارف الرمل",
+        "href": "/collections/cat-litter-scoops"
+       },
+       {
+        "title": "مزيل الروائح",
+        "href": "/collections/cat-litter-deodorizers"
+       }
+      ]
+     },
+     {
+      "title": "أسرّة ووسائد القطط",
+      "href": "/collections/cat-beds-houses",
+      "children": [
+       {
+        "title": "الأسرّة والوسائد",
+        "href": "/collections/cat-beds-cushions"
+       },
+       {
+        "title": "أسرّة صلبة للقطط",
+        "href": "/collections/cat-hard-beds"
+       },
+       {
+        "title": "أسرّة القطط المغطاة",
+        "href": "/collections/cat-hooded-beds"
+       }
+      ]
+     },
+     {
+      "title": "العناية بالقطط ومستحضرات التجميل",
+      "href": "/collections/cat-grooming-cosmetics",
+      "children": [
+       {
+        "title": "شامبو وجيل قطط",
+        "href": "/collections/shampoo-and-gel-for-cats"
+       },
+       {
+        "title": "عطر القطط",
+        "href": "/collections/cat-perfume"
+       },
+       {
+        "title": "مستلزمات تجميل القطط",
+        "href": "/collections/cat-cosmetic-supplies"
+       },
+       {
+        "title": "مستلزمات العناية بالقطط",
+        "href": "/collections/cat-grooming-supplies"
+       },
+       {
+        "title": "أدوات العناية",
+        "href": "/collections/cat-care-tools"
+       },
+       {
+        "title": "العناية الاحترافية بالقطط",
+        "href": "/collections/cat-professional-grooming"
+       }
+      ]
+     },
+     {
+      "title": "ألعاب القطط والنعناع البري",
+      "href": "/collections/cat-toys-catnips",
+      "children": [
+       {
+        "title": "ألعاب قطط",
+        "href": "/collections/cat-toys"
+       },
+       {
+        "title": "النعناع البري",
+        "href": "/collections/catnip"
+       }
+      ]
+     },
+     {
+      "title": "مستلزمات قطط",
+      "href": "/collections/cat-tools-supplies"
+     },
+     {
+      "title": "دليل المبتدئين",
+      "href": "/pages/new-kitten"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "كلاب",
+    "href": "/collections/dog",
+    "children": [
+     {
+      "title": "أدوية كلاب",
+      "href": "/collections/dog-medications",
+      "children": [
+       {
+        "title": "مهدئات للكلاب",
+        "href": "/collections/dog-calming"
+       },
+       {
+        "title": "مشاكل الأذن",
+        "href": "/collections/dog-ear-problems"
+       },
+       {
+        "title": "مشاكل العيون",
+        "href": "/collections/dog-eye-problems"
+       },
+       {
+        "title": "المشاكل الجلدية",
+        "href": "/collections/dog-skin-problems"
+       },
+       {
+        "title": "معالجة الجروح",
+        "href": "/collections/dog-wound-care"
+       },
+       {
+        "title": "طفيليات خارجية",
+        "href": "/collections/dog-external-parasites"
+       },
+       {
+        "title": "طفيليات داخلية",
+        "href": "/collections/dog-internal-parasites"
+       }
+      ]
+     },
+     {
+      "title": "العناية بصحة الكلاب ونظافتها",
+      "href": "/collections/dog-health-care-hygiene",
+      "children": [
+       {
+        "title": "فيتامينات وأملاح كلاب",
+        "href": "/collections/vitamins-and-salts-for-dogs"
+       },
+       {
+        "title": "رذاذ ضد البراغيث والقراد",
+        "href": "/collections/dog-flea-tick-spray"
+       },
+       {
+        "title": "مطهرات",
+        "href": "/collections/dog-disinfectants"
+       },
+       {
+        "title": "معطرات ومنظفات للكلاب",
+        "href": "/collections/dog-deodorizers-cleaners"
+       },
+       {
+        "title": "المرحاض والملحقات",
+        "href": "/collections/dog-toilets-accessories"
+       },
+       {
+        "title": "أكياس النظافة وأكياس النفايات",
+        "href": "/collections/dog-waste-bags"
+       },
+       {
+        "title": "مناديل الكلاب",
+        "href": "/collections/dog-wipes"
+       },
+       {
+        "title": "حفاضات",
+        "href": "/collections/dog-diapers"
+       },
+       {
+        "title": "قفازات",
+        "href": "/collections/dog-grooming-gloves"
+       },
+       {
+        "title": "وسادات تدريب الكلاب",
+        "href": "/collections/dog-pee-pads"
+       },
+       {
+        "title": "ملابس صحية للكلاب",
+        "href": "/collections/dog-hygiene-clothes"
+       }
+      ]
+     },
+     {
+      "title": "طعام ومكافآت للكلاب",
+      "href": "/collections/dog-food-treats",
+      "children": [
+       {
+        "title": "طعام جاف كلاب",
+        "href": "/collections/dry-food-for-dogs"
+       },
+       {
+        "title": "طعام رطب كلاب",
+        "href": "/collections/dog-wet-food"
+       },
+       {
+        "title": "طعام بيطري للكلاب",
+        "href": "/collections/dog-veterinary-food"
+       },
+       {
+        "title": "حليب كلاب",
+        "href": "/collections/milk-for-dogs"
+       },
+       {
+        "title": "مكافآت للكلاب",
+        "href": "/collections/dog-chews-treats"
+       },
+       {
+        "title": "طعام تكميلي للكلاب",
+        "href": "/collections/dog-supplementary-food"
+       }
+      ]
+     },
+     {
+      "title": "أسرّة ومنازل الكلاب",
+      "href": "/collections/dog-beds-houses",
+      "children": [
+       {
+        "title": "أسرّة ووسائد الكلاب",
+        "href": "/collections/dog-beds-cushions"
+       },
+       {
+        "title": "أسرّة الكلاب الصلبة",
+        "href": "/collections/dog-hard-beds"
+       },
+       {
+        "title": "أسرّة الكلاب المغطاة",
+        "href": "/collections/dog-hooded-beds"
+       },
+       {
+        "title": "منتجات تبريد الكلاب",
+        "href": "/collections/dog-cooling-products"
+       },
+       {
+        "title": "بيت الكلب",
+        "href": "/collections/dog-house"
+       }
+      ]
+     },
+     {
+      "title": "أوعية ومعالف الكلاب",
+      "href": "/collections/dog-bowls-feeders",
+      "children": [
+       {
+        "title": "أوعية الكلاب",
+        "href": "/collections/dog-bowls"
+       },
+       {
+        "title": "معالف وزجاجات الكلاب",
+        "href": "/collections/dog-feeders-bottles"
+       },
+       {
+        "title": "معالف الكلاب الأوتوماتيكية",
+        "href": "/collections/dog-auto-feeders"
+       },
+       {
+        "title": "موزعات المياه والنوافير",
+        "href": "/collections/dog-water-dispensers-fountains"
+       }
+      ]
+     },
+     {
+      "title": "حاملات وأقفاص الكلاب",
+      "href": "/collections/dog-carriers-crafts",
+      "children": [
+       {
+        "title": "أبواب ذات رفرف",
+        "href": "/collections/pet-flap-doors"
+       },
+       {
+        "title": "حظيرة تمرين الكلاب",
+        "href": "/collections/dog-exercise-pens"
+       },
+       {
+        "title": "أقفاص الكلاب",
+        "href": "/collections/dog-crates-cages"
+       },
+       {
+        "title": "حاملات وبيوت الكلاب",
+        "href": "/collections/dog-carriers-kennels"
+       },
+       {
+        "title": "حاملات وبيوت الكلاب IATA",
+        "href": "/collections/dog-carriers-kennels-iata-approved"
+       },
+       {
+        "title": "بوابة فولاذية",
+        "href": "/collections/pet-steel-gates"
+       }
+      ]
+     },
+     {
+      "title": "مقاود وأحزمة الكلاب",
+      "href": "/collections/dog-leashes-harness",
+      "children": [
+       {
+        "title": "أطواق الكلاب",
+        "href": "/collections/dog-collars"
+       },
+       {
+        "title": "أطواق الحماية",
+        "href": "/collections/protection-collars"
+       },
+       {
+        "title": "مقاود الكلاب وأحزمتها",
+        "href": "/collections/dog-leads-leashes"
+       },
+       {
+        "title": "حزام الكلب",
+        "href": "/collections/dog-harness"
+       },
+       {
+        "title": "رقعة الحزام",
+        "href": "/collections/dog-harness-patches"
+       },
+       {
+        "title": "كمامات",
+        "href": "/collections/dog-muzzles"
+       },
+       {
+        "title": "سلاسل تدريب الكلاب",
+        "href": "/collections/dog-choke-chains"
+       },
+       {
+        "title": "مقاود قابلة للسحب",
+        "href": "/collections/retractable-dog-leads"
+       },
+       {
+        "title": "طوق بيطري للكلاب",
+        "href": "/collections/dog-veterinary-collar"
+       },
+       {
+        "title": "طوق الكلاب ضد البراغيث والقراد",
+        "href": "/collections/dog-flea-tick-collar"
+       },
+       {
+        "title": "بطاقات تعريف",
+        "href": "/collections/dog-id-tags"
+       }
+      ]
+     },
+     {
+      "title": "ملابس الكلاب والسفر",
+      "href": "/collections/dog-apparels-travels",
+      "children": [
+       {
+        "title": "مستلزمات سفر الكلاب",
+        "href": "/collections/dog-travel-supplies"
+       },
+       {
+        "title": "أحذية الكلاب",
+        "href": "/collections/dog-footwear"
+       },
+       {
+        "title": "ملابس الكلاب",
+        "href": "/collections/dog-clothing"
+       },
+       {
+        "title": "ماسحات الشرائح الدقيقة",
+        "href": "/collections/dog-microchip-scanners"
+       }
+      ]
+     },
+     {
+      "title": "ألعاب الكلاب والتدريب",
+      "href": "/collections/dog-agility-toys",
+      "children": [
+       {
+        "title": "لوازم الرشاقة والتدريب",
+        "href": "/collections/dog-agility-training-supplies"
+       },
+       {
+        "title": "ألعاب الكلاب",
+        "href": "/collections/dog-toys"
+       },
+       {
+        "title": "ألعاب الأسنان",
+        "href": "/collections/dog-dental-toys"
+       }
+      ]
+     },
+     {
+      "title": "العناية بالكلاب ومستحضرات التجميل",
+      "href": "/collections/dog-grooming-cosmetics",
+      "children": [
+       {
+        "title": "شامبو وجيل كلاب",
+        "href": "/collections/shampoo-and-gel-for-dogs"
+       },
+       {
+        "title": "مزيلات الروائح والمنظفات",
+        "href": "/collections/dog-deodorizers-cleaners"
+       },
+       {
+        "title": "معطرات الكلاب",
+        "href": "/collections/dog-perfume"
+       },
+       {
+        "title": "مناديل الكلاب",
+        "href": "/collections/dog-wipes"
+       },
+       {
+        "title": "مستلزمات العناية بالكلاب",
+        "href": "/collections/dog-grooming-supplies"
+       },
+       {
+        "title": "مستلزمات تجميل الكلاب",
+        "href": "/collections/dog-cosmetic-supplies"
+       },
+       {
+        "title": "العناية الاحترافية بالكلاب",
+        "href": "/collections/dog-professional-grooming"
+       },
+       {
+        "title": "ملابس مصففي الكلاب",
+        "href": "/collections/dog-groomers-apparels"
+       },
+       {
+        "title": "أدوات العناية",
+        "href": "/collections/dog-care-tools"
+       }
+      ]
+     },
+     {
+      "title": "مستلزمات كلاب",
+      "href": "/collections/dog-tools-supplies"
+     },
+     {
+      "title": "دليل المبتدئين",
+      "href": "/pages/new-puppy"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "أغنام وأبقار",
+    "href": "/collections/sheep-and-cattle",
+    "children": [
+     {
+      "title": "أدوية أغنام وأبقار",
+      "href": "/collections/medicines-for-sheep-and-cattle"
+     },
+     {
+      "title": "فيتامينات وأملاح أغنام وأبقار",
+      "href": "/collections/vitamins-and-salts-for-sheep-and-cows"
+     },
+     {
+      "title": "شامبو وجيل أغنام وأبقار",
+      "href": "/collections/shampoo-and-gel-for-sheep-and-cows"
+     },
+     {
+      "title": "المطهرات",
+      "href": "/collections/livestock-disinfectants"
+     },
+     {
+      "title": "قارئ الشرائح الدقيقة",
+      "href": "/collections/livestock-microchip-scanners"
+     },
+     {
+      "title": "أدوات وأجهزة المزارع",
+      "href": "/collections/farm-tools-equipment"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "دواجن",
+    "href": "/collections/poultry",
+    "children": [
+     {
+      "title": "أدوية دواجن",
+      "href": "/collections/poultry-medicines",
+      "children": [
+       {
+        "title": "مشاكل العيون",
+        "href": "/collections/poultry-eye-problems"
+       },
+       {
+        "title": "المشاكل التنفسية",
+        "href": "/collections/poultry-respiratory-problems"
+       },
+       {
+        "title": "المشاكل الجلدية",
+        "href": "/collections/poultry-skin-problems"
+       },
+       {
+        "title": "المشاكل المعوية",
+        "href": "/collections/poultry-intestinal-problems"
+       },
+       {
+        "title": "مشاكل الكبد",
+        "href": "/collections/poultry-liver-problems"
+       },
+       {
+        "title": "مشاكل الكلية",
+        "href": "/collections/poultry-kidney-problems"
+       },
+       {
+        "title": "مشاكل الهضم",
+        "href": "/collections/poultry-digestive-problems"
+       },
+       {
+        "title": "الكوكسيديا",
+        "href": "/collections/poultry-coccidiosis"
+       },
+       {
+        "title": "طفيليات خارجية",
+        "href": "/collections/poultry-external-parasites"
+       },
+       {
+        "title": "طفيليات داخلية",
+        "href": "/collections/poultry-internal-parasites"
+       },
+       {
+        "title": "مكافحة الحشرات",
+        "href": "/collections/poultry-insect-control"
+       }
+      ]
+     },
+     {
+      "title": "فيتامينات وأملاح دواجن",
+      "href": "/collections/vitamins-and-salts-for-poultry"
+     },
+     {
+      "title": "فقاسات وحضانات",
+      "href": "/collections/hatches-and-nurseries"
+     },
+     {
+      "title": "المطهرات",
+      "href": "/collections/poultry-disinfectants"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "أسماك",
+    "href": "/collections/fish-products",
+    "children": [
+     {
+      "title": "أدوية أسماك",
+      "href": "/collections/fish-medicines"
+     },
+     {
+      "title": "معالجة المياه",
+      "href": "/collections/aquarium-water-treatments"
+     },
+     {
+      "title": "معالجة النباتات",
+      "href": "/collections/aquatic-plant-treatments"
+     },
+     {
+      "title": "طعام أسماك المياه العذبة",
+      "href": "/collections/freshwater-fish-food"
+     },
+     {
+      "title": "طعام أسماك البرك",
+      "href": "/collections/pond-fish-food"
+     },
+     {
+      "title": "طعام الأسماك البحرية",
+      "href": "/collections/marine-fish-food"
+     },
+     {
+      "title": "العناية بالبرك",
+      "href": "/collections/pond-care-products"
+     },
+     {
+      "title": "اختبارات المياه",
+      "href": "/collections/aquarium-water-testing-equipment"
+     },
+     {
+      "title": "أحواض سمكية",
+      "href": "/collections/aquirium",
+      "children": [
+       {
+        "title": "أحواض أسماك البيتا",
+        "href": "/collections/betta-tanks"
+       },
+       {
+        "title": "أحواض زجاجية وأكريليك",
+        "href": "/collections/glass-bowls-acrylic-tanks"
+       },
+       {
+        "title": "خزائن وحوامل الأحواض",
+        "href": "/collections/aquarium-cabinets-stands"
+       },
+       {
+        "title": "أحواض المياه العذبة",
+        "href": "/collections/freshwater-aquariums"
+       },
+       {
+        "title": "أحواض بحرية",
+        "href": "/collections/marine-aquariums"
+       },
+       {
+        "title": "أحواض نانو",
+        "href": "/collections/nano-aquariums"
+       }
+      ]
+     },
+     {
+      "title": "أدوات ومعدات الأحواض",
+      "href": "/collections/aquatic-tools-equipments",
+      "children": [
+       {
+        "title": "رمل وحصى وصخور",
+        "href": "/collections/marine-sand-gravel-stones"
+       },
+       {
+        "title": "أخشاب الأحواض",
+        "href": "/collections/aquarium-driftwood"
+       }
+      ]
+     },
+     {
+      "title": "أملاح ومعادن",
+      "href": "/collections/aquarium-salts-minerals"
+     },
+     {
+      "title": "وسائط الترشيح",
+      "href": "/collections/aquarium-filter-media"
+     },
+     {
+      "title": "فلاتر",
+      "href": "/collections/aquatic-filter-filter-media"
+     },
+     {
+      "title": "إضاءة",
+      "href": "/collections/aquarium-lighting"
+     },
+     {
+      "title": "قطع غيار",
+      "href": "/collections/aquarium-accessories-spare-parts"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "مستلزمات الأسماك والمائيات",
+    "href": "/collections/aquatic",
+    "children": [
+     {
+      "title": "تنسيق وديكور الأحواض",
+      "href": "/collections/aquascaping-decorations",
+      "children": [
+       {
+        "title": "خلفيات ثلاثية الأبعاد",
+        "href": "/collections/aquarium-3d-backgrounds"
+       },
+       {
+        "title": "نباتات صناعية",
+        "href": "/collections/aquarium-artificial-plants"
+       },
+       {
+        "title": "أحجار صناعية",
+        "href": "/collections/aquarium-artificial-stones"
+       },
+       {
+        "title": "خلفيات الأحواض",
+        "href": "/collections/aquarium-backgrounds"
+       },
+       {
+        "title": "أخشاب الأحواض",
+        "href": "/collections/aquarium-driftwood"
+       },
+       {
+        "title": "رمل وحصى وأحجار بحرية",
+        "href": "/collections/marine-sand-gravel-stones"
+       },
+       {
+        "title": "ديكورات زينة",
+        "href": "/collections/aquarium-ornaments-decorations"
+       },
+       {
+        "title": "تربة النباتات",
+        "href": "/collections/aquarium-plant-soil"
+       }
+      ]
+     },
+     {
+      "title": "أدوات ومعدات",
+      "href": "/collections/aquatic-tools-equipments",
+      "children": [
+       {
+        "title": "إكسسوارات وقطع غيار",
+        "href": "/collections/aquarium-accessories-spare-parts"
+       },
+       {
+        "title": "ضواغط الهواء",
+        "href": "/collections/aquarium-air-compressors"
+       },
+       {
+        "title": "مضخات الهواء",
+        "href": "/collections/aquarium-air-pumps"
+       },
+       {
+        "title": "أحجار الهواء",
+        "href": "/collections/aquarium-air-stones"
+       },
+       {
+        "title": "معالف أوتوماتيكية",
+        "href": "/collections/aquarium-auto-feeders"
+       },
+       {
+        "title": "مبردات المياه",
+        "href": "/collections/aquarium-chillers"
+       },
+       {
+        "title": "منظفات مغناطيسية",
+        "href": "/collections/aquarium-magnetic-cleaners"
+       },
+       {
+        "title": "سيفون ومنظفات الأنابيب",
+        "href": "/collections/aquarium-siphons-pipe-cleaners"
+       },
+       {
+        "title": "مكاشط التنظيف",
+        "href": "/collections/aquarium-scrapers"
+       },
+       {
+        "title": "معدات CO2",
+        "href": "/collections/aquarium-co2-equipment"
+       },
+       {
+        "title": "شباك الأسماك",
+        "href": "/collections/fish-nets"
+       },
+       {
+        "title": "سخانات الأحواض",
+        "href": "/collections/aquarium-heaters"
+       },
+       {
+        "title": "إضاءة الأحواض",
+        "href": "/collections/aquarium-lighting"
+       },
+       {
+        "title": "سكيمرات البروتين والمفاعلات",
+        "href": "/collections/aquarium-protein-skimmers-reactors"
+       },
+       {
+        "title": "أدوات اختبار المياه",
+        "href": "/collections/aquarium-water-testing-equipment"
+       },
+       {
+        "title": "صانع الأمواج",
+        "href": "/collections/aquarium-wavemakers"
+       },
+       {
+        "title": "مضخات المياه والباور هيد",
+        "href": "/collections/aquarium-water-pumps-powerheads"
+       }
+      ]
+     },
+     {
+      "title": "الفلاتر ووسائط الترشيح",
+      "href": "/collections/aquatic-filter-filter-media",
+      "children": [
+       {
+        "title": "فلاتر خارجية",
+        "href": "/collections/aquarium-external-filters"
+       },
+       {
+        "title": "فلاتر داخلية",
+        "href": "/collections/aquarium-internal-filters"
+       },
+       {
+        "title": "وسائط الترشيح",
+        "href": "/collections/aquarium-filter-media"
+       },
+       {
+        "title": "فلاتر البرك",
+        "href": "/collections/pond-filters"
+       }
+      ]
+     },
+     {
+      "title": "أحواض السمك",
+      "href": "/collections/aquirium",
+      "children": [
+       {
+        "title": "أحواض أسماك البيتا",
+        "href": "/collections/betta-tanks"
+       },
+       {
+        "title": "أحواض كروية وأكريليك",
+        "href": "/collections/glass-bowls-acrylic-tanks"
+       },
+       {
+        "title": "خزائن وحوامل الأحواض",
+        "href": "/collections/aquarium-cabinets-stands"
+       },
+       {
+        "title": "أحواض المياه العذبة",
+        "href": "/collections/freshwater-aquariums"
+       },
+       {
+        "title": "أحواض بحرية",
+        "href": "/collections/marine-aquariums"
+       },
+       {
+        "title": "أحواض نانو",
+        "href": "/collections/nano-aquariums"
+       }
+      ]
+     },
+     {
+      "title": "العناية بالنباتات",
+      "href": "/collections/aquatic-plant-care",
+      "children": [
+       {
+        "title": "مستلزمات العناية بالنباتات",
+        "href": "/collections/aquatic-plant-care-accessories"
+       },
+       {
+        "title": "تربة وركائز",
+        "href": "/collections/aquarium-soil-substrates"
+       },
+       {
+        "title": "أدوات العناية بالنباتات",
+        "href": "/collections/aquatic-plant-care-tools"
+       }
+      ]
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "قوارض",
+    "href": "/collections/rodent",
+    "children": [
+     {
+      "title": "أدوية القوارض",
+      "href": "/collections/rodent-medicines"
+     },
+     {
+      "title": "طعام القوارض",
+      "href": "/collections/rodent-food"
+     },
+     {
+      "title": "رمل وفرشة للقوارض",
+      "href": "/collections/rodent-litter-bedding"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "أرانب",
+    "href": "/collections/rabbit-products",
+    "children": [
+     {
+      "title": "أدوية أرانب",
+      "href": "/collections/rabbit-medicines"
+     },
+     {
+      "title": "طعام الأرانب",
+      "href": "/collections/small-pet-food"
+     },
+     {
+      "title": "أطواق الحماية",
+      "href": "/collections/protection-collars"
+     },
+     {
+      "title": "أقفاص أرانب",
+      "href": "/collections/small-pet-cages"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "الحيوانات الأليفة الصغيرة",
+    "href": "/collections/small-pets",
+    "children": [
+     {
+      "title": "صحة الحيوانات الأليفة الصغيرة",
+      "href": "/collections/small-pet-medications-health"
+     },
+     {
+      "title": "طعام الحيوانات الأليفة الصغيرة",
+      "href": "/collections/small-pet-food",
+      "children": [
+       {
+        "title": "طعام أساسي للحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pet-basic-food"
+       },
+       {
+        "title": "طعام مكمل للحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pet-complementary-food"
+       },
+       {
+        "title": "طعام الحيوانات الأليفة الصغيرة الأخرى",
+        "href": "/collections/small-pet-other-food"
+       }
+      ]
+     },
+     {
+      "title": "ملحقات الحيوانات الأليفة الصغيرة",
+      "href": "/collections/small-pet-accessories",
+      "children": [
+       {
+        "title": "ألعاب الحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pet-toys"
+       },
+       {
+        "title": "رمل الحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pet-litters"
+       },
+       {
+        "title": "رقائق الخشب والفراش",
+        "href": "/collections/small-pet-wood-chips-bedding"
+       },
+       {
+        "title": "العناية بالحيوانات الأليفة الصغيرة ومستحضرات التجميل",
+        "href": "/collections/small-pet-grooming-cosmetic-supplies"
+       },
+       {
+        "title": "العش والموائل",
+        "href": "/collections/small-pet-nests-habitats"
+       }
+      ]
+     },
+     {
+      "title": "أوعية ومعالف",
+      "href": "/collections/small-pets-bowls-feeders",
+      "children": [
+       {
+        "title": "أوعية الحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pets-bowls"
+       },
+       {
+        "title": "زجاجات ومعالف الحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pets-bottles-feeders"
+       },
+       {
+        "title": "موزعات ونوافير الحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pets-dispensers-fountains"
+       }
+      ]
+     },
+     {
+      "title": "الأقفاص والناقلات",
+      "href": "/collections/small-pet-cages-carriers",
+      "children": [
+       {
+        "title": "أقفاص الحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pet-cages"
+       },
+       {
+        "title": "حاملات الحيوانات الأليفة الصغيرة",
+        "href": "/collections/small-pets-carriers"
+       }
+      ]
+     },
+     {
+      "title": "المطهرات",
+      "href": "/collections/small-pet-disinfectants"
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "الزواحف والسلاحف",
+    "href": "/collections/reptile-1",
+    "children": [
+     {
+      "title": "أدوية سلاحف",
+      "href": "/collections/turtle-medications"
+     },
+     {
+      "title": "صحة الزواحف ونظافتها",
+      "href": "/collections/reptile-health-hygiene"
+     },
+     {
+      "title": "المطهرات",
+      "href": "/collections/reptile-disinfectants"
+     },
+     {
+      "title": "طعام سلاحف",
+      "href": "/collections/turtle-food"
+     },
+     {
+      "title": "طعام الزواحف",
+      "href": "/collections/reptile-food"
+     },
+     {
+      "title": "أحواض السلاحف والتراريوم",
+      "href": "/collections/turtle-tanks-terrariums",
+      "children": [
+       {
+        "title": "أحواض السلاحف",
+        "href": "/collections/turtle-tanks"
+       },
+       {
+        "title": "التراريوم",
+        "href": "/collections/reptile-terrariums"
+       }
+      ]
+     },
+     {
+      "title": "أدوات ومعدات الزواحف",
+      "href": "/collections/reptile-tools-equipments",
+      "children": [
+       {
+        "title": "إضاءة الزواحف",
+        "href": "/collections/reptile-lighting"
+       },
+       {
+        "title": "تدفئة الزواحف",
+        "href": "/collections/reptile-heating"
+       }
+      ]
+     },
+     {
+      "title": "ملحقات الزواحف",
+      "href": "/collections/reptile-accessories",
+      "children": [
+       {
+        "title": "ديكورات وحلي الزواحف",
+        "href": "/collections/reptile-decors-ornaments"
+       },
+       {
+        "title": "رمل وفرشة الزواحف",
+        "href": "/collections/reptile-substrates"
+       },
+       {
+        "title": "أوعية طعام الزواحف",
+        "href": "/collections/reptile-feeders"
+       }
+      ]
+     }
+    ],
+    "icon": null
+   },
+   {
+    "title": "حيوانات برية",
+    "href": "/collections/wild-animals",
+    "children": [
+     {
+      "title": "الأدوية والصحة للحيوانات البرية",
+      "href": "/collections/exotic-pet-medications-health"
+     },
+     {
+      "title": "أطعمة للحيوانات البرية",
+      "href": "/collections/exotic-pet-food"
+     },
+     {
+      "title": "المطهرات",
+      "href": "/collections/exotic-pet-disinfectants"
+     },
+     {
+      "title": "ماسحات الشرائح الدقيقة",
+      "href": "/collections/exotic-pet-microchip-scanners"
+     },
+     {
+      "title": "إكسسوارات الحيوانات البرية",
+      "href": "/collections/exotic-pet-accessories"
+     }
+    ],
+    "icon": null
+   }
+  ],
+  "nav": [
+   {
+    "title": "عروض جديد",
+    "href": "/collections/discounts"
+   },
+   {
+    "title": "المقالات",
+    "href": "/blogs/news"
+   },
+   {
+    "title": "الطعام",
+    "href": "/collections/food"
+   },
+   {
+    "title": "الصحة",
+    "href": "/collections/animal-health-products"
+   },
+   {
+    "title": "تسوق حسب المرض",
+    "href": "/collections/veterinary-diseases",
+    "children": [
+     {
+      "title": "مشاكل القلب",
+      "href": "/collections/heart-problems"
+     },
+     {
+      "title": "الغدد والهرمونات",
+      "href": "/collections/endocrine-hormones"
+     },
+     {
+      "title": "مشاكل العيون",
+      "href": "/collections/eye-problems"
+     },
+     {
+      "title": "مشاكل الأذن",
+      "href": "/collections/ear-problems"
+     },
+     {
+      "title": "معالجة الجروح",
+      "href": "/collections/wound-treatment"
+     },
+     {
+      "title": "مشاكل الحساسية",
+      "href": "/collections/allergy-medications"
+     },
+     {
+      "title": "مشاكل الهضم",
+      "href": "/collections/digestive-problems"
+     },
+     {
+      "title": "المشاكل المعوية",
+      "href": "/collections/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%83%D9%84-%D8%A7%D9%84%D9%85%D8%B9%D9%88%D9%8A%D8%A9-%D9%A2"
+     },
+     {
+      "title": "مشاكل الكبد",
+      "href": "/collections/%D9%85%D8%B4%D8%A7%D9%83%D9%84-%D8%A7%D9%84%D9%83%D8%A8%D8%AF"
+     },
+     {
+      "title": "مشاكل الكلية",
+      "href": "/collections/kidney-problems"
+     },
+     {
+      "title": "المشاكل الجلدية",
+      "href": "/collections/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%83%D9%84-%D8%A7%D9%84%D8%AC%D9%84%D8%AF%D9%8A%D8%A9-%D9%A2"
+     },
+     {
+      "title": "المشاكل التنفسية",
+      "href": "/collections/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%83%D9%84-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D8%B3%D9%8A%D8%A9-%D9%A2"
+     },
+     {
+      "title": "المشاكل التناسلية",
+      "href": "/collections/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%83%D9%84-%D8%A7%D9%84%D8%AA%D9%86%D8%A7%D8%B3%D9%84%D9%8A%D8%A9-%D9%A2"
+     },
+     {
+      "title": "مشاكل الحافر",
+      "href": "/collections/hoof-problems"
+     },
+     {
+      "title": "مشاكل المفاصل",
+      "href": "/collections/%D9%85%D8%B4%D8%A7%D9%83%D9%84-%D8%A7%D9%84%D9%85%D9%81%D8%A7%D8%B5%D9%84"
+     },
+     {
+      "title": "إجهاد العضلات",
+      "href": "/collections/%D8%A5%D8%AC%D9%87%D8%A7%D8%AF-%D8%A7%D9%84%D8%B9%D8%B6%D9%84%D8%A7%D8%AA"
+     },
+     {
+      "title": "مضادات الالتهاب",
+      "href": "/collections/%D9%85%D8%B6%D8%A7%D8%AF-%D8%A7%D9%84%D8%AA%D9%87%D8%A7%D8%A8%D8%A7%D8%AA"
+     },
+     {
+      "title": "منتجات الطاقة",
+      "href": "/collections/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9"
+     },
+     {
+      "title": "مكافحة الحشرات",
+      "href": "/collections/pest-control"
+     },
+     {
+      "title": "الطفيليات الخارجية",
+      "href": "/collections/%D8%A7%D9%84%D8%B7%D9%81%D9%8A%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9"
+     },
+     {
+      "title": "الطفيليات الداخلية",
+      "href": "/collections/%D8%A7%D9%84%D8%B7%D9%81%D9%8A%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9"
+     },
+     {
+      "title": "طفيليات الدم",
+      "href": "/collections/blood-parasite"
+     },
+     {
+      "title": "المشاكل العصبية",
+      "href": "/collections/calming-products"
+     },
+     {
+      "title": "الكوكسيديا",
+      "href": "/collections/coccidiosis-medications"
+     }
+    ]
+   },
+   {
+    "title": "منقذي الحيوانات",
+    "href": "/pages/animal-rescuers"
+   }
+  ]
+ },
+ "animals": {
+  "heading": "تسوق حسب الحيوان",
+  "items": [
+   {
+    "title": "خيول",
+    "href": "/collections/equine",
+    "image": "/sites/shopivet/collections/animal-icon-equine.png"
+   },
+   {
+    "title": "إبل",
+    "href": "/collections/camel",
+    "image": "/sites/shopivet/collections/animal-icon-camel.png"
+   },
+   {
+    "title": "صقور",
+    "href": "/collections/falcon",
+    "image": "/sites/shopivet/collections/animal-icon-falcon-photo.png"
+   },
+   {
+    "title": "حمام",
+    "href": "/collections/pigeon",
+    "image": "/sites/shopivet/collections/animal-icon-pigeon.png"
+   },
+   {
+    "title": "قطط",
+    "href": "/collections/cat",
+    "image": "/sites/shopivet/collections/animal-icon-cat.png"
+   },
+   {
+    "title": "كلاب",
+    "href": "/collections/dog",
+    "image": "/sites/shopivet/collections/animal-icon-dog.png"
+   },
+   {
+    "title": "أغنام وأبقار",
+    "href": "/collections/sheep-and-cattle",
+    "image": "/sites/shopivet/collections/animal-icon-sheep.png"
+   },
+   {
+    "title": "طيور",
+    "href": "/collections/bird",
+    "image": "/sites/shopivet/collections/animal-icon-bird.png"
+   },
+   {
+    "title": "دواجن",
+    "href": "/collections/poultry",
+    "image": "/sites/shopivet/collections/animal-icon-poultry.png"
+   },
+   {
+    "title": "أرانب",
+    "href": "/collections/rabbit-products",
+    "image": "/sites/shopivet/collections/animal-icon-rabbit.png"
+   },
+   {
+    "title": "زواحف",
+    "href": "/collections/reptile-1",
+    "image": "/sites/shopivet/collections/animal-icon-reptile.png"
+   },
+   {
+    "title": "قوارض",
+    "href": "/collections/rodent",
+    "image": "/sites/shopivet/collections/animal-icon-rodent.png"
+   },
+   {
+    "title": "أسماك",
+    "href": "/collections/fish-products",
+    "image": "/sites/shopivet/collections/animal-icon-fish.png"
+   }
+  ]
+ },
+ "health": {
+  "heading": "تسوق حسب المشكلة الصحية",
+  "sub": "اعثر على المنتج المناسب لما يمر به حيوانك.",
+  "all": {
+   "title": "كل المشاكل الصحية",
+   "href": "/collections/veterinary-diseases"
+  },
+  "items": [
+   {
+    "title": "الجلد",
+    "href": "/collections/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%83%D9%84-%D8%A7%D9%84%D8%AC%D9%84%D8%AF%D9%8A%D8%A9-%D9%A2",
+    "image": "/sites/shopivet/health/health-icon-skin_160x.png"
+   },
+   {
+    "title": "الأذن",
+    "href": "/collections/ear-problems",
+    "image": "/sites/shopivet/health/health-icon-ears_160x.png"
+   },
+   {
+    "title": "العيون",
+    "href": "/collections/eye-problems",
+    "image": "/sites/shopivet/health/health-icon-eyes_160x.png"
+   },
+   {
+    "title": "البراغيث والقراد",
+    "href": "/collections/%D8%A7%D9%84%D8%B7%D9%81%D9%8A%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9",
+    "image": "/sites/shopivet/health/health-icon-external-parasites_160x.png"
+   },
+   {
+    "title": "الديدان",
+    "href": "/collections/%D8%A7%D9%84%D8%B7%D9%81%D9%8A%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9",
+    "image": "/sites/shopivet/health/health-icon-internal-parasites_160x.png"
+   },
+   {
+    "title": "المفاصل",
+    "href": "/collections/%D9%85%D8%B4%D8%A7%D9%83%D9%84-%D8%A7%D9%84%D9%85%D9%81%D8%A7%D8%B5%D9%84",
+    "image": "/sites/shopivet/health/health-icon-joints_160x.png"
+   },
+   {
+    "title": "الهضم",
+    "href": "/collections/digestive-problems",
+    "image": "/sites/shopivet/health/health-icon-digestion_160x.png"
+   },
+   {
+    "title": "الجروح",
+    "href": "/collections/wound-treatment",
+    "image": "/sites/shopivet/health/health-icon-wounds_160x.png"
+   }
+  ]
+ },
+ "deals": {
+  "heading": "أقوى الخصومات والعروض",
+  "items": [
+   {
+    "title": "NexGard® Combo for Cats less than 2.5kg",
+    "href": "/collections/discounts/products/nexgard%C2%AE-combo-for-cats-less-than-2-5kg",
+    "handle": "nexgard®-combo-for-cats-less-than-2-5kg",
+    "vendor": "Boehringer Ingelheim",
+    "image": "/sites/shopivet/products/nexgard-combo-for-cats-less-than-25kg-222272.jpg",
+    "hoverImage": null,
+    "price": "207.90 د.إ.",
+    "compareAt": "265.65 د.إ.",
+    "salePercent": 22,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Diagel CATS & DOGs 5 Sachets",
+    "href": "/collections/discounts/products/diagel",
+    "handle": "diagel",
+    "vendor": "Mervue",
+    "image": "/sites/shopivet/products/diagel-cats-dogs-499478_62694b33-09bf-44b7-a0ed-9f7092eddce0.jpg",
+    "hoverImage": "/sites/shopivet/products/diagel-cats-dogs-402228.jpg",
+    "price": "16.50 د.إ.",
+    "compareAt": "57.75 د.إ.",
+    "salePercent": 71,
+    "rating": 5.0,
+    "reviews": 1
+   },
+   {
+    "title": "Eqvalan paste 1 injector 120 g",
+    "href": "/collections/discounts/products/eqvalan-paste-1-injector-120-g",
+    "handle": "eqvalan-paste-1-injector-120-g",
+    "vendor": "Boehringer Ingelheim",
+    "image": "/sites/shopivet/products/eqvalan-paste-1-injector-120-g-177709.jpg",
+    "hoverImage": null,
+    "price": "82.50 د.إ.",
+    "compareAt": "86.63 د.إ.",
+    "salePercent": 5,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "PENTOSAN GOLD FOR HORSES 12ml",
+    "href": "/collections/discounts/products/pentosan-gold-for-horses-12ml",
+    "handle": "pentosan-gold-for-horses-12ml",
+    "vendor": "Ceva",
+    "image": "/sites/shopivet/products/pentosan-gold-for-horses-12ml-978225_165a0892-9943-47f1-8d31-eecf65f7d3ff.jpg",
+    "hoverImage": null,
+    "price": "381.15 د.إ.",
+    "compareAt": "404.25 د.إ.",
+    "salePercent": 6,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Energy 1000 A&B racing boosters for maximum energy 60ml",
+    "href": "/collections/discounts/products/energy-1000-a-b-racing-boosters-for-maximum-energy-60ml",
+    "handle": "energy-1000-a-b-racing-boosters-for-maximum-energy-60ml",
+    "vendor": "Mervue",
+    "image": "/sites/shopivet/products/energy-1000-ab-racing-boosters-for-maximum-energy-60ml-485890_ccc724b8-f033-45ec-b7da-15b41d0179c2.jpg",
+    "hoverImage": null,
+    "price": "121.00 د.إ.",
+    "compareAt": "150.15 د.إ.",
+    "salePercent": 19,
+    "rating": 5.0,
+    "reviews": 1
+   },
+   {
+    "title": "CPV-Ag Healvet - Rapid test for Parvo in dogs 1 test",
+    "href": "/collections/discounts/products/cpv-ag-1-tests-healvet-rapid-test-for-parvo-in-dogs",
+    "handle": "cpv-ag-1-tests-healvet-rapid-test-for-parvo-in-dogs",
+    "vendor": "Healvet",
+    "image": "/sites/shopivet/products/cpv-ag-1-tests-healvet-rapid-test-for-parvo-in-dogs-987096.jpg",
+    "hoverImage": null,
+    "price": "22.00 د.إ.",
+    "compareAt": "40.43 د.إ.",
+    "salePercent": 46,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Elite Flex Forte 150ml Support Natural Mobility for Dogs",
+    "href": "/collections/discounts/products/elite-flex-forte-150ml",
+    "handle": "elite-flex-forte-150ml",
+    "vendor": "Mervue",
+    "image": "/sites/shopivet/products/elite-flex-forte-150ml-support-natural-mobility-589692.jpg",
+    "hoverImage": null,
+    "price": "55.00 د.إ.",
+    "compareAt": "110.00 د.إ.",
+    "salePercent": 50,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Edo Cozink 100ml",
+    "href": "/collections/discounts/products/edo-cozink-100ml",
+    "handle": "edo-cozink-100ml",
+    "vendor": "Edo",
+    "image": "/sites/shopivet/products/edo-cozink-100ml-295542_d2739ede-9ab1-4b91-be62-3ff195c781ee.jpg",
+    "hoverImage": "/sites/shopivet/products/edo-cozink-100ml-291817.jpg",
+    "price": "138.60 د.إ.",
+    "compareAt": "161.70 د.إ.",
+    "salePercent": 14,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Edo Antripan 100ml",
+    "href": "/collections/discounts/products/edo-antripan-100ml",
+    "handle": "edo-antripan-100ml",
+    "vendor": "Edo",
+    "image": "/sites/shopivet/products/edo-antripan-100ml-124798_96606dac-62e0-4792-9f94-208bf347b362.jpg",
+    "hoverImage": "/sites/shopivet/products/edo-antripan-100ml-721574.jpg",
+    "price": "138.60 د.إ.",
+    "compareAt": "161.70 د.إ.",
+    "salePercent": 14,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "CANKILL Plus 40% 100g for Canker",
+    "href": "/collections/discounts/products/cankill-plus-40-100g",
+    "handle": "cankill-plus-40-100g",
+    "vendor": "Gozel",
+    "image": "/sites/shopivet/products/1_9c38c5f9-adcb-4f87-8789-2904f4f1257b.jpg",
+    "hoverImage": "/sites/shopivet/products/3_94ef8d0d-796b-4315-a1b8-e4cef712b9e5.png",
+    "price": "115.50 د.إ.",
+    "compareAt": "138.60 د.إ.",
+    "salePercent": 17,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Moderna Plastic Cushion Domus-Dog Bed[Color - Black, Size - XXL]",
+    "href": "/collections/discounts/products/moderna-plastic-cushion-domus-dog-bedcolor-black-size-xxl-112286",
+    "handle": "moderna-plastic-cushion-domus-dog-bedcolor-black-size-xxl-112286",
+    "vendor": "Moderna Pets",
+    "image": "/sites/shopivet/products/5BMOD-H290-0015-00-DIS_5D_20Moderna_20Plastic_20Cushion_20Domus-Dog_20Bed_5BColor_20-_20Black_2C_20Size_20-_20XXL_5D.jpg",
+    "hoverImage": null,
+    "price": "150.15 د.إ.",
+    "compareAt": "217.80 د.إ.",
+    "salePercent": 31,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "BIOPET Sensitive Skin Puppy Shampoo 200ml",
+    "href": "/collections/discounts/products/biopet-puppy-200ml",
+    "handle": "biopet-puppy-200ml",
+    "vendor": "INOBIO",
+    "image": "/sites/shopivet/products/biopet-puppy-shampoo-200ml-612856_6bcccc92-36fd-4ff9-a449-ee5f5826b00b.png",
+    "hoverImage": "/sites/shopivet/products/biopet-puppy-shampoo-200ml-963155.png",
+    "price": "28.88 د.إ.",
+    "compareAt": "57.75 د.إ.",
+    "salePercent": 50,
+    "rating": null,
+    "reviews": 0
+   }
+  ],
+  "viewAll": {
+   "title": "تسوق كل العروض",
+   "href": "/collections/discounts"
+  }
+ },
+ "dogFood": {
+  "heading": "طعام الكلاب المميز",
+  "items": [
+   {
+    "title": "Monello Dog Puppies - 15kg",
+    "href": "/collections/dry-food-for-dogs/products/monello-dog-puppies-15kg-1",
+    "handle": "monello-dog-puppies-15kg-1",
+    "vendor": "Excellent",
+    "image": "/sites/shopivet/products/monello-dog-puppies-15kg-1887465.jpg",
+    "hoverImage": "/sites/shopivet/products/monello-dog-puppies-15kg-9578727.png",
+    "price": "187.00 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "PRO PLAN Veterinary Diets Urinary for Adult Dogs 3kg",
+    "href": "/collections/dry-food-for-dogs/products/ppvd-canine-urinary",
+    "handle": "ppvd-canine-urinary",
+    "vendor": "NESTLE",
+    "image": "/sites/shopivet/products/12483428.jpg",
+    "hoverImage": null,
+    "price": "207.67 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Excellence - Dog Dry Mini Adult with Chicken -800g",
+    "href": "/collections/dry-food-for-dogs/products/excellence-dog-dry-mini-adult-800g",
+    "handle": "excellence-dog-dry-mini-adult-800g",
+    "vendor": "Special Dog Excellence",
+    "image": "/sites/shopivet/products/excellence-dog-dry-mini-adult-800g-4044536.jpg",
+    "hoverImage": null,
+    "price": "42.90 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Medpro Calmeze Plus Cat Gel 50ml",
+    "href": "/collections/dry-food-for-dogs/products/calmeze-plus-cat-gel-50ml",
+    "handle": "calmeze-plus-cat-gel-50ml",
+    "vendor": "Medpro",
+    "image": "/sites/shopivet/products/calmeze-plus-cat-gel-50ml-9116583.jpg",
+    "hoverImage": null,
+    "price": "148.45 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Royal Canin Size Health Nutrition Mini Adult 8 kg",
+    "href": "/collections/dry-food-for-dogs/products/12808-size-health-nutrition-mini-adult-8-kg",
+    "handle": "12808-size-health-nutrition-mini-adult-8-kg",
+    "vendor": "Royal Canin",
+    "image": "/sites/shopivet/products/size-health-nutrition-mini-adult-8-kg-1.jpg",
+    "hoverImage": "/sites/shopivet/products/size-health-nutrition-mini-adult-8-kg-2.jpg",
+    "price": "336.05 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Royal Canin Size Health Nutrition Mini Adult 2 kg",
+    "href": "/collections/dry-food-for-dogs/products/12807-size-health-nutrition-mini-adult-2-kg",
+    "handle": "12807-size-health-nutrition-mini-adult-2-kg",
+    "vendor": "Royal Canin",
+    "image": "/sites/shopivet/products/size-health-nutrition-mini-adult-2-kg-1.jpg",
+    "hoverImage": "/sites/shopivet/products/size-health-nutrition-mini-adult-2-kg-2.jpg",
+    "price": "112.75 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Hill’s Science Plan Small & Mini Mature Adult 7+ Dog Food With Chicken (3kg)",
+    "href": "/collections/dry-food-for-dogs/products/hill-s-science-plan-small-mini-mature-adult-7-dog-food-with-chicken-3kg",
+    "handle": "hill-s-science-plan-small-mini-mature-adult-7-dog-food-with-chicken-3kg",
+    "vendor": "Hill's Science Plan",
+    "image": "/sites/shopivet/products/hills-science-plan-small-mini-mature-adult-7-dog-food-with-chicken-3kg-6605114.jpg",
+    "hoverImage": "/sites/shopivet/products/hills-science-plan-small-mini-mature-adult-7-dog-food-with-chicken-3kg-8991764.jpg",
+    "price": "177.18 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Harringtons Just 6 Lamb Grain Free Adult Dry Dog Food - 12KG",
+    "href": "/collections/dry-food-for-dogs/products/harringtons-just-6-lamb-grain-free-adult-dry-dog-food-12kg",
+    "handle": "harringtons-just-6-lamb-grain-free-adult-dry-dog-food-12kg",
+    "vendor": "Harringtons",
+    "image": "/sites/shopivet/products/harringtons-just-6-lamb-grain-free-adult-dry-dog-food-12kg-8592775.jpg",
+    "hoverImage": "/sites/shopivet/products/harringtons-just-6-lamb-grain-free-adult-dry-dog-food-12kg-2268973.jpg",
+    "price": "435.60 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   }
+  ],
+  "viewAll": {
+   "title": "تسوق طعام الكلاب",
+   "href": "/collections/dry-food-for-dogs"
+  }
+ },
+ "catFood": {
+  "heading": "طعام القطط المميز",
+  "items": [
+   {
+    "title": "Feline Care Nutrition Digestive Care 2 KG",
+    "href": "/collections/dry-food-for-cats/products/royal-canin-digestive-care-2kg",
+    "handle": "royal-canin-digestive-care-2kg",
+    "vendor": "Royal Canin",
+    "image": "/sites/shopivet/products/royal-canin-digestive-care-2kg-379499.jpg",
+    "hoverImage": "/sites/shopivet/products/royal-canin-digestive-care-2kg-843163.jpg",
+    "price": "165.55 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Monello Adult Cat Mix (Salmon and Chicken Flavor) - 1kg",
+    "href": "/collections/dry-food-for-cats/products/monello-adult-cat-mix-salmon-and-chicken-flavor-1kg",
+    "handle": "monello-adult-cat-mix-salmon-and-chicken-flavor-1kg",
+    "vendor": "Excellent",
+    "image": "/sites/shopivet/products/monello-adult-cat-mix-salmon-and-chicken-flavor-1kg-8629248.png",
+    "hoverImage": "/sites/shopivet/products/monello-adult-cat-mix-salmon-and-chicken-flavor-1kg-5504132.png",
+    "price": "28.88 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Monello Adult Cat Mix (Salmon and Chicken Flavor) - 15kg",
+    "href": "/collections/dry-food-for-cats/products/monello-adult-cat-mix-salmon-and-chicken-flavor-15kg-1",
+    "handle": "monello-adult-cat-mix-salmon-and-chicken-flavor-15kg-1",
+    "vendor": "Excellent",
+    "image": "/sites/shopivet/products/monello-adult-cat-mix-salmon-and-chicken-flavor-15kg-5893151.png",
+    "hoverImage": "/sites/shopivet/products/monello-adult-cat-mix-salmon-and-chicken-flavor-15kg-4059056.png",
+    "price": "196.35 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Monello Adult Cat Hairball (Chicken and Fish Flavor) - 1kg",
+    "href": "/collections/dry-food-for-cats/products/monello-adult-cat-hairball-chicken-and-fish-flavor-1kg",
+    "handle": "monello-adult-cat-hairball-chicken-and-fish-flavor-1kg",
+    "vendor": "Excellent",
+    "image": "/sites/shopivet/products/monello-adult-cat-hairball-chicken-and-fish-flavor-1kg-8807966.jpg",
+    "hoverImage": "/sites/shopivet/products/monello-adult-cat-hairball-chicken-and-fish-flavor-1kg-4672752.jpg",
+    "price": "28.88 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Feline Health Nutrition Kitten 2 KG",
+    "href": "/collections/dry-food-for-cats/products/feline-health-nutrition-kitten-2-kg",
+    "handle": "feline-health-nutrition-kitten-2-kg",
+    "vendor": "Royal Canin",
+    "image": "/sites/shopivet/products/feline-health-nutrition-kitten-2-kg-119276.jpg",
+    "hoverImage": "/sites/shopivet/products/feline-health-nutrition-kitten-2-kg-921067.jpg",
+    "price": "144.38 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Monello Adult Cat Mix (Salmon and Chicken Flavor) - 7kg",
+    "href": "/collections/dry-food-for-cats/products/monello-adult-cat-mix-salmon-and-chicken-flavor-7kg-1",
+    "handle": "monello-adult-cat-mix-salmon-and-chicken-flavor-7kg-1",
+    "vendor": "Excellent",
+    "image": "/sites/shopivet/products/monello-adult-cat-mix-salmon-and-chicken-flavor-7kg-2523109.png",
+    "hoverImage": "/sites/shopivet/products/monello-adult-cat-mix-salmon-and-chicken-flavor-7kg-4071248.png",
+    "price": "115.50 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Monello Adult Cat Sterilized Turkey and Salmon 1kg",
+    "href": "/collections/dry-food-for-cats/products/monello-adult-cat-sterilized-turkey-and-salmon-1kg",
+    "handle": "monello-adult-cat-sterilized-turkey-and-salmon-1kg",
+    "vendor": "Excellent",
+    "image": "/sites/shopivet/products/monello-adult-cat-sterilized-turkey-and-salmon-1kg-9501148.png",
+    "hoverImage": null,
+    "price": "28.88 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Feline Health Nutrition Mother & Babycat 2kg",
+    "href": "/collections/dry-food-for-cats/products/royal-canin-mother-babycat-dry-food-2kg",
+    "handle": "royal-canin-mother-babycat-dry-food-2kg",
+    "vendor": "Royal Canin",
+    "image": "/sites/shopivet/products/royal-canin-mother-babycat-dry-food-2kg-199882.jpg",
+    "hoverImage": "/sites/shopivet/products/royal-canin-mother-babycat-dry-food-2kg-459039.jpg",
+    "price": "155.93 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   }
+  ],
+  "viewAll": {
+   "title": "تسوق طعام القطط",
+   "href": "/collections/dry-food-for-cats"
+  }
+ },
+ "rescue": {
+  "pill": "خصم 10% لمنقذي الحيوانات",
+  "heading": "أنت تنقذهم… ونحن نساعدك في رعايتهم",
+  "body": "المنقذون الأفراد والملاجئ وفرق الإنقاذ يمكنهم التقديم على خصم دائم 10% على كل المنتجات. بعد التحقق من عملك في الإنقاذ يُضاف الخصم إلى حسابك تلقائياً.",
+  "points": [
+   "على كل المنتجات",
+   "في كل طلب",
+   "يُطبَّق تلقائياً"
+  ],
+  "cta": {
+   "title": "قدّم الآن",
+   "href": "/pages/animal-rescuers"
+  },
+  "image": "/sites/shopivet/home/photo-1563460716037-460a3ad24ba9.jpg",
+  "imageAlt": "كلب وقطة منقذان يستريحان معاً"
+ },
+ "horseHealth": {
+  "heading": "صحة الخيول",
+  "items": [
+   {
+    "title": "Super Vitamina B12 5500 30 ml",
+    "href": "/collections/horse-health-home/products/super-vitamina-b12-5500-100-ml",
+    "handle": "super-vitamina-b12-5500-100-ml",
+    "vendor": "Tornel",
+    "image": "/sites/shopivet/products/super-vitamina-b12-5500-30-ml-469216_478f3d10-d6bc-44c6-bab7-51865b6e72d3.jpg",
+    "hoverImage": "/sites/shopivet/products/super-vitamina-b12-5500-30-ml-159742.jpg",
+    "price": "127.05 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Sodium Bicarb 8.4% 50ml",
+    "href": "/collections/horse-health-home/products/sodium-bicarb-8-4",
+    "handle": "sodium-bicarb-8-4",
+    "vendor": "Mega",
+    "image": "/sites/shopivet/products/sodium-bicarb-84-50ml-107422.jpg",
+    "hoverImage": null,
+    "price": "28.88 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": 5.0,
+    "reviews": 1
+   },
+   {
+    "title": "HAEMO PLUS 150 100 ml",
+    "href": "/collections/horse-health-home/products/haemo-plus-100-ml",
+    "handle": "haemo-plus-100-ml",
+    "vendor": "Mega",
+    "image": "/sites/shopivet/products/haemo-15-plus-100-ml-673887.png",
+    "hoverImage": "/sites/shopivet/products/haemo-15-plus-100-ml-598491.png",
+    "price": "103.95 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Lactanase 100ml",
+    "href": "/collections/horse-health-home/products/lactanase-inj-100ml",
+    "handle": "lactanase-inj-100ml",
+    "vendor": "Ceva",
+    "image": "/sites/shopivet/products/lactanase-inj-100ml-392679.jpg",
+    "hoverImage": "/sites/shopivet/products/lactanase-inj-100ml-107412.jpg",
+    "price": "207.90 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "A.M.P.5 20ml",
+    "href": "/collections/horse-health-home/products/a-m-p-5-20ml",
+    "handle": "a-m-p-5-20ml",
+    "vendor": "Ceva",
+    "image": "/sites/shopivet/products/amp5-20ml-974218_4a212b9d-0216-4e0f-9298-614985b76110.jpg",
+    "hoverImage": "/sites/shopivet/products/amp5-20ml-301523.jpg",
+    "price": "184.80 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Ashi-Eye Pink Eye Ointment (conjunctivitis)",
+    "href": "/collections/horse-health-home/products/ashi-eye-pink-eye-ointment",
+    "handle": "ashi-eye-pink-eye-ointment",
+    "vendor": "ALS",
+    "image": "/sites/shopivet/products/ashi-eye-pink-eye-ointment-530373_5959b069-ba4d-40f5-ad45-3d6f6561500d.png",
+    "hoverImage": null,
+    "price": "34.65 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "MV CHINFIELD 50ml",
+    "href": "/collections/horse-health-home/products/mv-chinfield",
+    "handle": "mv-chinfield",
+    "vendor": "CHINFIELD",
+    "image": "/sites/shopivet/products/mv-chinfield-352801.jpg",
+    "hoverImage": "/sites/shopivet/products/mv-chinfield-318777.jpg",
+    "price": "190.58 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "Finadyne 50ml",
+    "href": "/collections/horse-health-home/products/finadyne-50ml",
+    "handle": "finadyne-50ml",
+    "vendor": "MSD",
+    "image": "/sites/shopivet/products/finadyne-50ml-474692_5640f4b9-c92f-468a-a18b-f50bba6f81b6.jpg",
+    "hoverImage": null,
+    "price": "184.80 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "L-carnitine 100ml for horses and dogs",
+    "href": "/collections/horse-health-home/products/l-carnitine-injection-100ml",
+    "handle": "l-carnitine-injection-100ml",
+    "vendor": "Ceva",
+    "image": "/sites/shopivet/products/l-carnitine-injection-100ml-282538_edbc0410-5be9-4b94-ae40-f5a0c0e5d2bc.jpg",
+    "hoverImage": "/sites/shopivet/products/l-carnitine-injection-100ml-902689.jpg",
+    "price": "259.88 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   },
+   {
+    "title": "DMG 100ml",
+    "href": "/collections/horse-health-home/products/dmg-100ml",
+    "handle": "dmg-100ml",
+    "vendor": "Ceva",
+    "image": "/sites/shopivet/products/dmg-100ml-605966_8cf435d7-96ed-4142-a6cd-40a9c825fe19.jpg",
+    "hoverImage": "/sites/shopivet/products/dmg-100ml-419199.jpg",
+    "price": "254.10 د.إ.",
+    "compareAt": null,
+    "salePercent": null,
+    "rating": null,
+    "reviews": 0
+   }
+  ],
+  "viewAll": {
+   "title": "تسوق منتجات الخيول",
+   "href": "/collections/horse-health-home"
+  }
+ },
+ "brands": {
+  "heading": "شركات نثق في منتجاتها",
+  "items": [
+   {
+    "title": "Dechra",
+    "href": "/collections/dechra",
+    "image": "/sites/shopivet/brands/dechra-823734.jpg"
+   },
+   {
+    "title": "Ceva Sante Animale",
+    "href": "/collections/ceva-sante-animale",
+    "image": "/sites/shopivet/brands/ceva-sante-animale-282809.png"
+   },
+   {
+    "title": "Boehringer Ingelheim",
+    "href": "/collections/boehringer-ingelheim",
+    "image": "/sites/shopivet/brands/brand-boehringer-ingelheim.jpg"
+   },
+   {
+    "title": "Troy",
+    "href": "/collections/troy",
+    "image": "/sites/shopivet/brands/troy-501197.jpg"
+   },
+   {
+    "title": "Vetoquinol",
+    "href": "/collections/vetoquinol",
+    "image": "/sites/shopivet/brands/brand-vetoquinol.jpg"
+   },
+   {
+    "title": "Zoetis",
+    "href": "/collections/zoetis",
+    "image": "/sites/shopivet/brands/zoetis-441333.png"
+   },
+   {
+    "title": "MSD",
+    "href": "/collections/msd",
+    "image": "/sites/shopivet/brands/brand-msd.jpg"
+   },
+   {
+    "title": "Himalaya",
+    "href": "/collections/himalaya",
+    "image": "/sites/shopivet/brands/himalaya-439074.jpg"
+   },
+   {
+    "title": "KYRON LABORATORIES",
+    "href": "/collections/kyron-laboratories",
+    "image": "/sites/shopivet/brands/kyron-laboratories-165655.jpg"
+   },
+   {
+    "title": "Happy Cat",
+    "href": "/collections/happy-cat",
+    "image": "/sites/shopivet/brands/happy-cat-313685.png"
+   },
+   {
+    "title": "Versele-Laga",
+    "href": "/collections/versele-laga",
+    "image": "/sites/shopivet/brands/versele-laga-138516.png"
+   },
+   {
+    "title": "Nekton",
+    "href": "/collections/nekton",
+    "image": "/sites/shopivet/brands/nekton-738475.jpg"
+   }
+  ]
+ },
+ "blog": {
+  "heading": "أحدث المقالات",
+  "items": [
+   {
+    "title": "أفضل علاج للكوكسيديا: كيف تختار المنتج المناسب لحيوانك",
+    "href": "/blogs/news/best-coccidiosis-treatment-guide",
+    "date": "17 ديسمبر 2026",
+    "datetime": "2026-12-17T04:35:01Z",
+    "excerpt": "دليل بسيط يساعدك على اختيار أفضل علاج للكوكسيديا حسب نوع الحيوان وشكل الدواء. نعرض لك أربعة خيارات متوفرة في شوبيفيت مع طريقة الاستخدام والأخطاء الشائعة.",
+    "image": "/sites/shopivet/blog/tolacox-1-liter-267037_7f6c3e28-9c1a-491c-b597-b4baa60b015d.jpg"
+   },
+   {
+    "title": "أفضل علاج مشاكل الكلى للحيوانات: كيف تختار المنتج المناسب",
+    "href": "/blogs/news/best-kidney-problems-treatment-animals",
+    "date": "14 ديسمبر 2026",
+    "datetime": "2026-12-14T04:34:52Z",
+    "excerpt": "دليل بسيط يساعدك على اختيار أفضل علاج مشاكل الكلى للحيوانات حسب نوع الحيوان وحالته. نعرض لك أغذية رطبة للقطط ومنتجات لدعم الجهاز البولي للمواشي والدواجن.",
+    "image": "/sites/shopivet/blog/wet-food-kidneyrenal-diet-duck16pcs-x-100g-585880.jpg"
+   },
+   {
+    "title": "أفضل مضاد حساسية للحيوانات: كيف تختار المنتج المناسب",
+    "href": "/blogs/news/best-allergy-medication-for-animals",
+    "date": "10 ديسمبر 2026",
+    "datetime": "2026-12-10T04:35:03Z",
+    "excerpt": "دليل مبسط لاختيار أفضل مضاد حساسية للحيوانات حسب نوع الحيوان والأعراض وشكل المنتج. نقارن بين محلولين وأقراص ومرهم موضعي لتعرف أيها يناسبك.",
+    "image": "/sites/shopivet/blog/allergine-plus-antihistamine-100ml-285995.jpg"
+   },
+   {
+    "title": "أفضل علاج مشاكل الهضم للحيوانات: كيف تختار المنتج المناسب",
+    "href": "/blogs/news/best-digestive-problems-treatment-for-pets",
+    "date": "7 ديسمبر 2026",
+    "datetime": "2026-12-07T04:34:55Z",
+    "excerpt": "دليل بسيط يساعدك على اختيار منتج مناسب لانتفاخ البطن وضعف الشهية وضعف الهضم عند القطط والكلاب والحمام والخيول والماشية. نعرض أربعة خيارات من متجر شوبيفيت مع طريقة الاستخدام وأهم الأخطاء الشائعة.",
+    "image": "/sites/shopivet/blog/veticoal-charcoal-paste-for-cats-and-dogs-386864_2b46eb91-252f-40e5-a448-2c1d5c23ef41.jpg"
+   },
+   {
+    "title": "أفضل غسول عين للكلاب والقطط: تنظيف العين وإزالة بقع الدموع",
+    "href": "/blogs/news/best-eye-wash-dogs-cats",
+    "date": "5 ديسمبر 2026",
+    "datetime": "2026-12-05T15:44:48Z",
+    "excerpt": "دليل بسيط لاختيار أفضل غسول عين للكلاب والقطط، مع مقارنة بين غسول العين ومزيل بقع الدموع وقطرة العين والمضاد الحيوي. تعرف على طريقة الاستخدام والأخطاء الشائعة ومتى تراجع الطبيب البيطري.",
+    "image": "/sites/shopivet/blog/eye-wash-30ml-326342.jpg"
+   },
+   {
+    "title": "علاج فطريات والتهابات الجلد عند الكلاب: كيف تختار",
+    "href": "/blogs/news/dog-skin-fungus-infection-treatment",
+    "date": "5 ديسمبر 2026",
+    "datetime": "2026-12-05T10:48:18Z",
+    "excerpt": "حكة وتساقط شعر وبقع حمراء عند كلبك؟ دليل مختصر لاختيار علاج فطريات والتهابات الجلد عند الكلاب: كريم، معلق موضعي، أقراص أو مكمل مناعة، مع منتجات متوفرة للطلب.",
+    "image": "/sites/shopivet/blog/ilium-dermotic-ear-skin-suspension-20ml-844133.jpg"
+   },
+   {
+    "title": "أفضل علاج ديدان للقطط: الأنواع وكيف تختار",
+    "href": "/blogs/news/best-cat-dewormer-guide",
+    "date": "5 ديسمبر 2026",
+    "datetime": "2026-12-05T10:47:24Z",
+    "excerpt": "تبحث عن أفضل علاج ديدان للقطط؟ دليل مختصر يشرح الفرق بين الأقراص والشراب، وكيف تختار حسب عمر قطتك ووزنها، مع منتجات متوفرة للطلب.",
+    "image": "/sites/shopivet/blog/caniverm-forte-tablets-07-g-per-10-kg-552150.jpg"
+   },
+   {
+    "title": "علاج الديدان في الأغنام والماعز: دليل اختيار مضاد الديدان",
+    "href": "/blogs/news/sheep-goat-dewormer-guide",
+    "date": "30 نوفمبر 2026",
+    "datetime": "2026-11-30T04:36:31Z",
+    "excerpt": "هزال وإسهال وفقر دم في قطيعك؟ دليل طبيب بيطري لعلاج الديدان في الأغنام والماعز: العلامات، أنواع مضادات الديدان، الجرعة حسب النشرة وفترة السحب.",
+    "image": "/sites/shopivet/blog/f806ca7c-b3b2-4935-9ad4-419f8c0ea3f3-Background_Removed.png"
+   }
+  ]
+ },
+ "footer": {
+  "columns": [
+   {
+    "title": "الأقسام",
+    "links": [
+     {
+      "title": "الصحة",
+      "href": "/collections/animal-health-products"
+     },
+     {
+      "title": "الطعام",
+      "href": "/collections/food"
+     },
+     {
+      "title": "تسوق حسب المرض",
+      "href": "/collections/veterinary-diseases"
+     },
+     {
+      "title": "العروض",
+      "href": "/collections/discounts"
+     },
+     {
+      "title": "المقالات",
+      "href": "/blogs/news"
+     },
+     {
+      "title": "منقذي الحيوانات",
+      "href": "/pages/animal-rescuers"
+     },
+     {
+      "title": "برنامج الولاء",
+      "href": "/pages/joy-loyalty-page"
+     }
+    ]
+   },
+   {
+    "title": "سياسات المتجر",
+    "links": [
+     {
+      "title": "اتصل بنا",
+      "href": "/pages/contact"
+     },
+     {
+      "title": "الأسئلة الشائعة",
+      "href": "/pages/%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9"
+     },
+     {
+      "title": "الشروط والأحكام",
+      "href": "/policies/terms-of-service"
+     },
+     {
+      "title": "سياسة الخصوصية",
+      "href": "/policies/privacy-policy"
+     },
+     {
+      "title": "سياسة الشحن",
+      "href": "/policies/shipping-policy"
+     },
+     {
+      "title": "سياسة الاسترجاع",
+      "href": "/policies/refund-policy"
+     },
+     {
+      "title": "حذف الحساب",
+      "href": "/pages/delete-account"
+     }
+    ]
+   },
+   {
+    "title": "التسجيل في النشرة البريدية",
+    "links": []
+   }
+  ],
+  "social": [
+   {
+    "name": "Facebook",
+    "href": "https://www.facebook.com/61578206593518"
+   },
+   {
+    "name": "Twitter",
+    "href": "https://twitter.com/Shopivet"
+   },
+   {
+    "name": "Instagram",
+    "href": "https://www.instagram.com/shopivet"
+   },
+   {
+    "name": "YouTube",
+    "href": "https://www.youtube.com/@shopivet"
+   },
+   {
+    "name": "TikTok",
+    "href": "https://www.tiktok.com/@shopivet"
+   },
+   {
+    "name": "Snapchat",
+    "href": "https://www.snapchat.com/add/shopivet"
+   }
+  ],
+  "apps": [
+   {
+    "href": "https://play.google.com/store/apps/details?id=com.squireapps.shopivet",
+    "image": "/sites/shopivet/footer/google-play-badge.png"
+   },
+   {
+    "href": "https://apps.apple.com/eg/app/%D8%B4%D9%88%D8%A8%D9%8A%D9%81%D9%8A%D8%AA/id1619325482",
+    "image": "/sites/shopivet/footer/app-store-badge.svg"
+   }
+  ],
+  "images": [
+   "/sites/shopivet/footer/99_4387d708-0dd9-46f4-97d9-a10a2a2adf5c.png",
+   "/sites/shopivet/footer/google-play-badge.png",
+   "/sites/shopivet/footer/app-store-badge.svg",
+   "/sites/shopivet/footer/payment-methods-2026-hd2.png"
+  ],
+  "about": "الشارقة - الامارات العربية المتحدة LN. 803225, NOL-22-100000518, TRN:104416682300003 Under license of PHYTOCHEM LTD,1-75 Shelton Street, Covent Garden, London, UKR.N.13938076 - Prices include VAT info@shopivet.com +971502907064",
+  "copyright": "جميع الحقوق © محفوظة لموقع شوبيفيت دوت كوم، علامة تجارية رقم 413137 ومحمية بموجب القانون",
+  "raw_text": "الشارقة - الامارات العربية المتحدة LN. 803225, NOL-22-100000518, TRN:104416682300003 Under license of PHYTOCHEM LTD,1-75 Shelton Street, Covent Garden, London, UKR.N.13938076 - Prices include VAT info@shopivet.com +971502907064 Facebook Twitter Instagram YouTube TikTok Snapchat الأقسام الصحة الطعام تسوق حسب المرض العروض المقالات منقذي الحيوانات برنامج الولاء سياسات المتجر اتصل بنا الأسئلة الشائعة الشروط والأحكام سياسة الخصوصية سياسة الشحن سياسة الاسترجاع حذف الحساب التسجيل في النشرة البريدية اشترك في نشرتنا البريدية الآن واحصل على خصم ٥٪ من قيمة أول طلب اشتراك"
+ }
+}

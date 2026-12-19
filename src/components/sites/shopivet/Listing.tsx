@@ -1,0 +1,240 @@
+import Link from "next/link";
+import { type ListQuery, type ListResult, SORTS, toProduct } from "@/lib/catalog";
+import { ProductCard } from "./ProductCard";
+import { SortSelect } from "./SortSelect";
+import s from "./listing.module.css";
+
+type Crumb = { title: string; href?: string };
+
+/** Heading band shared by collection, search and product pages (source: "unified page heading"). */
+export function PageHeading({ title, crumbs, count }: { title: string; crumbs: Crumb[]; count?: number }) {
+  return (
+    <div className={s.heading}>
+      <div className={`sv-container ${s.headingInner}`}>
+        <Breadcrumbs crumbs={crumbs} />
+        <h1 className={s.title}>{title}</h1>
+        {count != null && <span className={s.count}>{count.toLocaleString("en-US")} منتج</span>}
+      </div>
+    </div>
+  );
+}
+
+export function Breadcrumbs({ crumbs, className = "" }: { crumbs: Crumb[]; className?: string }) {
+  return (
+    <nav className={`${s.bc} ${className}`} aria-label="مسار التنقل">
+      <Link href="/" className={s.bcHome}>
+        الرئيسية
+      </Link>
+      {crumbs.map((c, i) => (
+        <span key={i} className={s.bcItem}>
+          <span className={s.bcSep} aria-hidden="true">
+            ›
+          </span>
+          {c.href ? <Link href={c.href}>{c.title}</Link> : <span aria-current="page">{c.title}</span>}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+const isFiltered = (q: ListQuery) => q.inStock || Boolean(q.animal || q.vendor) || q.min != null || q.max != null;
+
+/** Build a listing URL from the current query plus changes; page resets unless set. */
+function hrefWith(basePath: string, q: ListQuery, extra: Record<string, string>, change: Partial<Record<string, string | null>>) {
+  const params = new URLSearchParams(extra);
+  const state: Record<string, string | null> = {
+    sort: q.sort === "featured" ? null : q.sort,
+    stock: q.inStock ? "1" : null,
+    animal: q.animal,
+    vendor: q.vendor,
+    min: q.min == null ? null : String(q.min),
+    max: q.max == null ? null : String(q.max),
+    page: null,
+    ...change,
+  };
+  for (const [k, v] of Object.entries(state)) if (v) params.set(k, v);
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
+}
+
+function FilterLink({ href, on, label, count }: { href: string; on: boolean; label: string; count: number }) {
+  return (
+    <li>
+      <Link href={href} className={`${s.filterLink} ${on ? s.filterOn : ""}`} aria-current={on ? "true" : undefined} scroll={false}>
+        <span className={s.check} aria-hidden="true" />
+        <span>
+          {label} <span className={s.filterCount}>({count})</span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+function Filters({ result, q, basePath, extra }: { result: ListResult; q: ListQuery; basePath: string; extra: Record<string, string> }) {
+  const url = (change: Partial<Record<string, string | null>>) => hrefWith(basePath, q, extra, change);
+  const active = isFiltered(q);
+  const vendor = (v: { name: string; count: number }) => (
+    <FilterLink
+      key={v.name}
+      href={url({ vendor: q.vendor === v.name ? null : v.name })}
+      on={q.vendor === v.name}
+      label={v.name}
+      count={v.count}
+    />
+  );
+  return (
+    <>
+      {active && (
+        <Link className={s.clear} href={url({ stock: null, animal: null, vendor: null, min: null, max: null })} scroll={false}>
+          مسح الكل
+        </Link>
+      )}
+      <div className={s.widget}>
+        <h2 className={s.widgetTitle}>التوفر</h2>
+        <ul className={s.filterList}>
+          <FilterLink href={url({ stock: q.inStock ? null : "1" })} on={q.inStock} label="متوفر" count={result.facets.inStock} />
+        </ul>
+      </div>
+      <form className={s.widget} action={basePath} key={`${q.min}-${q.max}`}>
+        <h2 className={s.widgetTitle}>السعر (درهم)</h2>
+        {[...new URLSearchParams(url({ min: null, max: null }).split("?")[1] ?? "")].map(([k, v]) => (
+          <input key={k} type="hidden" name={k} value={v} />
+        ))}
+        <div className={s.priceRow}>
+          <input name="min" type="number" min={0} step="any" inputMode="decimal" defaultValue={q.min ?? ""} placeholder="من" aria-label="أقل سعر" />
+          <input name="max" type="number" min={0} step="any" inputMode="decimal" defaultValue={q.max ?? ""} placeholder="إلى" aria-label="أعلى سعر" />
+          <button>تطبيق</button>
+        </div>
+      </form>
+      {result.facets.animals.length > 0 && (
+        <div className={s.widget}>
+          <h2 className={s.widgetTitle}>نوع الحيوان</h2>
+          <ul className={s.filterList}>
+            {result.facets.animals.map((a) => (
+              <FilterLink
+                key={a.tag}
+                href={url({ animal: q.animal === a.tag ? null : a.tag })}
+                on={q.animal === a.tag}
+                label={a.label}
+                count={a.count}
+              />
+            ))}
+          </ul>
+        </div>
+      )}
+      {result.facets.vendors.length > 1 && (
+        <div className={s.widget}>
+          <h2 className={s.widgetTitle}>العلامة التجارية</h2>
+          <ul className={s.filterList}>
+            {result.facets.vendors.slice(0, 12).map(vendor)}
+          </ul>
+          {result.facets.vendors.length > 12 && (
+            <details open={result.facets.vendors.slice(12).some((v) => v.name === q.vendor)}>
+              <summary className={s.moreVendors}>علامات أكثر</summary>
+              <ul className={s.filterList}>{result.facets.vendors.slice(12).map(vendor)}</ul>
+            </details>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
+function Pagination({ result, q, basePath, extra }: { result: ListResult; q: ListQuery; basePath: string; extra: Record<string, string> }) {
+  if (result.pages <= 1) return null;
+  const url = (p: number) => hrefWith(basePath, q, extra, { page: p > 1 ? String(p) : null });
+  const nums = new Set([1, result.pages, result.page - 1, result.page, result.page + 1]);
+  const list = [...nums].filter((n) => n >= 1 && n <= result.pages).sort((a, b) => a - b);
+  return (
+    <nav className={s.pagination} aria-label="الصفحات">
+      {result.page > 1 && (
+        <Link className={s.pageBtn} href={url(result.page - 1)} aria-label="الصفحة السابقة">
+          ›
+        </Link>
+      )}
+      {list.map((n, i) => (
+        <span key={n} className={s.pageGroup}>
+          {i > 0 && n - list[i - 1] > 1 && <span className={s.gap}>…</span>}
+          {n === result.page ? (
+            <span className={`${s.pageBtn} ${s.pageOn}`} aria-current="page">
+              {n}
+            </span>
+          ) : (
+            <Link className={s.pageBtn} href={url(n)}>
+              {n}
+            </Link>
+          )}
+        </span>
+      ))}
+      {result.page < result.pages && (
+        <Link className={`${s.pageBtn} ${s.next}`} href={url(result.page + 1)}>
+          الصفحة التالية
+        </Link>
+      )}
+    </nav>
+  );
+}
+
+export function Listing({
+  result,
+  q,
+  basePath,
+  extra = {},
+  empty,
+}: {
+  result: ListResult;
+  q: ListQuery;
+  basePath: string;
+  extra?: Record<string, string>;
+  empty: React.ReactNode;
+}) {
+  const hasFacets = result.total > 0 || isFiltered(q);
+  const activeCount = Number(q.min != null || q.max != null) + Number(q.inStock) + Number(Boolean(q.animal)) + Number(Boolean(q.vendor));
+  return (
+    <div className={`sv-container ${s.shop}`}>
+      {hasFacets && (
+        <aside className={s.sidebar} aria-label="تصفية المنتجات">
+          <div className={s.filterDesktop}>
+            <Filters result={result} q={q} basePath={basePath} extra={extra} />
+          </div>
+          <details className={s.filterDrawer}>
+            <summary className={s.filterToggle}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              تصفية
+              {activeCount > 0 && <span className={s.activeBadge}>{activeCount}</span>}
+            </summary>
+            <div className={s.filterBody}>
+              <Filters result={result} q={q} basePath={basePath} extra={extra} />
+            </div>
+          </details>
+        </aside>
+      )}
+      <div className={s.content}>
+        {result.total > 0 && (
+          <div className={s.toolbar}>
+            <p className={s.showing}>
+              عرض {((result.page - 1) * 20 + 1).toLocaleString("en-US")}–
+              {Math.min(result.page * 20, result.total).toLocaleString("en-US")} من {result.total.toLocaleString("en-US")} منتج
+            </p>
+            <SortSelect
+              value={q.sort}
+              options={SORTS.map((o) => ({ value: o.value, label: o.label, href: hrefWith(basePath, q, extra, { sort: o.value === "featured" ? null : o.value }) }))}
+            />
+          </div>
+        )}
+        {result.items.length > 0 ? (
+          <div className={s.grid}>
+            {result.items.map((c) => (
+              <ProductCard key={c.h} product={toProduct(c)} />
+            ))}
+          </div>
+        ) : (
+          <div className={s.empty}>{empty}</div>
+        )}
+        <Pagination result={result} q={q} basePath={basePath} extra={extra} />
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,11 @@
+{
+  "name": "لوحة تحكم شوبيفيت",
+  "short_name": "شوبيفيت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0f7a3e"
+}

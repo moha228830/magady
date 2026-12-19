@@ -1,0 +1,123 @@
+.slider {
+  --per: var(--per-m);
+  --gap: var(--gap-m);
+  position: relative;
+}
+@media (min-width: 768px) {
+  .slider {
+    --per: var(--per-t);
+    --gap: var(--gap-t);
+  }
+}
+@media (min-width: 1150px) {
+  .slider {
+    --per: var(--per-d);
+    --gap: var(--gap-d);
+  }
+}
+.viewport {
+  position: relative;
+}
+.track {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.slide {
+  flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+}
+.slide > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Round arrows: hidden on phones, appear on hover on desktop (theme behaviour) */
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #0f7a3e;
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(16, 41, 28, 0.45);
+  transition: opacity 0.2s, background 0.2s, transform 0.2s;
+}
+.arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.arrow:hover {
+  background: #0b6332;
+}
+.arrow:disabled {
+  background: #cfe6d8;
+  cursor: default;
+  box-shadow: none;
+}
+/* RTL: "previous" sits on the right, "next" on the left */
+.prev {
+  inset-inline-start: -10px;
+}
+.next {
+  inset-inline-end: -10px;
+}
+@media (min-width: 768px) {
+  .arrow {
+    display: inline-flex;
+  }
+}
+@media (min-width: 1150px) and (hover: hover) {
+  .arrow {
+    opacity: 0;
+  }
+  .slider:hover .arrow {
+    opacity: 1;
+  }
+  .slider:hover .arrow:disabled {
+    opacity: 0.6;
+  }
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+.dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 2px solid #cfe6d8;
+  border-radius: 999px;
+  background: #cfe6d8;
+  transition: width 0.25s, background 0.2s, border-color 0.2s;
+}
+.dotActive {
+  width: 26px;
+  background: #0f7a3e;
+  border-color: #0f7a3e;
+}
