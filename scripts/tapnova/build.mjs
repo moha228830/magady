@@ -16,7 +16,7 @@ rmSync("store", { recursive: true, force: true });
 run("npx next build", { env: { ...process.env, TAPNOVA: "1", NEXT_PUBLIC_BASE_PATH: "/api" } });
 
 mkdirSync(api, { recursive: true });
-const skip = /(\.map|\.nft\.json|\.woff2)$|[\\/]store[\\/](cache|node_modules|diagnostics|types|trace|standalone)([\\/]|-|$)/;
+const skip = /(\.map|\.nft\.json|\.woff2)$|[\\/]store[\\/](build|cache|node_modules|diagnostics|types|trace|standalone)([\\/]|-|$)/;
 cpSync("store", path.join(api, "store"), { recursive: true, filter: (f) => !skip.test(path.resolve(f)) });
 
 // files of api/ are text, so the fonts travel as base64
@@ -45,8 +45,8 @@ json(path.join(api, "package.json"), {
 });
 run("npm install --package-lock-only --ignore-scripts --no-audit --no-fund", { cwd: api });
 
-// pictures are served from the root of the address; every other path goes to the store
-cpSync("public/sites", path.join(out, "web", "sites"), { recursive: true, filter: (f) => !f.endsWith(".gitkeep") });
+// the old home page's product pictures are not used any more; the rest are served from the root of the address; every other path goes to the store
+cpSync("public/sites", path.join(out, "web", "sites"), { recursive: true, filter: (f) => !/\.gitkeep$|[\\/]shopivet[\\/]products$/.test(f) });
 writeFileSync(
   path.join(out, "web", "index.html"),
   '<!doctype html>\n<html lang="ar" dir="rtl">\n<head><meta charset="utf-8"><title>magady</title><meta http-equiv="refresh" content="0;url=/api"></head>\n<body><a href="/api">افتح المتجر</a></body>\n</html>\n',
