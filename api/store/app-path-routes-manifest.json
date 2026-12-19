@@ -16,6 +16,7 @@
   "/_not-found/page": "/_not-found",
   "/admin/(panel)/account/page": "/admin/account",
   "/admin/(panel)/activity/page": "/admin/activity",
+  "/admin/(panel)/brand/page": "/admin/brand",
   "/admin/(panel)/collections/[handle]/page": "/admin/collections/[handle]",
   "/admin/(panel)/collections/new/page": "/admin/collections/new",
   "/admin/(panel)/collections/page": "/admin/collections",
@@ -45,6 +46,8 @@
   "/api/cart/route": "/api/cart",
   "/api/discount/route": "/api/discount",
   "/api/orders/route": "/api/orders",
-  "/favicon.ico/route": "/favicon.ico",
-  "/media/[id]/route": "/media/[id]"
+  "/apple-icon.png/route": "/apple-icon.png",
+  "/icon.svg/route": "/icon.svg",
+  "/media/[id]/route": "/media/[id]",
+  "/opengraph-image.png/route": "/opengraph-image.png"
 }

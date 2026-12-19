@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- the sandbox runs this file as it is, as CommonJS */
-// Runs the built store in a Tapnova sandbox: mounted under /api, and within its content policy, which allows
+// Runs the built store inside a Tapnova sandbox: mounted under /api, and within its content policy, which allows
 // scripts, styles and pictures from the page's own address only.
 const http = require("node:http");
 const { isBuiltin, registerHooks } = require("node:module");

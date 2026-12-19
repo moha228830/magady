@@ -183,6 +183,12 @@
       "namedRegex": "^/admin/activity(?:/)?$"
     },
     {
+      "page": "/admin/brand",
+      "regex": "^/admin/brand(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/brand(?:/)?$"
+    },
+    {
       "page": "/admin/collections",
       "regex": "^/admin/collections(?:/)?$",
       "routeKeys": {},
@@ -315,6 +321,12 @@
       "namedRegex": "^/api/orders(?:/)?$"
     },
     {
+      "page": "/apple-icon.png",
+      "regex": "^/apple\\-icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/apple\\-icon\\.png(?:/)?$"
+    },
+    {
       "page": "/blogs/news",
       "regex": "^/blogs/news(?:/)?$",
       "routeKeys": {},
@@ -333,10 +345,16 @@
       "namedRegex": "^/checkout(?:/)?$"
     },
     {
-      "page": "/favicon.ico",
-      "regex": "^/favicon\\.ico(?:/)?$",
+      "page": "/icon.svg",
+      "regex": "^/icon\\.svg(?:/)?$",
       "routeKeys": {},
-      "namedRegex": "^/favicon\\.ico(?:/)?$"
+      "namedRegex": "^/icon\\.svg(?:/)?$"
+    },
+    {
+      "page": "/opengraph-image.png",
+      "regex": "^/opengraph\\-image\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/opengraph\\-image\\.png(?:/)?$"
     },
     {
       "page": "/pages/animal-rescuers",

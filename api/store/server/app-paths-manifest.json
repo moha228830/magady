@@ -16,6 +16,7 @@
   "/_not-found/page": "app/_not-found/page.js",
   "/admin/(panel)/account/page": "app/admin/(panel)/account/page.js",
   "/admin/(panel)/activity/page": "app/admin/(panel)/activity/page.js",
+  "/admin/(panel)/brand/page": "app/admin/(panel)/brand/page.js",
   "/admin/(panel)/collections/[handle]/page": "app/admin/(panel)/collections/[handle]/page.js",
   "/admin/(panel)/collections/new/page": "app/admin/(panel)/collections/new/page.js",
   "/admin/(panel)/collections/page": "app/admin/(panel)/collections/page.js",
@@ -45,6 +46,8 @@
   "/api/cart/route": "app/api/cart/route.js",
   "/api/discount/route": "app/api/discount/route.js",
   "/api/orders/route": "app/api/orders/route.js",
-  "/favicon.ico/route": "app/favicon.ico/route.js",
-  "/media/[id]/route": "app/media/[id]/route.js"
+  "/apple-icon.png/route": "app/apple-icon.png/route.js",
+  "/icon.svg/route": "app/icon.svg/route.js",
+  "/media/[id]/route": "app/media/[id]/route.js",
+  "/opengraph-image.png/route": "app/opengraph-image.png/route.js"
 }
