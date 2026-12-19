@@ -2,24 +2,51 @@
 // Runs the built store inside a Tapnova sandbox: mounted under /api, and within its content policy, which allows
 // scripts, styles and pictures from the page's own address only.
 const http = require("node:http");
-const { registerHooks } = require("node:module");
+const { isBuiltin, registerHooks } = require("node:module");
+const { pathToFileURL } = require("node:url");
 const { createHash } = require("node:crypto");
-const { readFileSync } = require("node:fs");
+const { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
 const { Readable } = require("node:stream");
 const path = require("node:path");
 
 const { DATA_URL, SHARDS, EXTERNALS } = require("./sandbox.json");
-const fonts = require("./fonts.json");
 const BASE = "/api";
+
+/* ---------------- the build, with its real file names
+   The host drops names with brackets and binary files, so build.mjs stores them escaped and as base64. The data folder is
+   the one place the app may write. */
+const HOME = path.join(process.env.DATA_DIR, "app");
+const STORED = path.join(__dirname, "store");
+rmSync(HOME, { recursive: true, force: true });
+const restore = (name, content) => {
+  const file = path.join(HOME, "store", name);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, content);
+};
+for (const f of readdirSync(STORED, { recursive: true, withFileTypes: true })) {
+  if (!f.isFile()) continue;
+  const from = path.join(f.parentPath, f.name);
+  const name = path.relative(STORED, from).replace(/_x([0-9A-F]{2})_/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+  restore(name, readFileSync(from));
+}
+for (const [name, text] of Object.entries(require("./binary.json"))) restore(name, Buffer.from(text, "base64"));
 
 process.env.NODE_ENV = "production";
 process.env.EMBEDDED_DB = "memory";
 process.env.__NEXT_PRIVATE_STANDALONE_CONFIG = JSON.stringify(
-  JSON.parse(readFileSync(path.join(__dirname, "store", "required-server-files.json"), "utf8")).config,
+  JSON.parse(readFileSync(path.join(STORED, "required-server-files.json"), "utf8")).config,
 );
-// the build names its external packages "<package>-<hash>"
+// packages are looked up from here, and the build names its external ones "<package>-<hash>"
+const HERE = pathToFileURL(__filename).href;
+const BUILT = pathToFileURL(HOME).href;
 registerHooks({
-  resolve: (name, context, next) => next(Object.hasOwn(EXTERNALS, name) ? EXTERNALS[name] : name, context),
+  resolve(name, context, next) {
+    const target = Object.hasOwn(EXTERNALS, name) ? EXTERNALS[name] : name;
+    const bare = !/^(\.|\/|[a-z]+:|[A-Z]:)/.test(name) && !isBuiltin(name);
+    if (!bare || !context.parentURL?.startsWith(BUILT)) return next(target, context);
+    // require() ignores another parentURL, import() follows it
+    return context.conditions.includes("import") ? next(target, { ...context, parentURL: HERE }) : next(require.resolve(target), context);
+  },
 });
 
 /* ---------------- catalog: too big for the project, so it is read from the public repository at start */
@@ -109,7 +136,7 @@ function rewriteHtml(res) {
 const ready = (async () => {
   const started = Date.now();
   await loadCatalog();
-  const app = require("next")({ dev: false, dir: __dirname });
+  const app = require("next")({ dev: false, dir: HOME });
   await app.prepare();
   console.log(`store ready in ${Date.now() - started} ms`);
   return app.getRequestHandler();
@@ -129,11 +156,6 @@ http
         if (text === undefined) return res.writeHead(404).end();
         res.writeHead(200, { "content-type": "text/javascript; charset=utf-8", "cache-control": "private, max-age=300" });
         return res.end(text);
-      }
-      const font = req.url.match(/^\/api\/_next\/static\/media\/([\w.~-]+\.woff2)$/);
-      if (font && Object.hasOwn(fonts, font[1])) {
-        res.writeHead(200, { "content-type": "font/woff2", "cache-control": "public, max-age=31536000, immutable" });
-        return res.end(Buffer.from(fonts[font[1]], "base64"));
       }
       if (req.url.startsWith(`${BASE}/_img/`)) return await picture(req, res);
       const handle = await ready;

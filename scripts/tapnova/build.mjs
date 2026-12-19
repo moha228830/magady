@@ -16,8 +16,25 @@ rmSync("store", { recursive: true, force: true });
 run("npx next build", { env: { ...process.env, TAPNOVA: "1", NEXT_PUBLIC_BASE_PATH: "/api" } });
 
 mkdirSync(api, { recursive: true });
-const skip = /(\.map|\.nft\.json|\.woff2)$|[\\/]store[\\/](build|cache|node_modules|diagnostics|types|trace|standalone)([\\/]|-|$)/;
-cpSync("store", path.join(api, "store"), { recursive: true, filter: (f) => !skip.test(path.resolve(f)) });
+// The host takes plain file names and text only: other characters are escaped, binary files travel as base64.
+// server.js puts both back at start.
+const skip = /(\.map|\.nft\.json)$|^((build|cache|node_modules|diagnostics|types|standalone)\/|(trace|trace-build|turbopack|lock)$)/;
+const binary = {};
+for (const f of globSync("store/**/*", { withFileTypes: true })) {
+  if (!f.isFile()) continue;
+  const from = path.join(f.parentPath, f.name);
+  const name = path.relative("store", from).replaceAll("\\", "/");
+  if (skip.test(name)) continue;
+  if (/\.(woff2|ico|ico\.body)$/.test(name)) {
+    binary[name] = readFileSync(from, "base64");
+    continue;
+  }
+  if (/_x[0-9A-F]{2}_/.test(name)) throw new Error(`cannot escape ${name}`);
+  const to = path.join(api, "store", name.replace(/[^\w./-]/g, (c) => `_x${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}_`));
+  mkdirSync(path.dirname(to), { recursive: true });
+  cpSync(from, to);
+}
+json(path.join(api, "binary.json"), binary);
 
 // the build writes this computer's folder into its settings
 const here = JSON.stringify(process.cwd()).slice(1, -1);
@@ -25,11 +42,6 @@ for (const f of ["images-manifest.json", "required-server-files.js", "required-s
   const file = path.join(api, "store", f);
   if (existsSync(file)) writeFileSync(file, readFileSync(file, "utf8").replaceAll(here, "."));
 }
-
-// files of api/ are text, so the fonts travel as base64
-const media = path.join("store", "static", "media");
-const fonts = readdirSync(media).filter((f) => f.endsWith(".woff2"));
-json(path.join(api, "fonts.json"), Object.fromEntries(fonts.map((f) => [f, readFileSync(path.join(media, f), "base64")])));
 
 const externals = {};
 for (const f of globSync("store/server/**/*.js"))
@@ -83,4 +95,5 @@ void main() => runApp(const MaterialApp(
 `,
 );
 const all = globSync("**/*", { cwd: out, withFileTypes: true }).filter((f) => f.isFile());
+if (all.length > 500) throw new Error(`${all.length} files; a project holds 500`);
 console.log(`${all.length} files in ${out}; external packages: ${Object.keys(externals).join(", ")}`);
