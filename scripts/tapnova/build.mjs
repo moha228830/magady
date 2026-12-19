@@ -27,7 +27,7 @@ for (const f of globSync("store/**/*", { withFileTypes: true })) {
   const from = path.join(f.parentPath, f.name);
   const name = path.relative("store", from).replaceAll("\\", "/");
   if (skip.test(name)) continue;
-  if (/\.(woff2|ico|ico\.body)$/.test(name)) {
+  if (/\.(woff2|(ico|png)(\.body)?)$/.test(name)) {
     binary[name] = readFileSync(from, "base64");
     continue;
   }
