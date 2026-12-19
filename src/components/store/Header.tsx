@@ -1,12 +1,14 @@
 "use client";
 
 import { BASE } from "@/lib/base-path";
-import Link from "next/link";
+import { Link, useLocale, useT } from "@/i18n/client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { STORE_NAME } from "@/domain/brand";
 import { ASK_ABOUT_PRODUCT, whatsappUrl, type Contacts } from "@/domain/contacts";
+import { localeHref } from "@/domain/locale";
 import { Logo } from "../Logo";
-import { content, type MenuNode } from "./content";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { contentFor, type MenuNode } from "./content";
 import {
   CartIcon,
   ChevronDown,
@@ -25,11 +27,16 @@ import { cart, useCartCount } from "./cart-store";
 import { useWishlistCount } from "./ProductCard";
 import s from "./header.module.css";
 
-const { header } = content;
-const DEALS = "عروض";
-const NAV_ORDER = ["الطعام", "الصحة", "تسوق حسب المرض", "المقالات", "منقذي", DEALS];
+const DEALS_HREF = "/collections/discounts";
+// the order of the main menu, decided on the Arabic names and applied to both languages by address
+const NAV_ORDER = ["الطعام", "الصحة", "تسوق حسب المرض", "المقالات", "منقذي", "عروض"];
 const place = (n: MenuNode) => NAV_ORDER.findIndex((t) => n.title.startsWith(t));
-const nav = [...header.nav].sort((a, b) => place(a) - place(b));
+const HREF_ORDER = [...contentFor("ar").header.nav].sort((a, b) => place(a) - place(b)).map((n) => n.href);
+
+function useMenu() {
+  const { header } = contentFor(useLocale());
+  return { animals: header.animals, nav: [...header.nav].sort((a, b) => HREF_ORDER.indexOf(a.href) - HREF_ORDER.indexOf(b.href)) };
+}
 
 interface SpeechRecognitionLike {
   lang: string;
@@ -40,6 +47,8 @@ type SpeechCtor = new () => SpeechRecognitionLike;
 const noopSubscribe = () => () => {};
 
 function SearchForm({ className = "" }: { className?: string }) {
+  const t = useT();
+  const locale = useLocale();
   const input = useRef<HTMLInputElement>(null);
   const canSpeak = useSyncExternalStore(
     noopSubscribe,
@@ -54,7 +63,7 @@ function SearchForm({ className = "" }: { className?: string }) {
     const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!Ctor) return;
     const r = new Ctor();
-    r.lang = "ar-AE";
+    r.lang = locale === "en" ? "en-AE" : "ar-AE";
     r.onresult = (e) => {
       const text = e.results[0]?.[0]?.transcript ?? "";
       if (input.current) {
@@ -65,23 +74,23 @@ function SearchForm({ className = "" }: { className?: string }) {
     r.start();
   };
   return (
-    <form action={`${BASE}/search`} method="get" role="search" className={`${s.search} ${className}`}>
+    <form action={BASE + localeHref(locale, "/search")} method="get" role="search" className={`${s.search} ${className}`}>
       <SearchIcon className={s.searchIcon} />
       <input
         ref={input}
         type="search"
         name="q"
-        placeholder="ابحث عن دواء أو طعام"
-        aria-label="ابحث عن المنتجات"
+        placeholder={t("ابحث عن دواء أو طعام")}
+        aria-label={t("ابحث عن المنتجات")}
         className={s.searchInput}
       />
       <span className={s.searchTools}>
         {canSpeak && (
-          <button type="button" className={s.searchTool} aria-label="ابحث بالصوت" onClick={speak}>
+          <button type="button" className={s.searchTool} aria-label={t("ابحث بالصوت")} onClick={speak}>
             <MicIcon />
           </button>
         )}
-        <button type="submit" className={s.searchSubmit} aria-label="بحث">
+        <button type="submit" className={s.searchSubmit} aria-label={t("بحث")}>
           <SearchIcon />
         </button>
       </span>
@@ -95,12 +104,13 @@ function Count({ n }: { n: number }) {
 
 /** Cart icon: opens the cart drawer (falls back to /cart without JS). */
 function CartLink() {
+  const t = useT();
   const n = useCartCount();
   return (
     <Link
       href="/cart"
       className={`${s.round} ${s.cart}`}
-      aria-label={`عربة التسوق، ${n} منتج`}
+      aria-label={t("عربة التسوق، {n} منتج", { n })}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
@@ -108,16 +118,17 @@ function CartLink() {
       }}
     >
       <CartIcon />
-      <span className={s.cartWord}>السلة</span>
+      <span className={s.cartWord}>{t("السلة")}</span>
       <Count n={n} />
     </Link>
   );
 }
 
 function WishlistLink() {
+  const t = useT();
   const n = useWishlistCount();
   return (
-    <Link href="/search?view=wishlist" className={`${s.round} ${s.wish}`} aria-label={`قائمة الأمنيات، ${n} منتج`}>
+    <Link href="/search?view=wishlist" className={`${s.round} ${s.wish}`} aria-label={t("قائمة الأمنيات، {n} منتج", { n })}>
       <HeartIcon />
       <Count n={n} />
     </Link>
@@ -125,14 +136,16 @@ function WishlistLink() {
 }
 
 function CategoriesMenu() {
+  const t = useT();
+  const { animals } = useMenu();
   return (
     <div className={s.cats}>
       <Link href="/collections/all" className={s.catsButton}>
         <MenuIcon />
-        كل الأقسام
+        {t("كل الأقسام")}
       </Link>
       <ul className={s.catsList}>
-        {header.animals.map((a) => (
+        {animals.map((a) => (
           <li key={a.href} className={s.catsItem}>
             <Link href={a.href} className={s.catsLink}>
               {a.title}
@@ -171,11 +184,12 @@ function CategoriesMenu() {
 }
 
 function NavItem({ item }: { item: MenuNode }) {
-  const deals = item.title.startsWith(DEALS);
+  const t = useT();
+  const deals = item.href === DEALS_HREF;
   return (
     <li className={s.navItem}>
       <Link href={item.href} className={`${s.navLink} ${deals ? s.navDeals : ""}`}>
-        {deals ? "العروض" : item.title}
+        {deals ? t("العروض") : item.title}
         {item.children?.length ? <ChevronDown className={s.navChevron} /> : null}
       </Link>
       {item.children?.length ? (
@@ -216,9 +230,11 @@ function DrawerTree({ items }: { items: MenuNode[] }) {
 }
 
 export function Header({ contacts }: { contacts: Contacts }) {
+  const t = useT();
+  const { animals, nav } = useMenu();
   const [drawer, setDrawer] = useState(false);
   const [tab, setTab] = useState<"menu" | "cats">("cats");
-  const whatsapp = whatsappUrl(contacts, ASK_ABOUT_PRODUCT);
+  const whatsapp = whatsappUrl(contacts, t(ASK_ABOUT_PRODUCT));
   const { phone, email } = contacts;
 
   useEffect(() => {
@@ -237,7 +253,7 @@ export function Header({ contacts }: { contacts: Contacts }) {
     <>
       <header className={s.header}>
         <div className={`sv-container ${s.top}`}>
-          <button type="button" className={`${s.round} ${s.menu}`} aria-label="القائمة" onClick={() => setDrawer(true)}>
+          <button type="button" className={`${s.round} ${s.menu}`} aria-label={t("القائمة")} onClick={() => setDrawer(true)}>
             <MenuIcon />
           </button>
           <Link href="/" className={s.logo} aria-label={STORE_NAME}>
@@ -245,13 +261,14 @@ export function Header({ contacts }: { contacts: Contacts }) {
           </Link>
           <SearchForm className={s.deskSearch} />
           <div className={s.actions}>
+            <LanguageSwitch className={s.lang} />
             <WishlistLink />
             <CartLink />
           </div>
         </div>
         <div className={`sv-container ${s.row2}`}>
           <CategoriesMenu />
-          <nav aria-label="القائمة الرئيسية" className={s.nav}>
+          <nav aria-label={t("القائمة الرئيسية")} className={s.nav}>
             <ul>
               {nav.map((n) => (
                 <NavItem key={n.href} item={n} />
@@ -275,23 +292,24 @@ export function Header({ contacts }: { contacts: Contacts }) {
 
       {/* mobile drawer */}
       <div className={`${s.overlay} ${drawer ? s.overlayOpen : ""}`} onClick={() => setDrawer(false)} aria-hidden="true" />
-      <aside className={`${s.drawer} ${drawer ? s.drawerOpen : ""}`} aria-label="القائمة" aria-hidden={!drawer} inert={!drawer}>
+      <aside className={`${s.drawer} ${drawer ? s.drawerOpen : ""}`} aria-label={t("القائمة")} aria-hidden={!drawer} inert={!drawer}>
         <div className={s.drawerHead}>
           <Logo />
-          <button type="button" className={s.round} aria-label="إغلاق" onClick={() => setDrawer(false)}>
+          <button type="button" className={s.round} aria-label={t("إغلاق")} onClick={() => setDrawer(false)}>
             <CloseIcon />
           </button>
         </div>
+        <LanguageSwitch className={s.drawerLang} />
         <div className={s.tabs} role="tablist">
           <button type="button" role="tab" aria-selected={tab === "cats"} onClick={() => setTab("cats")}>
-            الأقسام
+            {t("الأقسام")}
           </button>
           <button type="button" role="tab" aria-selected={tab === "menu"} onClick={() => setTab("menu")}>
-            القائمة
+            {t("القائمة")}
           </button>
         </div>
         <div className={s.drawerBody} onClick={(e) => (e.target as HTMLElement).closest("a") && setDrawer(false)}>
-          {tab === "menu" ? <DrawerTree items={nav} /> : <DrawerTree items={header.animals} />}
+          {tab === "menu" ? <DrawerTree items={nav} /> : <DrawerTree items={animals} />}
           {(phone || email) && (
             <div className={s.drawerContact}>
               {phone && (
@@ -312,33 +330,33 @@ export function Header({ contacts }: { contacts: Contacts }) {
       </aside>
 
       {/* bottom bar on phones and tablets, floating WhatsApp on wide screens */}
-      <nav className={s.toolbar} aria-label="شريط الجوال">
+      <nav className={s.toolbar} aria-label={t("شريط الجوال")}>
         <Link href="/">
           <HomeIcon />
-          الرئيسية
+          {t("الرئيسية")}
         </Link>
         <button type="button" onClick={search}>
           <SearchIcon />
-          البحث
+          {t("البحث")}
         </button>
         <Link href="/search?view=wishlist">
           <HeartIcon />
-          الأمنيات
+          {t("الأمنيات")}
         </Link>
         {whatsapp ? (
           <a href={whatsapp} target="_blank" rel="noopener">
             <WhatsAppIcon />
-            واتساب
+            {t("واتساب")}
           </a>
         ) : (
           <Link href="/pages/contact">
             <MailIcon />
-            تواصل
+            {t("تواصل")}
           </Link>
         )}
       </nav>
       {whatsapp && (
-        <a href={whatsapp} target="_blank" rel="noopener" className={s.waFloat} aria-label="تواصل معنا على واتساب">
+        <a href={whatsapp} target="_blank" rel="noopener" className={s.waFloat} aria-label={t("تواصل معنا على واتساب")}>
           <WhatsAppIcon />
         </a>
       )}

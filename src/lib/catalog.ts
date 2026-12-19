@@ -3,6 +3,7 @@
  * Files are read once per server process and kept in memory.
  */
 import { createHash } from "node:crypto";
+import { DEFAULT_LOCALE, type Locale } from "../domain/locale.ts";
 import { readDataFile as readJson } from "./data-files.ts";
 
 const SHARDS = 128;
@@ -92,6 +93,18 @@ function collections() {
   return collectionMap;
 }
 export const getCollection = (handle: string): CollectionData | undefined => collections().get(handle);
+type Text = { title: string; description: string };
+let englishCollections: Record<string, Text> | null = null;
+const englishShards = new Map<number, Record<string, { html: string; type: string }>>();
+
+/** A collection's name and text in one language; scripts/build_en_data.py writes the English ones. */
+export function getCollectionInfo(handle: string, locale: Locale): Text | undefined {
+  const c = getCollection(handle);
+  if (!c || locale === DEFAULT_LOCALE) return c;
+  englishCollections ??= readJson<Record<string, Text>>("en/collections.json");
+  return englishCollections[handle] ?? c;
+}
+
 export const allCollections = (): CollectionData[] => [...collections().values()];
 
 /** Must match shard_of() in scripts/build_site_data.py. */
@@ -110,6 +123,17 @@ export function getProduct(handle: string): ProductDetail | undefined {
   return p && { ...p, price: p.price || null };
 }
 
+/** The product's English description, or an empty one when the old store had none. */
+export function englishHtml(handle: string): string {
+  const n = shardOf(handle);
+  let shard = englishShards.get(n);
+  if (!shard) {
+    shard = readJson<Record<string, { html: string; type: string }>>(`en/products/${String(n).padStart(3, "0")}.json`);
+    englishShards.set(n, shard);
+  }
+  return shard[handle]?.html ?? "";
+}
+
 /** Route params arrive percent-encoded for non-Latin handles. */
 export function decodeHandle(raw: string): string {
   try {
@@ -119,8 +143,8 @@ export function decodeHandle(raw: string): string {
   }
 }
 
-export function formatPrice(n: number | null): string {
-  return n == null ? "" : `${n.toFixed(2)} د.إ.`;
+export function formatPrice(n: number | null, locale: Locale = DEFAULT_LOCALE): string {
+  return n == null ? "" : `${n.toFixed(2)} ${locale === "en" ? "AED" : "د.إ."}`;
 }
 
 export function salePercent(price: number | null, compareAt: number | null): number | null {
@@ -133,7 +157,7 @@ export function productHref(handle: string): string {
 }
 
 /** Card -> the shape the home page's ProductCard already renders. */
-export function toProduct(c: Card): Product {
+export function toProduct(c: Card, locale: Locale = DEFAULT_LOCALE): Product {
   return {
     title: c.t,
     href: productHref(c.h),
@@ -141,8 +165,8 @@ export function toProduct(c: Card): Product {
     vendor: c.v,
     image: c.i,
     hoverImage: c.i2,
-    price: formatPrice(c.p),
-    compareAt: c.c != null && c.p != null && c.c > c.p ? formatPrice(c.c) : null,
+    price: formatPrice(c.p, locale),
+    compareAt: c.c != null && c.p != null && c.c > c.p ? formatPrice(c.c, locale) : null,
     salePercent: salePercent(c.p, c.c),
     rating: c.r ?? null,
     reviews: c.n ?? 0,

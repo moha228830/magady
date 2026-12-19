@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "./icons";
 import s from "./product-page.module.css";
@@ -8,6 +9,7 @@ const FOLDED = 300; // px, the same as --folded in the styles
 
 /** The product's own text (cleaned on the server). It starts folded; text that nearly fits is simply shown. */
 export function Description({ html }: { html: string }) {
+  const t = useT();
   const text = useRef<HTMLDivElement>(null);
   const [long, setLong] = useState<boolean>();
   const [open, setOpen] = useState(false);
@@ -33,7 +35,7 @@ export function Description({ html }: { html: string }) {
       />
       {long && (
         <button type="button" className={s.more} onClick={toggle} aria-expanded={open} aria-controls="description">
-          {open ? "عرض أقل" : "عرض المزيد"}
+          {t(open ? "عرض أقل" : "عرض المزيد")}
           <ChevronDown />
         </button>
       )}

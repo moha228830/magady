@@ -1,11 +1,11 @@
 "use client";
 
 import { BASE } from "@/lib/base-path";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useRouter, useT } from "@/i18n/client";
 import { useRef, useState, type FormEvent } from "react";
 import { EMIRATES, validateDelivery, type Delivery, type DeliveryErrors } from "@/domain/order-input";
 import { DISCOUNT_PROBLEMS, type DiscountProblem } from "@/domain/discounts";
+import type { Translate } from "@/i18n/translate";
 import { cart, money, shippingNote, useCartItems, useCartLines } from "./cart-store";
 import { EmptyCart } from "./CartLines";
 import { CouponField, linesKey, type Coupon } from "./CouponField";
@@ -24,21 +24,22 @@ function newKey(): string {
 const EMPTY: Delivery = { name: "", phone: "", emirate: "", address: "", notes: "" };
 
 type Refusal = { error?: string; discount?: DiscountProblem; fields?: Errors; products?: { title: string; left: number }[] };
-function explain(r: Refusal): string {
+function explain(r: Refusal, t: Translate): string {
   if (r.error === "unavailable")
     return (r.products ?? [])
-      .map((p) => (p.left > 0 ? `المتاح من «${p.title}» هو ${p.left} فقط.` : `«${p.title}» لم يعد متوفراً.`))
-      .concat("عدّل السلة ثم أعد الإرسال.")
+      .map((p) => (p.left > 0 ? t("المتاح من «{title}» هو {n} فقط.", { title: p.title, n: p.left }) : t("«{title}» لم يعد متوفراً.", { title: p.title })))
+      .concat(t("عدّل السلة ثم أعد الإرسال."))
       .join(" ");
-  if (r.discount) return DISCOUNT_PROBLEMS[r.discount];
-  if (r.error === "price_changed") return "تغيّر سعر منتج أو رسوم الشحن. راجع المجموع الجديد ثم أعد الإرسال.";
-  if (r.error === "busy") return "طلبات كثيرة من شبكتك. انتظر قليلاً ثم حاول مرة أخرى، أو اطلب عبر واتساب.";
-  if (r.error === "too_many") return "لديك عدة طلبات بانتظار التأكيد. انتظر تواصل المتجر معك قبل إرسال طلب جديد.";
-  return "تعذّر تسجيل الطلب. سلتك محفوظة، حاول مرة أخرى.";
+  if (r.discount) return t(DISCOUNT_PROBLEMS[r.discount]);
+  if (r.error === "price_changed") return t("تغيّر سعر منتج أو رسوم الشحن. راجع المجموع الجديد ثم أعد الإرسال.");
+  if (r.error === "busy") return t("طلبات كثيرة من شبكتك. انتظر قليلاً ثم حاول مرة أخرى، أو اطلب عبر واتساب.");
+  if (r.error === "too_many") return t("لديك عدة طلبات بانتظار التأكيد. انتظر تواصل المتجر معك قبل إرسال طلب جديد.");
+  return t("تعذّر تسجيل الطلب. سلتك محفوظة، حاول مرة أخرى.");
 }
 
 /** Cash-on-delivery checkout. The server sets prices and reserves stock (POST /api/orders). */
 export function Checkout() {
+  const t = useT();
   const router = useRouter();
   const lines = useCartLines();
   const { items, loading, subtotal, shipping, refresh } = useCartItems(lines);
@@ -56,7 +57,7 @@ export function Checkout() {
   const set = (k: keyof Delivery) => (e: { target: { value: string } }) =>
     setF((v) => ({ ...v, [k]: e.target.value }));
 
-  if (stage === "placed") return <p className={s.done}>تم تسجيل طلبك، جارٍ فتح صفحة الطلب…</p>;
+  if (stage === "placed") return <p className={s.done}>{t("تم تسجيل طلبك، جارٍ فتح صفحة الطلب…")}</p>;
   if (!lines.length) return <EmptyCart />;
 
   const showErrors = (errs: Errors) => {
@@ -94,13 +95,13 @@ export function Checkout() {
         return;
       }
       if (data.fields) showErrors(data.fields);
-      else setProblem(explain(data));
+      else setProblem(explain(data, t));
       if (res.status === 409) {
         setCoupon(null); // it was worked out for the old prices
         refresh();
       }
     } catch {
-      setProblem(explain({}));
+      setProblem(explain({}, t));
     }
     setStage("form");
   };
@@ -111,7 +112,7 @@ export function Checkout() {
       {input}
       {errors[k] && (
         <span className={s.err} id={`co-${k}-err`}>
-          {errors[k]}
+          {t(errors[k])}
         </span>
       )}
     </div>
@@ -124,12 +125,12 @@ export function Checkout() {
 
   return (
     <form className={s.page} onSubmit={submit} noValidate>
-      <section className={s.form} aria-label="بيانات التوصيل">
-        <h2>بيانات التوصيل</h2>
-        {field("name", "الاسم الكامل *", <input {...aria("name")} autoComplete="name" value={f.name} onChange={set("name")} />)}
+      <section className={s.form} aria-label={t("بيانات التوصيل")}>
+        <h2>{t("بيانات التوصيل")}</h2>
+        {field("name", t("الاسم الكامل *"), <input {...aria("name")} autoComplete="name" value={f.name} onChange={set("name")} />)}
         {field(
           "phone",
-          "رقم الجوال *",
+          t("رقم الجوال *"),
           <input
             {...aria("phone")}
             type="tel"
@@ -143,51 +144,53 @@ export function Checkout() {
         )}
         {field(
           "emirate",
-          "الإمارة *",
+          t("الإمارة *"),
           <select {...aria("emirate")} autoComplete="address-level1" value={f.emirate} onChange={set("emirate")}>
-            <option value="">اختر الإمارة</option>
+            <option value="">{t("اختر الإمارة")}</option>
             {EMIRATES.map((c) => (
-              <option key={c}>{c}</option>
+              <option key={c} value={c}>
+                {t(c)}
+              </option>
             ))}
           </select>,
         )}
         {field(
           "address",
-          "العنوان بالتفصيل *",
+          t("العنوان بالتفصيل *"),
           <input
             {...aria("address")}
             autoComplete="street-address"
-            placeholder="المنطقة، الشارع، رقم المبنى أو الفيلا"
+            placeholder={t("المنطقة، الشارع، رقم المبنى أو الفيلا")}
             value={f.address}
             onChange={set("address")}
           />,
         )}
-        {field("notes", "ملاحظات (اختياري)", <textarea {...aria("notes")} rows={3} value={f.notes} onChange={set("notes")} />)}
+        {field("notes", t("ملاحظات (اختياري)"), <textarea {...aria("notes")} rows={3} value={f.notes} onChange={set("notes")} />)}
 
-        <h2>طريقة الدفع</h2>
+        <h2>{t("طريقة الدفع")}</h2>
         <label className={s.payOption}>
           <input type="radio" name="pay" defaultChecked />
           <span>
-            <strong>الدفع عند الاستلام</strong>
-            <small>التوصيل داخل الإمارات. سيتواصل معك المتجر لتأكيد الطلب.</small>
+            <strong>{t("الدفع عند الاستلام")}</strong>
+            <small>{t("التوصيل داخل الإمارات. سيتواصل معك المتجر لتأكيد الطلب.")}</small>
           </span>
         </label>
       </section>
 
-      <aside className={s.summary} aria-label="ملخص الطلب">
-        <h2>طلبك</h2>
+      <aside className={s.summary} aria-label={t("ملخص الطلب")}>
+        <h2>{t("طلبك")}</h2>
         <OrderLines
           lines={buyable.map(({ line, data }) => ({
             id: line.h,
             title: data!.title,
             image: data!.image,
             qty: line.q,
-            total: money(data!.price! * line.q),
+            total: money(data!.price! * line.q, t),
           }))}
         />
         {skipped > 0 && !loading && (
           <p className={s.lineWarn}>
-            {skipped} منتج غير متوفر في سلتك ولن يدخل في الطلب. <Link href="/cart">راجع السلة</Link>
+            {t("{n} منتج غير متوفر في سلتك ولن يدخل في الطلب.", { n: skipped })} <Link href="/cart">{t("راجع السلة")}</Link>
           </p>
         )}
         <CouponField
@@ -201,27 +204,27 @@ export function Checkout() {
         {off > 0 && (
           <>
             <div className={s.totalRow}>
-              <span>المجموع الفرعي</span>
-              <span>{money(subtotal)}</span>
+              <span>{t("المجموع الفرعي")}</span>
+              <span>{money(subtotal, t)}</span>
             </div>
             <div className={`${s.totalRow} ${s.saving}`}>
-              <span>الخصم</span>
-              <span>−{money(off)}</span>
+              <span>{t("الخصم")}</span>
+              <span>−{money(off, t)}</span>
             </div>
           </>
         )}
         <div className={`${s.totalRow} ${s.grand}`}>
-          <span>{shipping != null ? "الإجمالي مع الشحن" : off ? "الإجمالي بدون الشحن" : "المجموع الفرعي"}</span>
-          <strong>{loading ? "…" : money(subtotal - off + (shipping ?? 0))}</strong>
+          <span>{t(shipping != null ? "الإجمالي مع الشحن" : off ? "الإجمالي بدون الشحن" : "المجموع الفرعي")}</span>
+          <strong>{loading ? "…" : money(subtotal - off + (shipping ?? 0), t)}</strong>
         </div>
-        <p className={s.note}>{shippingNote(shipping)}</p>
+        <p className={s.note}>{shippingNote(shipping, t)}</p>
         {problem && (
           <p className={s.problem} role="alert">
             {problem}
           </p>
         )}
         <button type="submit" className={s.primary} disabled={loading || stage === "sending" || !buyable.length}>
-          {stage === "sending" ? "جارٍ تسجيل الطلب…" : "تأكيد الطلب"}
+          {t(stage === "sending" ? "جارٍ تسجيل الطلب…" : "تأكيد الطلب")}
         </button>
       </aside>
     </form>

@@ -68,3 +68,8 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* English: left to right */
+[dir="ltr"] .flip-ltr {
+  transform: scaleX(-1);
+}

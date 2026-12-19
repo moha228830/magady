@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import { useSyncExternalStore, type ReactNode } from "react";
 import s from "./listing.module.css";
 
@@ -28,9 +29,10 @@ export function ProductGrid({ children }: { children: ReactNode }) {
 }
 
 export function ViewSwitch() {
+  const t = useT();
   const chosen = useColumns();
   return (
-    <div className={s.views} role="group" aria-label="طريقة العرض">
+    <div className={s.views} role="group" aria-label={t("طريقة العرض")}>
       {VIEWS.map(({ cols, label }) => {
         const n = Number(cols);
         return (
@@ -38,7 +40,7 @@ export function ViewSwitch() {
             key={cols}
             type="button"
             aria-pressed={chosen === cols}
-            aria-label={label}
+            aria-label={t(label)}
             onClick={() => {
               localStorage.setItem(KEY, chosen === cols ? "" : cols);
               window.dispatchEvent(new Event(EVENT));

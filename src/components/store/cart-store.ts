@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import type { Translate } from "@/i18n/translate";
 import { BASE } from "@/lib/base-path";
 
 /**
@@ -151,11 +152,11 @@ export function useCartItems(lines: CartLine[]) {
   return { items, loading, subtotal, savings, buyableCount: buyable.length, buyableQty, version, refresh, shipping: shippingFee };
 }
 
-export const shippingNote = (fee: number | null) =>
-  fee == null
-    ? "الأسعار شاملة الضريبة، ورسوم الشحن تُحدَّد عند تأكيد الطلب."
-    : fee === 0
-      ? "الأسعار شاملة الضريبة، والشحن مجاني داخل الإمارات."
-      : `الأسعار شاملة الضريبة، والشحن داخل الإمارات ${money(fee)}`;
+export const money = (n: number, t: Translate) => t("{n} د.إ.", { n: n.toFixed(2) });
 
-export const money = (n: number) => `${n.toFixed(2)} د.إ.`;
+export const shippingNote = (fee: number | null, t: Translate) =>
+  fee == null
+    ? t("الأسعار شاملة الضريبة، ورسوم الشحن تُحدَّد عند تأكيد الطلب.")
+    : fee === 0
+      ? t("الأسعار شاملة الضريبة، والشحن مجاني داخل الإمارات.")
+      : t("الأسعار شاملة الضريبة، والشحن داخل الإمارات {fee}", { fee: money(fee, t) });

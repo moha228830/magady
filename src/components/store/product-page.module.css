@@ -810,3 +810,9 @@ button.orderBtn {
     transform: translateY(100%);
   }
 }
+
+/* English: left to right */
+:global([dir="ltr"]) .title,
+:global([dir="ltr"]) .titleEn {
+  text-align: left;
+}

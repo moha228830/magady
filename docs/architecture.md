@@ -17,6 +17,16 @@ Four layers. An import may only point inwards; ESLint (`eslint.config.mjs`) refu
 - Text written in the dashboard is plain text. `src/domain/rich-text.ts` is the only place that turns it into HTML.
 - Dashboard features live in `src/app/admin/(panel)/<feature>/`: `page.tsx`, `actions.ts`, their own small components.
 
+## Languages
+- Arabic at the plain address, English under `/en`. `src/proxy.ts` rewrites plain addresses to `app/[lang]`; the dashboard
+  is Arabic only.
+- A sentence is written in Arabic inside `t("...")` (`getT()` in Server Components, `useT()` in client ones); its English
+  is in `src/i18n/en.json`. Values are `{name}`. A test fails for a sentence without English.
+- Links come from `@/i18n/client` (`Link`, `useRouter`), never `next/link`, so the visitor stays in their language.
+- English product texts, collections, articles and policies are in `data/en`, menus in `content.en.json`; both are written
+  by `scripts/build_en_data.py` beside the catalog export. Text the merchant writes in the dashboard is shown as written.
+- To add a language: add it to `src/domain/locale.ts`, a dictionary, its data folder and font, and the proxy matcher stays.
+
 ## Brand and themes
 - `src/app/themes.css` holds every color of the store and the dashboard, one block per theme. Other styles name a role
   (`--brand`, `--accent`, `--ink`, ...), never a color. The merchant picks the theme in `/admin/brand`; the root layout

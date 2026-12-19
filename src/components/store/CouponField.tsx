@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import { useState } from "react";
 import { DISCOUNT_PROBLEMS, type DiscountProblem } from "@/domain/discounts";
 import { BASE } from "@/lib/base-path";
@@ -22,6 +23,7 @@ export function CouponField({ coupon, phone, lines, disabled, onChange }: {
   disabled: boolean;
   onChange: (c: Coupon | null) => void;
 }) {
+  const t = useT();
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
@@ -31,10 +33,10 @@ export function CouponField({ coupon, phone, lines, disabled, onChange }: {
       <div className={s.coupon}>
         <div>
           <p>
-            كود <bdi>{coupon.code}</bdi> مطبّق.
+            {t("كود")} <bdi>{coupon.code}</bdi> {t("مطبّق.")}
           </p>
           <button type="button" onClick={() => onChange(null)}>
-            إزالة
+            {t("إزالة")}
           </button>
         </div>
       </div>
@@ -52,11 +54,11 @@ export function CouponField({ coupon, phone, lines, disabled, onChange }: {
       });
       const data: { code?: string; fils?: number; problem?: DiscountProblem; error?: string } = await res.json();
       if (data.code && data.fils) return onChange({ code: data.code, fils: data.fils, lines: linesKey(lines) });
-      if (data.code) setProblem("منتجات سلتك عليها خصم أكبر بالفعل، فالكود لا يضيف شيئاً.");
-      else if (data.error === "busy") setProblem("محاولات كثيرة. انتظر 10 دقائق ثم حاول مرة أخرى.");
-      else setProblem(data.problem ? DISCOUNT_PROBLEMS[data.problem] : "تعذّر التحقق من الكود. حاول مرة أخرى.");
+      if (data.code) setProblem(t("منتجات سلتك عليها خصم أكبر بالفعل، فالكود لا يضيف شيئاً."));
+      else if (data.error === "busy") setProblem(t("محاولات كثيرة. انتظر 10 دقائق ثم حاول مرة أخرى."));
+      else setProblem(t(data.problem ? DISCOUNT_PROBLEMS[data.problem] : "تعذّر التحقق من الكود. حاول مرة أخرى."));
     } catch {
-      setProblem("تعذّر التحقق من الكود. حاول مرة أخرى.");
+      setProblem(t("تعذّر التحقق من الكود. حاول مرة أخرى."));
     }
     setBusy(false);
   };
@@ -75,11 +77,11 @@ export function CouponField({ coupon, phone, lines, disabled, onChange }: {
           dir="ltr"
           maxLength={30}
           autoComplete="off"
-          placeholder="كود الخصم"
-          aria-label="كود الخصم"
+          placeholder={t("كود الخصم")}
+          aria-label={t("كود الخصم")}
         />
         <button type="button" onClick={apply} disabled={disabled || busy || !code.trim()}>
-          {busy ? "…" : "تطبيق"}
+          {busy ? "…" : t("تطبيق")}
         </button>
       </div>
       {problem && (

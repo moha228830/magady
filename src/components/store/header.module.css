@@ -46,6 +46,35 @@
   align-items: center;
   gap: 10px;
 }
+.lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 46px;
+  padding: 0 12px;
+  border: 2px solid var(--band-deep);
+  border-radius: var(--pill);
+  color: var(--on-band);
+  font-size: 14px;
+  font-weight: 800;
+  transition: background 0.2s, color 0.2s;
+}
+.lang:hover {
+  background: var(--on-band);
+  color: var(--band);
+}
+.drawerLang {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 14px 18px 0;
+  border: 2px solid var(--brand);
+  border-radius: var(--pill);
+  color: var(--brand);
+  font-weight: 800;
+}
 .wish {
   display: none;
 }
@@ -577,4 +606,12 @@
   .waFloat {
     display: grid;
   }
+}
+
+/* English: left to right */
+:global([dir="ltr"]) .drawer {
+  transform: translateX(-100%);
+}
+:global([dir="ltr"]) .drawerOpen {
+  transform: none;
 }

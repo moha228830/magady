@@ -124,3 +124,14 @@
     object-position: 50% 30%;
   }
 }
+
+/* English: longer words, smaller headline */
+:global([dir="ltr"]) .text h1 {
+  font-size: clamp(22px, 6.6vw, 44px);
+  white-space: normal;
+}
+@media (min-width: 768px) {
+  :global([dir="ltr"]) .text h1 {
+    font-size: clamp(32px, 4.6vw, 66px);
+  }
+}

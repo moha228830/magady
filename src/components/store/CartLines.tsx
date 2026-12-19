@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link, useT } from "@/i18n/client";
 import { cart, MAX_QTY, money, type CartItemData, type CartLine } from "./cart-store";
 import { CartIcon, CloseIcon } from "./icons";
 import s from "./cart.module.css";
@@ -22,6 +22,7 @@ export function CartLines({
   compact?: boolean;
   onNavigate?: () => void;
 }) {
+  const t = useT();
   return (
     <ul className={`${s.lines} ${compact ? s.compact : ""}`}>
       {items.map(({ line, data }) => {
@@ -48,43 +49,43 @@ export function CartLines({
               {data?.vendor && !compact && <span className={s.lineVendor}>{data.vendor}</span>}
               {data?.price != null && (
                 <span className={s.linePrice}>
-                  {money(data.price)}
-                  {data.compareAt && <s>{money(data.compareAt)}</s>}
+                  {money(data.price, t)}
+                  {data.compareAt && <s>{money(data.compareAt, t)}</s>}
                 </span>
               )}
-              {soldOut && <span className={s.lineWarn}>نفد من المخزون، لن يُحسب في الطلب</span>}
+              {soldOut && <span className={s.lineWarn}>{t("نفد من المخزون، لن يُحسب في الطلب")}</span>}
               {data?.available && data.left != null && line.q > data.left && (
-                <span className={s.lineWarn}>المتاح {data.left} فقط، قلّل الكمية</span>
+                <span className={s.lineWarn}>{t("المتاح {n} فقط، قلّل الكمية", { n: data.left })}</span>
               )}
-              {gone && <span className={s.lineWarn}>هذا المنتج لم يعد متاحاً</span>}
+              {gone && <span className={s.lineWarn}>{t("هذا المنتج لم يعد متاحاً")}</span>}
               <div className={s.lineActions}>
                 <div className={s.stepper}>
                   <button
                     type="button"
                     onClick={() => cart.setQty(line.h, line.q - 1)}
                     disabled={line.q <= 1}
-                    aria-label={`تقليل كمية ${title}`}
+                    aria-label={t("تقليل كمية {title}", { title })}
                   >
                     −
                   </button>
-                  <QtyInput qty={line.q} onChange={(n) => cart.setQty(line.h, n)} label={`كمية ${title}`} />
+                  <QtyInput qty={line.q} onChange={(n) => cart.setQty(line.h, n)} label={t("كمية {title}", { title })} />
                   <button
                     type="button"
                     onClick={() => cart.setQty(line.h, line.q + 1)}
                     disabled={line.q >= MAX_QTY}
-                    aria-label={`زيادة كمية ${title}`}
+                    aria-label={t("زيادة كمية {title}", { title })}
                   >
                     +
                   </button>
                 </div>
-                <button type="button" className={s.remove} onClick={() => cart.remove(line.h)} aria-label={`حذف ${title} من السلة`}>
+                <button type="button" className={s.remove} onClick={() => cart.remove(line.h)} aria-label={t("حذف {title} من السلة", { title })}>
                   <CloseIcon />
-                  {!compact && <span>حذف</span>}
+                  {!compact && <span>{t("حذف")}</span>}
                 </button>
               </div>
             </div>
             {!compact && data?.price != null && !soldOut && (
-              <span className={s.lineTotal}>{money(data.price * line.q)}</span>
+              <span className={s.lineTotal}>{money(data.price * line.q, t)}</span>
             )}
           </li>
         );
@@ -94,12 +95,13 @@ export function CartLines({
 }
 
 export function EmptyCart({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useT();
   return (
     <div className={s.empty}>
       <CartIcon />
-      <p>عربة التسوق فارغة</p>
+      <p>{t("عربة التسوق فارغة")}</p>
       <Link href="/collections/all" className={s.primary} onClick={onNavigate}>
-        العودة إلى المتجر
+        {t("العودة إلى المتجر")}
       </Link>
     </div>
   );

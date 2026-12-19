@@ -373,3 +373,11 @@
     gap: 40px;
   }
 }
+
+/* English: left to right */
+:global([dir="ltr"]) .rescueOff b {
+  text-align: left;
+}
+:global([dir="ltr"]) .more:hover svg {
+  transform: scaleX(-1) translateX(-5px);
+}

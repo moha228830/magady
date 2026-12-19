@@ -658,3 +658,13 @@ a.lineTitle:hover {
 .coupon p {
   margin: 6px 0 0;
 }
+
+/* English: left to right */
+:global([dir="ltr"]) .drawer {
+  right: 0;
+  left: auto;
+  transform: translateX(100%);
+}
+:global([dir="ltr"]) .drawerOn {
+  transform: none;
+}

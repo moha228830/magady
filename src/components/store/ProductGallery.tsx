@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { loaderFor } from "./shopify-image";
@@ -7,6 +8,7 @@ import s from "./product-page.module.css";
 
 /** The pictures on one stage that hangs from the header: swipe on a phone, small pictures to choose from everywhere. */
 export function ProductGallery({ images, title }: { images: { src: string }[]; title: string }) {
+  const t = useT();
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const show = (i: number) => {
@@ -27,7 +29,7 @@ export function ProductGallery({ images, title }: { images: { src: string }[]; t
                 <Image
                   src={im.src}
                   loader={loaderFor(im.src)}
-                  alt={i ? `${title}، صورة ${i + 1}` : title}
+                  alt={i ? t("{title}، صورة {n}", { title, n: i + 1 }) : title}
                   fill
                   priority={i === 0}
                   sizes="(min-width:1150px) 640px, (min-width:768px) 50vw, 100vw"
@@ -37,17 +39,17 @@ export function ProductGallery({ images, title }: { images: { src: string }[]; t
             ))}
           </div>
         ) : (
-          <p className={s.noImage}>لا توجد صورة لهذا المنتج</p>
+          <p className={s.noImage}>{t("لا توجد صورة لهذا المنتج")}</p>
         )}
         {images.length > 1 && (
-          <div className={s.thumbs} role="tablist" aria-label="صور المنتج">
+          <div className={s.thumbs} role="tablist" aria-label={t("صور المنتج")}>
             {images.map((im, i) => (
               <button
                 key={im.src}
                 type="button"
                 role="tab"
                 aria-selected={i === active}
-                aria-label={`الصورة ${i + 1}`}
+                aria-label={t("الصورة {n}", { n: i + 1 })}
                 className={s.thumb}
                 onClick={() => show(i)}
               >

@@ -75,12 +75,12 @@ export const ChevronDown = (p: P) => (
 );
 /** Points to the reading direction's "back" side (left in RTL). */
 export const ChevronStart = (p: P) => (
-  <svg {...stroke} {...p}>
+  <svg {...stroke} {...p} className={`flip-ltr ${p.className ?? ""}`}>
     <path d="m15 6-6 6 6 6" />
   </svg>
 );
 export const ArrowStart = (p: P) => (
-  <svg {...stroke} strokeWidth={2.6} {...p}>
+  <svg {...stroke} strokeWidth={2.6} {...p} className={`flip-ltr ${p.className ?? ""}`}>
     <path d="M19 12H5" />
     <path d="M11 18l-6-6 6-6" />
   </svg>

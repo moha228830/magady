@@ -1,6 +1,7 @@
+import { DEFAULT_LOCALE, type Locale } from "../domain/locale.ts";
 import type { ProductContent } from "../domain/product.ts";
 import { textToHtml } from "../domain/rich-text.ts";
-import { getCard, getCards, getCollection, getProduct, saleCards, searchCards, type Card, type ProductDetail } from "../lib/catalog.ts";
+import { englishHtml, getCard, getCards, getCollection, getCollectionInfo, getProduct, saleCards, searchCards, type Card, type ProductDetail } from "../lib/catalog.ts";
 import { getDb, type Db } from "./db.ts";
 
 /**
@@ -118,8 +119,10 @@ export function searchFrom(ch: Changes, term: string): Card[] {
   return cardsFrom(ch, searchCards(term, edited).map((c) => c.h));
 }
 
-export function productFrom(ch: Changes, handle: string): ProductDetail | null {
-  const base = getProduct(handle);
+/** Text the merchant wrote in the dashboard is shown as written, in every language. */
+export function productFrom(ch: Changes, handle: string, locale: Locale = DEFAULT_LOCALE): ProductDetail | null {
+  let base = getProduct(handle);
+  if (base && locale === "en") base = { ...base, html: englishHtml(handle), titleEn: null };
   const l = ch.products.get(handle);
   if (!l) return base ?? null;
   const card = cardOf(ch, handle);
@@ -140,11 +143,12 @@ export interface CollectionInfo {
   description: string;
   image: string | null;
 }
-export function collectionInfoFrom(ch: Changes, handle: string): CollectionInfo | null {
+export function collectionInfoFrom(ch: Changes, handle: string, locale: Locale = DEFAULT_LOCALE): CollectionInfo | null {
   const changed = ch.collections.get(handle);
   if (changed) return { handle, title: changed.title, description: textToHtml(changed.description), image: changed.image };
   const c = getCollection(handle);
-  return c ? { handle, title: c.title, description: c.description, image: c.image } : null;
+  const text = getCollectionInfo(handle, locale);
+  return c && text ? { handle, title: text.title, description: text.description, image: c.image } : null;
 }
 
 /* ------------------------------------------------------------------ for pages */
@@ -152,8 +156,8 @@ export function collectionInfoFrom(ch: Changes, handle: string): CollectionInfo 
 export const cardsOf = async (handles: string[]) => cardsFrom(await current(), handles);
 export const collectionCards = async (handle: string) => collectionFrom(await current(), handle);
 export const findCards = async (term: string) => searchFrom(await current(), term);
-export const findProduct = async (handle: string) => productFrom(await current(), handle);
-export const findCollection = async (handle: string) => collectionInfoFrom(await current(), handle);
+export const findProduct = async (handle: string, locale?: Locale) => productFrom(await current(), handle, locale);
+export const findCollection = async (handle: string, locale?: Locale) => collectionInfoFrom(await current(), handle, locale);
 /** Collections made in the dashboard: the menu comes from the export and does not know them. */
 export const addedCollections = async () => [...(await current()).collections.values()].filter((c) => c.added);
 

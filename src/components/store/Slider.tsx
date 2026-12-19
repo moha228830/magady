@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import { Children, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import styles from "./slider.module.css";
 
@@ -28,6 +29,7 @@ export function Slider({
   label: string;
   className?: string;
 }) {
+  const t = useT();
   const track = useRef<HTMLDivElement>(null);
   const [pages, setPages] = useState(1);
   const [page, setPage] = useState(0);
@@ -98,7 +100,7 @@ export function Slider({
               className={`${styles.arrow} ${styles.prev}`}
               onClick={() => go(-1)}
               disabled={atStart}
-              aria-label="السابق"
+              aria-label={t("السابق")}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m9 6 6 6-6 6" />
@@ -109,7 +111,7 @@ export function Slider({
               className={`${styles.arrow} ${styles.next}`}
               onClick={() => go(1)}
               disabled={atEnd}
-              aria-label="التالي"
+              aria-label={t("التالي")}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m15 6-6 6 6 6" />
@@ -126,7 +128,7 @@ export function Slider({
               type="button"
               className={`${styles.dot} ${i === page ? styles.dotActive : ""}`}
               onClick={() => goTo(i)}
-              aria-label={`الصفحة ${i + 1}`}
+              aria-label={t("الصفحة {n}", { n: i + 1 })}
               aria-current={i === page}
             />
           ))}

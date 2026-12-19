@@ -1,4 +1,6 @@
-import raw from "./content.json";
+import type { Locale } from "@/domain/locale";
+import arabic from "./content.json";
+import english from "./content.en.json";
 import empty from "./empty-collections.json";
 
 export interface Link {
@@ -57,12 +59,17 @@ const works = (l: Link) => !hidden.has(l.href) && !hidden.has(encodeURI(decodeUR
 const prune = (nodes: MenuNode[]): MenuNode[] =>
   nodes.filter(works).map((n) => (n.children ? { ...n, children: prune(n.children) } : n));
 
-const source = raw as unknown as SiteContent;
-export const content: SiteContent = {
-  ...source,
-  header: { ...source.header, animals: prune(source.header.animals), nav: prune(source.header.nav) },
-  animals: { ...source.animals, items: source.animals.items.filter(works) },
-  health: { ...source.health, items: source.health.items.filter(works) },
-  brands: { ...source.brands, items: source.brands.items.filter(works) },
-  footer: { columns: source.footer.columns.map((c) => ({ ...c, links: c.links.filter(works) })) },
-};
+function prepare(raw: unknown): SiteContent {
+  const source = raw as SiteContent;
+  return {
+    ...source,
+    header: { ...source.header, animals: prune(source.header.animals), nav: prune(source.header.nav) },
+    animals: { ...source.animals, items: source.animals.items.filter(works) },
+    health: { ...source.health, items: source.health.items.filter(works) },
+    brands: { ...source.brands, items: source.brands.items.filter(works) },
+    footer: { columns: source.footer.columns.map((c) => ({ ...c, links: c.links.filter(works) })) },
+  };
+}
+
+const CONTENT: Record<Locale, SiteContent> = { ar: prepare(arabic), en: prepare(english) };
+export const contentFor = (locale: Locale): SiteContent => CONTENT[locale];

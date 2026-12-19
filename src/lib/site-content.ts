@@ -1,4 +1,5 @@
 /** Articles, guides and policies saved from the store (data/content.json, built by scripts/build_content.py). */
+import { DEFAULT_LOCALE, type Locale } from "../domain/locale.ts";
 import { readDataFile } from "./data-files.ts";
 
 export interface FullArticle {
@@ -15,8 +16,12 @@ interface SiteContentFile {
   guides: Record<string, { title: string; sections: { title: string; text: string[]; products: string[] }[] }>;
 }
 
-let cache: SiteContentFile | null = null;
-export function siteContent(): SiteContentFile {
-  cache ??= readDataFile<SiteContentFile>("content.json");
-  return cache;
+const cache = new Map<Locale, SiteContentFile>();
+export function siteContent(locale: Locale = DEFAULT_LOCALE): SiteContentFile {
+  let content = cache.get(locale);
+  if (!content) {
+    content = readDataFile<SiteContentFile>(locale === "en" ? "en/content.json" : "content.json");
+    cache.set(locale, content);
+  }
+  return content;
 }

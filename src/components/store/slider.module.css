@@ -127,3 +127,8 @@
   background: var(--brand);
   border-color: var(--brand);
 }
+
+/* English: left to right */
+:global([dir="ltr"]) .arrow svg {
+  transform: scaleX(-1);
+}

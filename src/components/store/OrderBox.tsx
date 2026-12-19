@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useT } from "@/i18n/client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { STORE_NAME } from "@/domain/brand";
@@ -13,14 +13,15 @@ import { loaderFor } from "./shopify-image";
 import s from "./product-page.module.css";
 
 function Quantity({ title, qty, onChange }: { title: string; qty: number; onChange: (n: number) => void }) {
+  const t = useT();
   const set = (n: number) => onChange(Math.min(MAX_QTY, Math.max(1, n || 1)));
   return (
     <div className={s.qty}>
-      <button type="button" onClick={() => set(qty - 1)} aria-label={`تقليل الكمية لـ ${title}`}>
+      <button type="button" onClick={() => set(qty - 1)} aria-label={t("تقليل الكمية لـ {title}", { title })}>
         −
       </button>
-      <QtyInput qty={qty} onChange={set} label="الكمية" />
-      <button type="button" onClick={() => set(qty + 1)} aria-label={`زيادة الكمية لـ ${title}`}>
+      <QtyInput qty={qty} onChange={set} label={t("الكمية")} />
+      <button type="button" onClick={() => set(qty + 1)} aria-label={t("زيادة الكمية لـ {title}", { title })}>
         +
       </button>
     </div>
@@ -45,10 +46,11 @@ export function OrderBox({
   image: string | null;
   contacts: Contacts;
 }) {
+  const t = useT();
   const router = useRouter();
   const [qty, setQty] = useState(1);
   const [wished, toggleWish] = useWishlist(handle);
-  const text = [`مرحباً ${STORE_NAME}، أريد طلب:`, `${title}`, sku ? `SKU: ${sku}` : "", `الكمية: ${qty}`]
+  const text = [t("مرحباً {store}، أريد طلب:", { store: STORE_NAME }), title, sku ? `SKU: ${sku}` : "", t("الكمية: {n}", { n: qty })]
     .filter(Boolean)
     .join("\n");
   const chat = whatsappUrl(contacts, text);
@@ -68,11 +70,11 @@ export function OrderBox({
       {available ? (
         <button type="button" className={s.orderBtn} onClick={() => cart.add(handle, qty)}>
           <CartIcon />
-          أضف إلى السلة
+          {t("أضف إلى السلة")}
         </button>
       ) : (
         <span className={`${s.orderBtn} ${s.soldOut}`} aria-disabled="true">
-          غير متوفر حالياً
+          {t("غير متوفر حالياً")}
         </span>
       )}
       <button
@@ -80,7 +82,7 @@ export function OrderBox({
         className={`${s.wish} ${wished ? s.wished : ""}`}
         onClick={toggleWish}
         aria-pressed={wished}
-        aria-label={wished ? "إزالة من قائمة الأمنيات" : "أضف إلى قائمة الأمنيات"}
+        aria-label={t(wished ? "إزالة من قائمة الأمنيات" : "أضف إلى قائمة الأمنيات")}
       >
         <HeartIcon />
       </button>
@@ -94,12 +96,12 @@ export function OrderBox({
               router.push("/checkout");
             }}
           >
-            اشترِ الآن
+            {t("اشترِ الآن")}
           </button>
           {chat && (
             <a className={s.waLink} href={chat} target="_blank" rel="noopener">
               <WhatsAppIcon />
-              أو اطلب عبر واتساب
+              {t("أو اطلب عبر واتساب")}
             </a>
           )}
         </div>
@@ -111,7 +113,7 @@ export function OrderBox({
           <span className={s.barPrice}>{price}</span>
           <Quantity title={title} qty={qty} onChange={setQty} />
           <button type="button" className={s.orderBtn} onClick={() => cart.add(handle, qty)}>
-            أضف إلى السلة
+            {t("أضف إلى السلة")}
           </button>
         </div>
       )}

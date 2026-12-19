@@ -1,9 +1,11 @@
+import { getLocale } from "@/i18n/server";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/client";
 import { STORE_NAME, STORE_TAGLINE } from "@/domain/brand";
 import { LINKS, SOCIAL_KEYS, type Contacts } from "@/domain/contacts";
 import { Logo } from "../Logo";
-import { content } from "./content";
+import { translator } from "@/i18n/translate";
+import { contentFor } from "./content";
 import { SocialIcon } from "./icons";
 import s from "./footer.module.css";
 
@@ -12,7 +14,10 @@ const APPS = [
   { key: "appStore", image: "/store/footer/app-store-badge.svg" },
 ] as const;
 
-export function Footer({ contacts: c }: { contacts: Contacts }) {
+export async function Footer({ contacts: c }: { contacts: Contacts }) {
+  const locale = await getLocale();
+  const t = translator(locale);
+  const content = contentFor(locale);
   const social = SOCIAL_KEYS.filter((k) => c[k]);
   const apps = APPS.filter((a) => c[a.key]);
   return (
@@ -22,11 +27,11 @@ export function Footer({ contacts: c }: { contacts: Contacts }) {
           <Link href="/" aria-label={STORE_NAME}>
             <Logo />
           </Link>
-          <p>{STORE_TAGLINE}</p>
+          <p>{t(STORE_TAGLINE)}</p>
           {social.length > 0 && (
             <div className={s.social}>
               {social.map((k) => (
-                <a key={k} href={c[k]} target="_blank" rel="noopener" aria-label={LINKS[k].label}>
+                <a key={k} href={c[k]} target="_blank" rel="noopener" aria-label={t(LINKS[k].label)}>
                   <SocialIcon name={k} />
                 </a>
               ))}
@@ -35,7 +40,7 @@ export function Footer({ contacts: c }: { contacts: Contacts }) {
           {apps.length > 0 && (
             <div className={s.apps}>
               {apps.map((a) => (
-                <a key={a.key} href={c[a.key]} target="_blank" rel="noopener" aria-label={LINKS[a.key].label}>
+                <a key={a.key} href={c[a.key]} target="_blank" rel="noopener" aria-label={t(LINKS[a.key].label)}>
                   <Image src={a.image} alt="" width={124} height={40} unoptimized={a.image.endsWith(".svg")} />
                 </a>
               ))}
@@ -57,7 +62,7 @@ export function Footer({ contacts: c }: { contacts: Contacts }) {
         ))}
 
         <div className={s.col}>
-          <h2>{c.phone || c.email ? "تواصل معنا" : "الدفع والتوصيل"}</h2>
+          <h2>{t(c.phone || c.email ? "تواصل معنا" : "الدفع والتوصيل")}</h2>
           <ul>
             {c.phone && (
               <li>
@@ -73,14 +78,14 @@ export function Footer({ contacts: c }: { contacts: Contacts }) {
             )}
             {c.address && <li>{c.address}</li>}
             {c.hours && <li>{c.hours}</li>}
-            <li>الدفع نقداً عند الاستلام</li>
-            <li>التوصيل داخل الإمارات</li>
+            <li>{t("الدفع نقداً عند الاستلام")}</li>
+            <li>{t("التوصيل داخل الإمارات")}</li>
           </ul>
         </div>
       </div>
       <div className={`sv-container ${s.bottom}`}>
         <p>
-          © <bdi>{STORE_NAME}</bdi> جميع الحقوق محفوظة
+          © <bdi>{STORE_NAME}</bdi> {t("جميع الحقوق محفوظة")}
         </p>
         {c.legal && <p>{c.legal}</p>}
       </div>

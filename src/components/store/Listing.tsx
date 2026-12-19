@@ -1,5 +1,8 @@
+import { getLocale, getT } from "@/i18n/server";
+import { localeHref } from "@/domain/locale";
+import { translator } from "@/i18n/translate";
 import { BASE } from "@/lib/base-path";
-import Link from "next/link";
+import { Link } from "@/i18n/client";
 import { type ListQuery, type ListResult, SORTS, toProduct } from "@/lib/catalog";
 import { ProductCard } from "./ProductCard";
 import { ProductGrid, ViewSwitch } from "./ProductGrid";
@@ -9,23 +12,25 @@ import s from "./listing.module.css";
 type Crumb = { title: string; href?: string };
 
 /** Heading band shared by collection, search and product pages (source: "unified page heading"). */
-export function PageHeading({ title, crumbs, count }: { title: string; crumbs: Crumb[]; count?: number }) {
+export async function PageHeading({ title, crumbs, count }: { title: string; crumbs: Crumb[]; count?: number }) {
+  const t = await getT();
   return (
     <div className={s.heading}>
       <div className={`sv-container ${s.headingInner}`}>
         <Breadcrumbs crumbs={crumbs} />
         <h1 className={s.title}>{title}</h1>
-        {count != null && <span className={s.count}>{count.toLocaleString("en-US")} منتج</span>}
+        {count != null && <span className={s.count}>{t("{n} منتج", { n: count.toLocaleString("en-US") })}</span>}
       </div>
     </div>
   );
 }
 
-export function Breadcrumbs({ crumbs, className = "" }: { crumbs: Crumb[]; className?: string }) {
+export async function Breadcrumbs({ crumbs, className = "" }: { crumbs: Crumb[]; className?: string }) {
+  const t = await getT();
   return (
-    <nav className={`${s.bc} ${className}`} aria-label="مسار التنقل">
+    <nav className={`${s.bc} ${className}`} aria-label={t("مسار التنقل")}>
       <Link href="/" className={s.bcHome}>
-        الرئيسية
+        {t("الرئيسية")}
       </Link>
       {crumbs.map((c, i) => (
         <span key={i} className={s.bcItem}>
@@ -72,7 +77,9 @@ function FilterLink({ href, on, label, count }: { href: string; on: boolean; lab
   );
 }
 
-function Filters({ result, q, basePath, extra }: { result: ListResult; q: ListQuery; basePath: string; extra: Record<string, string> }) {
+async function Filters({ result, q, basePath, extra }: { result: ListResult; q: ListQuery; basePath: string; extra: Record<string, string> }) {
+  const locale = await getLocale();
+  const t = translator(locale);
   const url = (change: Partial<Record<string, string | null>>) => hrefWith(basePath, q, extra, change);
   const active = isFiltered(q);
   const vendor = (v: { name: string; count: number }) => (
@@ -88,36 +95,36 @@ function Filters({ result, q, basePath, extra }: { result: ListResult; q: ListQu
     <>
       {active && (
         <Link className={s.clear} href={url({ stock: null, animal: null, vendor: null, min: null, max: null })} scroll={false}>
-          مسح الكل
+          {t("مسح الكل")}
         </Link>
       )}
       <div className={s.widget}>
-        <h2 className={s.widgetTitle}>التوفر</h2>
+        <h2 className={s.widgetTitle}>{t("التوفر")}</h2>
         <ul className={s.filterList}>
-          <FilterLink href={url({ stock: q.inStock ? null : "1" })} on={q.inStock} label="متوفر" count={result.facets.inStock} />
+          <FilterLink href={url({ stock: q.inStock ? null : "1" })} on={q.inStock} label={t("متوفر")} count={result.facets.inStock} />
         </ul>
       </div>
-      <form className={s.widget} action={BASE + basePath} key={`${q.min}-${q.max}`}>
-        <h2 className={s.widgetTitle}>السعر (درهم)</h2>
+      <form className={s.widget} action={BASE + localeHref(locale, basePath)} key={`${q.min}-${q.max}`}>
+        <h2 className={s.widgetTitle}>{t("السعر (درهم)")}</h2>
         {[...new URLSearchParams(url({ min: null, max: null }).split("?")[1] ?? "")].map(([k, v]) => (
           <input key={k} type="hidden" name={k} value={v} />
         ))}
         <div className={s.priceRow}>
-          <input name="min" type="number" min={0} step="any" inputMode="decimal" defaultValue={q.min ?? ""} placeholder="من" aria-label="أقل سعر" />
-          <input name="max" type="number" min={0} step="any" inputMode="decimal" defaultValue={q.max ?? ""} placeholder="إلى" aria-label="أعلى سعر" />
-          <button>تطبيق</button>
+          <input name="min" type="number" min={0} step="any" inputMode="decimal" defaultValue={q.min ?? ""} placeholder={t("من")} aria-label={t("أقل سعر")} />
+          <input name="max" type="number" min={0} step="any" inputMode="decimal" defaultValue={q.max ?? ""} placeholder={t("إلى")} aria-label={t("أعلى سعر")} />
+          <button>{t("تطبيق")}</button>
         </div>
       </form>
       {result.facets.animals.length > 0 && (
         <div className={s.widget}>
-          <h2 className={s.widgetTitle}>نوع الحيوان</h2>
+          <h2 className={s.widgetTitle}>{t("نوع الحيوان")}</h2>
           <ul className={s.filterList}>
             {result.facets.animals.map((a) => (
               <FilterLink
                 key={a.tag}
                 href={url({ animal: q.animal === a.tag ? null : a.tag })}
                 on={q.animal === a.tag}
-                label={a.label}
+                label={t(a.label)}
                 count={a.count}
               />
             ))}
@@ -126,13 +133,13 @@ function Filters({ result, q, basePath, extra }: { result: ListResult; q: ListQu
       )}
       {result.facets.vendors.length > 1 && (
         <div className={s.widget}>
-          <h2 className={s.widgetTitle}>العلامة التجارية</h2>
+          <h2 className={s.widgetTitle}>{t("العلامة التجارية")}</h2>
           <ul className={s.filterList}>
             {result.facets.vendors.slice(0, 12).map(vendor)}
           </ul>
           {result.facets.vendors.length > 12 && (
             <details open={result.facets.vendors.slice(12).some((v) => v.name === q.vendor)}>
-              <summary className={s.moreVendors}>علامات أكثر</summary>
+              <summary className={s.moreVendors}>{t("علامات أكثر")}</summary>
               <ul className={s.filterList}>{result.facets.vendors.slice(12).map(vendor)}</ul>
             </details>
           )}
@@ -142,15 +149,16 @@ function Filters({ result, q, basePath, extra }: { result: ListResult; q: ListQu
   );
 }
 
-function Pagination({ result, q, basePath, extra }: { result: ListResult; q: ListQuery; basePath: string; extra: Record<string, string> }) {
+async function Pagination({ result, q, basePath, extra }: { result: ListResult; q: ListQuery; basePath: string; extra: Record<string, string> }) {
+  const t = await getT();
   if (result.pages <= 1) return null;
   const url = (p: number) => hrefWith(basePath, q, extra, { page: p > 1 ? String(p) : null });
   const nums = new Set([1, result.pages, result.page - 1, result.page, result.page + 1]);
   const list = [...nums].filter((n) => n >= 1 && n <= result.pages).sort((a, b) => a - b);
   return (
-    <nav className={s.pagination} aria-label="الصفحات">
+    <nav className={s.pagination} aria-label={t("الصفحات")}>
       {result.page > 1 && (
-        <Link className={s.pageBtn} href={url(result.page - 1)} aria-label="الصفحة السابقة">
+        <Link className={s.pageBtn} href={url(result.page - 1)} aria-label={t("الصفحة السابقة")}>
           ›
         </Link>
       )}
@@ -170,14 +178,14 @@ function Pagination({ result, q, basePath, extra }: { result: ListResult; q: Lis
       ))}
       {result.page < result.pages && (
         <Link className={`${s.pageBtn} ${s.next}`} href={url(result.page + 1)}>
-          الصفحة التالية
+          {t("الصفحة التالية")}
         </Link>
       )}
     </nav>
   );
 }
 
-export function Listing({
+export async function Listing({
   result,
   q,
   basePath,
@@ -190,12 +198,14 @@ export function Listing({
   extra?: Record<string, string>;
   empty: React.ReactNode;
 }) {
+  const locale = await getLocale();
+  const t = translator(locale);
   const hasFacets = result.total > 0 || isFiltered(q);
   const activeCount = Number(q.min != null || q.max != null) + Number(q.inStock) + Number(Boolean(q.animal)) + Number(Boolean(q.vendor));
   return (
     <div className={`sv-container ${s.shop}`}>
       {hasFacets && (
-        <aside className={s.sidebar} aria-label="تصفية المنتجات">
+        <aside className={s.sidebar} aria-label={t("تصفية المنتجات")}>
           <div className={s.filterDesktop}>
             <Filters result={result} q={q} basePath={basePath} extra={extra} />
           </div>
@@ -204,7 +214,7 @@ export function Listing({
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M4 6h16M7 12h10M10 18h4" />
               </svg>
-              تصفية
+              {t("تصفية")}
               {activeCount > 0 && <span className={s.activeBadge}>{activeCount}</span>}
             </summary>
             <div className={s.filterBody}>
@@ -217,8 +227,11 @@ export function Listing({
         {result.total > 0 && (
           <div className={s.toolbar}>
             <p className={s.showing}>
-              عرض {((result.page - 1) * 20 + 1).toLocaleString("en-US")}–
-              {Math.min(result.page * 20, result.total).toLocaleString("en-US")} من {result.total.toLocaleString("en-US")} منتج
+              {t("عرض {from}–{to} من {total} منتج", {
+                from: ((result.page - 1) * 20 + 1).toLocaleString("en-US"),
+                to: Math.min(result.page * 20, result.total).toLocaleString("en-US"),
+                total: result.total.toLocaleString("en-US"),
+              })}
             </p>
             <ViewSwitch />
             <SortSelect
@@ -230,7 +243,7 @@ export function Listing({
         {result.items.length > 0 ? (
           <ProductGrid>
             {result.items.map((c) => (
-              <ProductCard key={c.h} product={toProduct(c)} />
+              <ProductCard key={c.h} product={toProduct(c, locale)} />
             ))}
           </ProductGrid>
         ) : (

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link, useT } from "@/i18n/client";
 import { useSyncExternalStore } from "react";
 import type { Product } from "@/lib/catalog";
 import { HeartIcon, PlusIcon, Stars } from "./icons";
@@ -52,6 +52,7 @@ export function useWishlistCount() {
 }
 
 export function ProductCard({ product: p }: { product: Product }) {
+  const t = useT();
   const handle = p.handle as string;
   const [wished, toggleWish] = useWishlist(handle);
   return (
@@ -73,7 +74,7 @@ export function ProductCard({ product: p }: { product: Product }) {
           className={`${s.wish} ${wished ? s.wished : ""}`}
           onClick={toggleWish}
           aria-pressed={wished}
-          aria-label={wished ? "إزالة من قائمة الأمنيات" : "أضف إلى قائمة الأمنيات"}
+          aria-label={t(wished ? "إزالة من قائمة الأمنيات" : "أضف إلى قائمة الأمنيات")}
         >
           <HeartIcon />
         </button>
@@ -86,7 +87,7 @@ export function ProductCard({ product: p }: { product: Product }) {
           </Link>
         </h3>
         {p.reviews > 0 && (
-          <div className={s.rating} aria-label={`${(p.rating ?? 5).toFixed(1)} من 5`}>
+          <div className={s.rating} aria-label={t("{n} من 5", { n: (p.rating ?? 5).toFixed(1) })}>
             <Stars rating={p.rating ?? 5} className={s.stars} />
             <span>({p.reviews})</span>
           </div>
@@ -95,20 +96,20 @@ export function ProductCard({ product: p }: { product: Product }) {
       <div className={s.buy}>
         <div className={s.price}>
           <span className={s.now}>
-            <span className="sr-only">{p.compareAt ? "سعر التخفيض" : "السعر العادي"}</span>
+            <span className="sr-only">{t(p.compareAt ? "سعر التخفيض" : "السعر العادي")}</span>
             {p.price}
           </span>
           {p.compareAt && (
             <s className={s.was}>
-              <span className="sr-only">السعر العادي</span>
+              <span className="sr-only">{t("السعر العادي")}</span>
               {p.compareAt}
             </s>
           )}
         </div>
         {p.available === false ? (
-          <span className={s.soldOut}>نفد</span>
+          <span className={s.soldOut}>{t("نفد")}</span>
         ) : (
-          <button type="button" className={s.add} onClick={() => cart.add(handle)} aria-label={`أضف ${p.title} إلى عربة التسوق`}>
+          <button type="button" className={s.add} onClick={() => cart.add(handle)} aria-label={t("أضف {title} إلى عربة التسوق", { title: p.title })}>
             <PlusIcon />
           </button>
         )}

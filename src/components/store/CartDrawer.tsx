@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link, useT } from "@/i18n/client";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cart, money, shippingNote, useCartCount, useCartItems, useCartLines } from "./cart-store";
@@ -10,6 +10,7 @@ import s from "./cart.module.css";
 
 /** Slide-in cart, opened by the header icon and by every "add to cart" button. */
 export function CartDrawer() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const lines = useCartLines();
   const count = useCartCount();
@@ -49,15 +50,15 @@ export function CartDrawer() {
         className={`${s.drawer} ${open ? s.drawerOn : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="عربة التسوق"
+        aria-label={t("عربة التسوق")}
         aria-hidden={!open}
         inert={!open}
       >
         <div className={s.drawerHead}>
           <h2>
-            عربة التسوق <span>({count})</span>
+            {t("عربة التسوق")} <span>({count})</span>
           </h2>
-          <button type="button" ref={closeRef} onClick={close} className={s.closeBtn} aria-label="إغلاق السلة">
+          <button type="button" ref={closeRef} onClick={close} className={s.closeBtn} aria-label={t("إغلاق السلة")}>
             <CloseIcon />
           </button>
         </div>
@@ -70,20 +71,20 @@ export function CartDrawer() {
             </div>
             <div className={s.drawerFoot}>
               <div className={s.totalRow}>
-                <span>المجموع الفرعي</span>
-                <strong>{loading ? "…" : money(subtotal)}</strong>
+                <span>{t("المجموع الفرعي")}</span>
+                <strong>{loading ? "…" : money(subtotal, t)}</strong>
               </div>
-              <p className={s.note}>{shippingNote(shipping)}</p>
+              <p className={s.note}>{shippingNote(shipping, t)}</p>
               <Link
                 href="/checkout"
                 className={`${s.primary} ${buyableCount ? "" : s.disabled}`}
                 aria-disabled={!buyableCount}
                 onClick={(e) => (buyableCount ? close() : e.preventDefault())}
               >
-                إتمام الطلب
+                {t("إتمام الطلب")}
               </Link>
               <Link href="/cart" className={s.secondary} onClick={close}>
-                عرض السلة
+                {t("عرض السلة")}
               </Link>
             </div>
           </>

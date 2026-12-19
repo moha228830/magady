@@ -206,3 +206,9 @@
     height: 44px;
   }
 }
+
+/* English: left to right */
+:global([dir="ltr"]) .vendor,
+:global([dir="ltr"]) .title {
+  text-align: left;
+}

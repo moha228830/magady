@@ -1,7 +1,11 @@
-import Link from "next/link";
+import { getLocale } from "@/i18n/server";
+import { Link } from "@/i18n/client";
 import { getCollection } from "@/lib/catalog";
 import { CatalogImage } from "./CatalogImage";
-import { content, type Link as NavLink, type MenuNode } from "./content";
+import { translator } from "@/i18n/translate";
+import { DEFAULT_LOCALE, type Locale } from "@/domain/locale";
+import { getCollectionInfo } from "@/lib/catalog";
+import { contentFor, type Link as NavLink, type MenuNode } from "./content";
 import s from "./listing.module.css";
 
 /** The two groups the source shows chips for although its menu does not nest them. */
@@ -23,7 +27,6 @@ const GROUPS: Record<string, [title: string, handle: string][]> = {
     ["شامبو وجيل", "shampoo-and-gel"],
   ],
 };
-const MENU = [...content.header.animals, ...content.header.nav];
 const handleOf = (href: string) => decodeURIComponent(href.match(/^\/collections\/([^/?#]+)$/)?.[1] ?? "");
 
 /** The menu entry a collection belongs to: itself when it has children, else its parent. */
@@ -35,25 +38,35 @@ function groupOf(handle: string, nodes: MenuNode[], parent?: MenuNode): MenuNode
   }
 }
 
-function chipsOf(handle: string): { all: NavLink; links: NavLink[] } | null {
+function chipsOf(handle: string, locale: Locale): { all: NavLink; links: NavLink[] } | null {
+  const { header } = contentFor(locale);
+  const t = translator(locale);
+  const MENU = [...header.animals, ...header.nav];
   const parent = Object.keys(GROUPS).find((g) => g === handle || GROUPS[g].some(([, h]) => h === handle));
   const node = groupOf(handle, MENU);
   if (node?.children?.length) return { all: node, links: node.children };
   if (!parent) return null;
   const to = (title: string, h: string) => ({ title, href: `/collections/${encodeURIComponent(h)}` });
-  return { all: to("الكل", parent), links: GROUPS[parent].filter(([, h]) => getCollection(h)).map(([t, h]) => to(t, h)) };
+  return {
+    all: to(t("الكل"), parent),
+    links: GROUPS[parent]
+      .filter(([, h]) => getCollection(h))
+      .map(([title, h]) => to(locale === DEFAULT_LOCALE ? title : getCollectionInfo(h, locale)!.title, h)),
+  };
 }
 
 type Extra = { handle: string; title: string; image: string | null };
 
 /** `more`: collections the menu does not know, shown when this one has no chips of its own. */
-export function SubCollections({ handle, more }: { handle: string; more: Extra[] }) {
+export async function SubCollections({ handle, more }: { handle: string; more: Extra[] }) {
+  const locale = await getLocale();
+  const t = translator(locale);
   const to = (h: string, title: string) => ({ title, href: `/collections/${encodeURIComponent(h)}` });
-  const chips = chipsOf(handle) ?? (more.length ? { all: to(handle, ""), links: more.map((c) => to(c.handle, c.title)) } : null);
+  const chips = chipsOf(handle, locale) ?? (more.length ? { all: to(handle, ""), links: more.map((c) => to(c.handle, c.title)) } : null);
   if (!chips) return null;
   return (
-    <nav className={`sv-container ${s.subs}`} aria-label="الأقسام الفرعية">
-      {[{ ...chips.all, title: "الكل" }, ...chips.links].map((l) => {
+    <nav className={`sv-container ${s.subs}`} aria-label={t("الأقسام الفرعية")}>
+      {[{ ...chips.all, title: t("الكل") }, ...chips.links].map((l) => {
         const h = handleOf(l.href);
         const image = (more.find((c) => c.handle === h) ?? getCollection(h))?.image;
         return (

@@ -1,5 +1,6 @@
+import { DEFAULT_LOCALE, type Locale } from "../domain/locale.ts";
 import { siteContent } from "../lib/site-content.ts";
-import { FAQ, PRIVACY } from "../lib/store-texts.ts";
+import { FAQ, FAQ_EN, PRIVACY, PRIVACY_EN } from "../lib/store-texts.ts";
 import type { Db } from "./db.ts";
 
 /** Store pages whose text the merchant can change. The text has the form described in src/domain/rich-text.ts. */
@@ -14,10 +15,11 @@ export type TextSlug = keyof typeof TEXT_TITLES;
 export const isTextSlug = (v: unknown): v is TextSlug => typeof v === "string" && Object.hasOwn(TEXT_TITLES, v);
 export const MAX_TEXT = 60_000;
 
-/** The text the store came with. */
-export function originalText(slug: TextSlug): string {
-  if (slug === "faq") return FAQ.map(([q, a]) => `## ${q}\n${a}`).join("\n\n");
-  const page = slug === "privacy-policy" ? PRIVACY : siteContent().policies[slug];
+/** The text the store came with. The merchant edits the Arabic one; English always shows the original. */
+export function originalText(slug: TextSlug, locale: Locale = DEFAULT_LOCALE): string {
+  const en = locale === "en";
+  if (slug === "faq") return (en ? FAQ_EN : FAQ).map(([q, a]) => `## ${q}\n${a}`).join("\n\n");
+  const page = slug === "privacy-policy" ? (en ? PRIVACY_EN : PRIVACY) : siteContent(locale).policies[slug];
   return page.blocks.map((b) => (b.h ? `\n## ${b.t}` : b.t)).join("\n").trim();
 }
 

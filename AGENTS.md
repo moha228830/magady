@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # vetShop
 
-Arabic, right-to-left veterinary store for the UAE: Next.js App Router, React, TypeScript strict, CSS Modules, PostgreSQL.
+Arabic (right to left) and English veterinary store for the UAE: Next.js App Router, React, TypeScript strict, CSS Modules, PostgreSQL.
 Read `docs/architecture.md` first: layers, brand and themes, dashboard, security.
 
 - `npm run dev`, `npm test`, `npm run check` (lint, types, build)

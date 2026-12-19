@@ -1,9 +1,11 @@
+import { getLocale, getT } from "@/i18n/server";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/client";
 import { STORE_NAME } from "@/domain/brand";
 import type { Product } from "@/lib/catalog";
 import { LogoMark } from "../Logo";
-import { content, type Link as LinkData } from "./content";
+import { translator } from "@/i18n/translate";
+import { contentFor, type Link as LinkData } from "./content";
 import { ArrowStart, TruckIcon, WhatsAppIcon } from "./icons";
 import { ProductCard } from "./ProductCard";
 import { Slider, type SliderLayout } from "./Slider";
@@ -59,15 +61,16 @@ const TRUST = [
 
 const CHAT = { t: "دعم عبر واتساب", d: "فريق حقيقي وردود سريعة", icon: <WhatsAppIcon /> };
 
-export function TrustStrip({ chat }: { chat: boolean }) {
+export async function TrustStrip({ chat }: { chat: boolean }) {
+  const t = await getT();
   return (
-    <section className={`sv-container ${s.trust}`} aria-label="مميزات التسوق معنا">
+    <section className={`sv-container ${s.trust}`} aria-label={t("مميزات التسوق معنا")}>
       {(chat ? [...TRUST, CHAT] : TRUST).map((x) => (
         <div key={x.t} className={s.trustItem}>
           {x.icon}
           <p>
-            <b>{x.t}</b>
-            {x.d}
+            <b>{t(x.t)}</b>
+            {t(x.d)}
           </p>
         </div>
       ))}
@@ -76,10 +79,13 @@ export function TrustStrip({ chat }: { chat: boolean }) {
 }
 
 /* ---------------------------------------------------------------- shop by animal */
-export function AnimalTiles() {
+export async function AnimalTiles() {
+  const locale = await getLocale();
+  const t = translator(locale);
+  const content = contentFor(locale);
   return (
     <section className={`sv-container ${s.section}`}>
-      <Head title="لمن تتسوّق اليوم؟" />
+      <Head title={t("لمن تتسوّق اليوم؟")} />
       <div className={s.animals}>
         {content.animals.items.map((a) => (
           <Link key={a.href} href={a.href} className={s.animal}>
@@ -93,15 +99,18 @@ export function AnimalTiles() {
 }
 
 /* ---------------------------------------------------------------- shop by health problem */
-export function HealthGrid() {
+export async function HealthGrid() {
+  const locale = await getLocale();
+  const t = translator(locale);
+  const content = contentFor(locale);
   const { all, items } = content.health;
   return (
     <section className={`sv-container ${s.section}`}>
       <div className={s.health}>
         <h2>
-          ابدأ من الحالة،
+          {t("ابدأ من الحالة،")}
           <br />
-          لا من اسم الدواء
+          {t("لا من اسم الدواء")}
         </h2>
         <div className={s.pills}>
           {items.map((h) => (
@@ -136,7 +145,10 @@ export function ProductSection({ heading, items, more }: { heading: string; item
 }
 
 /* ---------------------------------------------------------------- rescuers and WhatsApp */
-export function Rescuers() {
+export async function Rescuers() {
+  const locale = await getLocale();
+  const t = translator(locale);
+  const content = contentFor(locale);
   const r = content.rescue;
   return (
     <section className={`sv-container ${s.section}`}>
@@ -151,7 +163,7 @@ export function Rescuers() {
           </Link>
         </div>
         <p className={s.rescueOff}>
-          خصم دائم
+          {t("خصم دائم")}
           <b dir="ltr">10%</b>
         </p>
       </div>
@@ -160,18 +172,19 @@ export function Rescuers() {
 }
 
 /** `href`: the store's chat, or null when it has no WhatsApp number; then there is nothing to show. */
-export function WhatsAppCta({ href }: { href: string | null }) {
+export async function WhatsAppCta({ href }: { href: string | null }) {
+  const t = await getT();
   if (!href) return null;
   return (
     <section className={`sv-container ${s.section}`}>
       <div className={s.wa}>
         <div>
-          <h2>لست متأكداً مما يحتاجه حيوانك؟</h2>
-          <p>اسأل فريقنا على واتساب: نساعدك في اختيار المنتج المناسب، أو نستلم طلبك مباشرة.</p>
+          <h2>{t("لست متأكداً مما يحتاجه حيوانك؟")}</h2>
+          <p>{t("اسأل فريقنا على واتساب: نساعدك في اختيار المنتج المناسب، أو نستلم طلبك مباشرة.")}</p>
         </div>
         <a className={s.accentBtn} href={href} target="_blank" rel="noopener">
           <WhatsAppIcon />
-          راسلنا على واتساب
+          {t("راسلنا على واتساب")}
         </a>
       </div>
     </section>
@@ -179,7 +192,9 @@ export function WhatsAppCta({ href }: { href: string | null }) {
 }
 
 /* ---------------------------------------------------------------- brands */
-export function Brands() {
+export async function Brands() {
+  const locale = await getLocale();
+  const content = contentFor(locale);
   const { heading, items } = content.brands;
   return (
     <section className={`sv-container ${s.section}`}>
@@ -196,11 +211,14 @@ export function Brands() {
 }
 
 /* ---------------------------------------------------------------- blog */
-export function Blog() {
+export async function Blog() {
+  const locale = await getLocale();
+  const t = translator(locale);
+  const content = contentFor(locale);
   const { heading, items } = content.blog;
   return (
     <section className={`sv-container ${s.section}`}>
-      <Head title={heading} more={{ title: "كل المقالات", href: "/blogs/news" }} />
+      <Head title={heading} more={{ title: t("كل المقالات"), href: "/blogs/news" }} />
       <Slider layout={{ per: [1.25, 2.3, 3], gap: [16, 20, 28] }} label={heading}>
         {items.map((a) => (
           <article key={a.href} className={s.article}>
@@ -256,16 +274,18 @@ const WHY = [
   },
 ];
 
-export function WhyUs() {
+export async function WhyUs() {
+  const locale = await getLocale();
+  const t = translator(locale);
   return (
     <section className={`sv-container ${s.section}`}>
-      <Head title={`لماذا ${STORE_NAME}؟`} />
+      <Head title={t("لماذا {store}؟", { store: STORE_NAME })} />
       <div className={s.why}>
         {WHY.map((w) => (
           <div key={w.t}>
             {w.icon}
-            <h3>{w.t}</h3>
-            <p>{w.d}</p>
+            <h3>{t(w.t)}</h3>
+            <p>{t(w.d)}</p>
           </div>
         ))}
       </div>
