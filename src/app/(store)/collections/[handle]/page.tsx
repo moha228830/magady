@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Listing, PageHeading } from "@/components/sites/shopivet/Listing";
-import { SubCollections } from "@/components/sites/shopivet/SubCollections";
+import { Listing, PageHeading } from "@/components/store/Listing";
+import { SubCollections } from "@/components/store/SubCollections";
 import { decodeHandle, listCards, parseListQuery } from "@/lib/catalog";
 import { addedCollections, collectionCards, findCollection } from "@/server/live-catalog";
 

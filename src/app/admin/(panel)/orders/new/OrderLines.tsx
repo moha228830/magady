@@ -2,7 +2,7 @@
 
 import { Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { CatalogImage } from "@/components/sites/shopivet/CatalogImage";
+import { CatalogImage } from "@/components/store/CatalogImage";
 import { formatFils } from "@/domain/numbers";
 import { MAX_LINE_QTY } from "@/domain/order-input";
 import type { ProductRow } from "@/server/orders";

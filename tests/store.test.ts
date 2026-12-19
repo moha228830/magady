@@ -79,8 +79,8 @@ test("a new order reaches every device, and devices that left are removed", asyn
     assert.ok(request.body.length > 0 && String(request.headers.Authorization).startsWith("vapid "));
     got.push(payload);
   };
-  assert.equal(await notifyNewOrder(db, "SV-1", send), 1);
-  assert.deepEqual(got, ['{"number":"SV-1"}']);
+  assert.equal(await notifyNewOrder(db, "VS-1", send), 1);
+  assert.deepEqual(got, ['{"number":"VS-1"}']);
   assert.equal((await db.query("SELECT 1 FROM push_subscriptions")).length, 2);
 });
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { STORE_NAME } from "@/domain/brand";
 import { formatFils, plainFils } from "@/domain/numbers";
 import { NEXT_STATUS, orderTotal, STATUS_LABELS } from "@/domain/order-status";
 import { mayUse } from "@/domain/staff";
@@ -26,7 +27,7 @@ export default async function OrderPage({ params }: Props) {
   const o = await getOrder(db, (await params).number);
   if (!o) notFound();
   const open = NEXT_STATUS[o.status].length > 0;
-  const hello = `مرحباً ${o.name}، معك متجر شوبيفيت بخصوص طلبك رقم ${o.number}.`;
+  const hello = `مرحباً ${o.name}، معك متجر ${STORE_NAME} بخصوص طلبك رقم ${o.number}.`;
 
   return (
     <>

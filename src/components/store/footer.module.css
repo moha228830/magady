@@ -1,0 +1,114 @@
+.footer {
+  margin-top: 40px;
+  padding-bottom: 72px; /* the phone's bottom bar */
+  background: var(--base);
+  color: var(--on-base);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 20px;
+  padding-top: 48px;
+  padding-bottom: 36px;
+}
+.about {
+  --logo: 46px;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.about p {
+  margin: 0;
+  color: var(--on-base-soft);
+  font-size: 17px;
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--on-base) 12%, transparent);
+  transition: background 0.2s, color 0.2s;
+}
+.social a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.social svg {
+  width: 20px;
+  height: 20px;
+}
+.apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.apps img {
+  width: auto;
+  height: 42px;
+}
+.col h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.col li {
+  padding: 5px 0;
+  color: var(--on-base-soft);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.col a {
+  transition: color 0.2s;
+}
+.col a:hover {
+  color: var(--accent);
+}
+.footer a:focus-visible {
+  outline-color: var(--accent);
+}
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-bottom: 24px;
+  color: var(--on-base-soft);
+  font-size: 14px;
+}
+.bottom p {
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1150px) {
+  .footer {
+    padding-bottom: 0;
+  }
+  .grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-top: 72px;
+    padding-bottom: 56px;
+  }
+  .about {
+    --logo: 56px;
+    grid-column: auto;
+  }
+}

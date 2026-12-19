@@ -2,7 +2,7 @@
 self.addEventListener("push", (event) => {
   const { number } = event.data.json();
   event.waitUntil(
-    self.registration.showNotification("طلب جديد في شوبيفيت", {
+    self.registration.showNotification("طلب جديد في vetShop", {
       body: `رقم الطلب ${number}`,
       tag: number,
       dir: "rtl",

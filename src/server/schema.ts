@@ -218,4 +218,12 @@ ALTER TABLE admin_log ADD COLUMN who text NOT NULL DEFAULT '';
 -- the owner's password when changed in the dashboard; counts only while ADMIN_PASSWORD_HASH is still the one it replaced
 ALTER TABLE settings ADD COLUMN owner_hash text, ADD COLUMN owner_hash_over text;`,
   },
+  {
+    id: "006_brand",
+    sql: `
+-- the look (src/domain/themes.ts) and how customers reach the store (src/domain/contacts.ts)
+ALTER TABLE settings ADD COLUMN theme text NOT NULL DEFAULT 'cobalt', ADD COLUMN contacts jsonb NOT NULL DEFAULT '{}';
+-- numbers given so far stay as they are
+ALTER TABLE orders ALTER COLUMN number SET DEFAULT 'VS-' || nextval('order_number');`,
+  },
 ];

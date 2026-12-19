@@ -12,7 +12,7 @@ import { OrderLines } from "./OrderLines";
 
 export const metadata = { title: "طلب جديد" };
 
-/** `?from=SV-…` starts with a copy of that order, at today's prices. */
+/** `?from=VS-…` starts with a copy of that order, at today's prices. */
 export default async function NewOrderPage({ searchParams }: { searchParams: SearchParams }) {
   const { db } = await requireAdmin("orders");
   const from = first((await searchParams).from);

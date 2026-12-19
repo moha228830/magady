@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PageHeading } from "@/components/sites/shopivet/Listing";
-import s from "@/components/sites/shopivet/content-page.module.css";
+import { PageHeading } from "@/components/store/Listing";
+import s from "@/components/store/content-page.module.css";
 import { siteContent } from "@/lib/site-content";
 
 export const metadata: Metadata = { title: "المقالات" };

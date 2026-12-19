@@ -1,8 +1,8 @@
 "use client";
 
 import { startTransition, useActionState, type ReactNode } from "react";
-import cart from "@/components/sites/shopivet/cart.module.css";
-import s from "@/components/sites/shopivet/content-page.module.css";
+import cart from "@/components/store/cart.module.css";
+import s from "@/components/store/content-page.module.css";
 import { EMIRATES } from "@/domain/order-input";
 import { EXPERIENCE, ROLES, type ApplicationField } from "@/domain/rescuers";
 import { applyAction } from "./actions";

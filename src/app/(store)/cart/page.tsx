@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { CartView } from "@/components/sites/shopivet/CartView";
-import { PageHeading } from "@/components/sites/shopivet/Listing";
+import { CartView } from "@/components/store/CartView";
+import { PageHeading } from "@/components/store/Listing";
 
 export const metadata: Metadata = { title: "عربة التسوق", robots: { index: false } };
 

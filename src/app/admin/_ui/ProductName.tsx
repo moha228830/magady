@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CatalogImage } from "@/components/sites/shopivet/CatalogImage";
+import { CatalogImage } from "@/components/store/CatalogImage";
 import { Sub } from "./kit";
 import s from "./kit.module.css";
 

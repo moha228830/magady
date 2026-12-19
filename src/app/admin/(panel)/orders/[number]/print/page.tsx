@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { STORE_NAME } from "@/domain/brand";
 import { formatFils } from "@/domain/numbers";
 import { getOrder } from "@/server/admin-orders";
 import { when } from "../../../../_lib/format";
@@ -14,7 +15,7 @@ export default async function PrintPage({ params }: { params: Promise<{ number: 
   if (!o) notFound();
   return (
     <Stack>
-      <PageHeader title={<>بيان طلب <bdi>{o.number}</bdi></>} sub={`متجر شوبيفيت · ${when(o.created_at)}`}>
+      <PageHeader title={<>بيان طلب <bdi>{o.number}</bdi></>} sub={`متجر ${STORE_NAME} · ${when(o.created_at)}`}>
         <PrintButton />
       </PageHeader>
       <Card title="التوصيل إلى">

@@ -76,7 +76,7 @@ test("steps cannot be skipped or repeated", async () => {
   const no = await order();
   for (const to of ["shipped", "delivered", "returned", "pending"] as const) assert.equal(await move(no, "pending", to), "stale");
   assert.equal(await move(no, "confirmed", "shipped"), "stale");
-  assert.equal(await move("SV-0", "pending", "cancelled"), "stale");
+  assert.equal(await move("VS-0", "pending", "cancelled"), "stale");
   assert.deepEqual(await stock("a"), { stock: 10, reserved: 2 });
 });
 

@@ -28,7 +28,7 @@ const fails = (p: Promise<unknown>, code: string) =>
 test("saves the order with database prices and reserves stock", async () => {
   const { token, number } = await placeOrder(db, req([{ h: "a", q: 2 }, { h: "b", q: 1 }], 60555));
   const o = await getOrderByToken(db, token);
-  assert.match(number, /^SV-\d+$/);
+  assert.match(number, /^VS-\d+$/);
   assert.equal(o?.subtotal_fils, 60555);
   assert.equal(o?.shipping_fils, null);
   assert.equal(o?.status, "pending");

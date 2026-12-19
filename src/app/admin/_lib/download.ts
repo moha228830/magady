@@ -1,3 +1,4 @@
+import { STORE_NAME } from "@/domain/brand";
 import { mayUse, type Area } from "@/domain/staff";
 import { record } from "@/server/audit";
 import { getDb, type Db } from "@/server/db";
@@ -14,7 +15,7 @@ export async function csvDownload(area: Area, name: string, make: (db: Db) => Pr
   return new Response(body, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="shopivet-${name}.csv"`,
+      "Content-Disposition": `attachment; filename="${STORE_NAME}-${name}.csv"`,
       "Cache-Control": "no-store",
     },
   });

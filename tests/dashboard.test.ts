@@ -57,7 +57,7 @@ test("a discount never exceeds the cart, and a sale price keeps the better of th
 
 test("a fixed amount can be a code, with the percent-only box left empty", async () => {
   assert.equal(await code({ kind: "fixed", value: 300 }), true);
-  assert.equal((await placeOrder(db, withCode(300))).number.startsWith("SV-"), true);
+  assert.equal((await placeOrder(db, withCode(300))).number.startsWith("VS-"), true);
 });
 
 test("an order keeps its discount, counts one use, and gives it back when cancelled", async () => {
@@ -193,7 +193,7 @@ test("a customer is a phone number with all its orders", async () => {
 test("notes and the activity log", async () => {
   const { number } = await placeOrder(db, testOrder(A2, 2000));
   assert.equal(await addNote(db, number, "اتصل مساءً"), true);
-  assert.equal(await addNote(db, "SV-0", "x"), false);
+  assert.equal(await addNote(db, "VS-0", "x"), false);
   assert.deepEqual((await getOrder(db, number))!.events.map((e) => [e.what, e.note]), [["pending", ""], ["note", "اتصل مساءً"]]);
   await record(db, { name: "سارة" }, "price", "a", "x".repeat(900));
   const { rows, total } = await listLog(db, "price", 1);

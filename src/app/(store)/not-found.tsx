@@ -1,1 +1,1 @@
-export { NotFoundText as default } from "@/components/sites/shopivet/StoreShell";
+export { NotFoundText as default } from "@/components/store/NotFoundText";

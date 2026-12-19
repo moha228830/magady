@@ -1,35 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo } from "next/font/google";
+import { Manrope, Tajawal } from "next/font/google";
+import { STORE_NAME, STORE_TAGLINE } from "@/domain/brand";
+import { THEMES } from "@/domain/themes";
+import { storeInfo } from "./_lib/store-info";
 import "./globals.css";
 
-// Same family and weight range the source loads from Google Fonts (Cairo 200..1000).
-const cairo = Cairo({
-  variable: "--font-cairo",
-  subsets: ["arabic", "latin"],
-  weight: "variable",
+/** Arabic text. */
+const tajawal = Tajawal({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
+  weight: ["400", "500", "700", "800", "900"],
   display: "swap",
 });
+/** English text and every digit: it comes first in the font list, and Arabic letters fall through to Tajawal. */
+const manrope = Manrope({ variable: "--font-latin", subsets: ["latin"], weight: "variable", display: "swap", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: { default: "شوبيفيت | السوق البيطري في ايدك", template: "%s | شوبيفيت" },
+  applicationName: STORE_NAME,
+  title: { default: `${STORE_NAME} | ${STORE_TAGLINE}`, template: `%s | ${STORE_NAME}` },
   description:
-    "شوبيفيت متخصص في بيع الأدوية البيطرية والمستلزمات والمطهرات ومبيدات الحشرات لكل الحيوانات من خيول، إبل،أبقار، أغنام، طيور، صقور، حمام، عصافير، دواجن، كلاب وقطط",
+    "أدوية بيطرية وأطعمة ومستلزمات للكلاب والقطط والخيول والإبل والصقور والطيور والأغنام، بتوصيل داخل الإمارات والدفع عند الاستلام.",
 };
+export async function generateViewport(): Promise<Viewport> {
+  return { width: "device-width", initialScale: 1, themeColor: THEMES[(await storeInfo()).theme].chrome };
+}
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#0f7a3e",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { theme } = await storeInfo();
   return (
-    <html lang="ar" dir="rtl" className={cairo.variable}>
+    <html lang="ar" dir="rtl" data-theme={theme} className={`${tajawal.variable} ${manrope.variable}`}>
       <body>{children}</body>
     </html>
   );

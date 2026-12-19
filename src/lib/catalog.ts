@@ -1,5 +1,5 @@
 /**
- * Server-side access to the exported Shopivet catalog in ./data (built by scripts/build_site_data.py).
+ * Server-side access to the exported catalog in ./data (built by scripts/build_site_data.py).
  * Files are read once per server process and kept in memory.
  */
 import { createHash } from "node:crypto";

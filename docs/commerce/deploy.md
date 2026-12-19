@@ -10,5 +10,5 @@ Needs: a Linux server with Docker, and a domain whose DNS points to it. Ports 80
 - Refresh the catalog of a live store: `npm run db:setup` with its `DATABASE_URL`. Prices set in the dashboard,
   counts, orders and reviews stay.
 - Backup, daily and kept on another machine:
-  `docker compose exec -T db pg_dump -U shopivet -Fc shopivet > shopivet.dump`
-- Restore: `docker compose exec -T db pg_restore -U shopivet -d shopivet --clean --if-exists < shopivet.dump`
+  `docker compose exec -T db pg_dump -U vetshop -Fc vetshop > vetshop.dump`
+- Restore: `docker compose exec -T db pg_restore -U vetshop -d vetshop --clean --if-exists < vetshop.dump`

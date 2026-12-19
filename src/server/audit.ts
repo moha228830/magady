@@ -30,6 +30,7 @@ export const AUDIT_LABELS = {
   rescuer_no: "رفض منقذ",
   review: "مراجعة تقييم",
   settings: "تعديل الإعدادات",
+  brand: "تعديل الهوية والتواصل",
   page: "تعديل صفحة",
   staff_new: "موظف جديد",
   staff_edit: "تعديل حساب موظف",

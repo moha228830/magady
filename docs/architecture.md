@@ -17,8 +17,19 @@ Four layers. An import may only point inwards; ESLint (`eslint.config.mjs`) refu
 - Text written in the dashboard is plain text. `src/domain/rich-text.ts` is the only place that turns it into HTML.
 - Dashboard features live in `src/app/admin/(panel)/<feature>/`: `page.tsx`, `actions.ts`, their own small components.
 
+## Brand and themes
+- `src/app/themes.css` holds every color of the store and the dashboard, one block per theme. Other styles name a role
+  (`--brand`, `--accent`, `--ink`, ...), never a color. The merchant picks the theme in `/admin/brand`; the root layout
+  writes it on `<html data-theme>`.
+- To add a theme: copy a block in `themes.css`, change its values, add its line to `src/domain/themes.ts`. A test checks
+  that no value is missing and that text on every colored surface is readable.
+- The name is in `src/domain/brand.ts`, the drawn logo in `src/components/Logo.tsx`. Fonts: Tajawal, and Manrope for
+  Latin letters and digits.
+- Phone, WhatsApp, email, social and app links come from the database (`settings.contacts`, checked by
+  `src/domain/contacts.ts`). An empty one hides its button; never write a contact in a page.
+
 ## Dashboard design system (`src/app/admin/_ui`)
-- `theme.module.css`: the tokens (colors, spacing, radius, type). Other files use the names, never a raw value.
+- `theme.module.css`: the dashboard's own sizes (spacing, radius, type). Colors come from the store's theme.
 - `kit.tsx`: page header, card, tabs, table, badges, tiles, bars, pager. `form.tsx`: `ActionForm` and fields.
   `ImagePicker.tsx`, `PickList.tsx`: pictures and long tick lists, sent as repeated hidden fields.
 - `TrendChart.tsx`: one series with crosshair, keyboard and table view. `Shell.tsx`: side menu, drawer on phones.

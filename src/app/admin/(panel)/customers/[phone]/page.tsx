@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { STORE_NAME } from "@/domain/brand";
 import { formatFils } from "@/domain/numbers";
 import { getCustomer } from "@/server/customers";
 import { count, dateOnly, whatsApp } from "../../../_lib/format";
@@ -16,7 +17,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ phone
   return (
     <Stack>
       <PageHeader title={c.name} sub={<bdi dir="ltr">{c.phone}</bdi>}>
-        <LinkButton href={whatsApp(c.phone, `مرحباً ${c.name}، معك متجر شوبيفيت.`)} external>
+        <LinkButton href={whatsApp(c.phone, `مرحباً ${c.name}، معك متجر ${STORE_NAME}.`)} external>
           واتساب
         </LinkButton>
         <LinkButton href="/admin/customers">كل العملاء</LinkButton>

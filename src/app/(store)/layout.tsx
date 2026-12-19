@@ -1,5 +1,6 @@
-import { StoreShell } from "@/components/sites/shopivet/StoreShell";
+import { StoreShell } from "@/components/store/StoreShell";
+import { storeInfo } from "../_lib/store-info";
 
-export default function StoreLayout({ children }: { children: React.ReactNode }) {
-  return <StoreShell>{children}</StoreShell>;
+export default async function StoreLayout({ children }: { children: React.ReactNode }) {
+  return <StoreShell contacts={(await storeInfo()).contacts}>{children}</StoreShell>;
 }

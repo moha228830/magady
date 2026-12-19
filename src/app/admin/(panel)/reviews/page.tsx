@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Stars } from "@/components/sites/shopivet/icons";
+import { Stars } from "@/components/store/icons";
 import type { ReviewStatus } from "@/domain/reviews";
 import { listReviews, REVIEWS_PER_PAGE } from "@/server/reviews";
 import { first, pageNumber, when, withQuery, type SearchParams } from "../../_lib/format";

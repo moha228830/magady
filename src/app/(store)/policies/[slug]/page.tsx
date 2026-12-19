@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageHeading } from "@/components/sites/shopivet/Listing";
-import s from "@/components/sites/shopivet/content-page.module.css";
+import { PageHeading } from "@/components/store/Listing";
+import s from "@/components/store/content-page.module.css";
 import { textToHtml } from "@/domain/rich-text";
 import { getDb } from "@/server/db";
 import { getText, isTextSlug, originalText, TEXT_TITLES } from "@/server/texts";

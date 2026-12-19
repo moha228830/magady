@@ -11,6 +11,7 @@ import {
   LogOut,
   Menu,
   Package,
+  Palette,
   PawPrint,
   Settings,
   ShoppingBag,
@@ -23,6 +24,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { Logo } from "@/components/Logo";
 import { mayUse, ROLES, type Area, type Role } from "@/domain/staff";
 import { OrderWatch } from "./OrderWatch";
 import s from "./shell.module.css";
@@ -51,6 +53,7 @@ const MENU: { title: string; items: Item[] }[] = [
       { href: "/admin/discounts", area: "marketing", title: "أكواد الخصم", icon: TicketPercent },
       { href: "/admin/rescuers", area: "marketing", title: "منقذو الحيوانات", icon: PawPrint, badge: "rescuers" },
       { href: "/admin/reviews", area: "catalog", title: "التقييمات", icon: Star, badge: "reviews" },
+      { href: "/admin/brand", area: "settings", title: "الهوية والتواصل", icon: Palette },
       { href: "/admin/texts", area: "settings", title: "نصوص الصفحات", icon: FileText },
     ],
   },
@@ -69,13 +72,8 @@ const MENU: { title: string; items: Item[] }[] = [
 export function Brand() {
   return (
     <div className={s.brand}>
-      <span aria-hidden="true">
-        <PawPrint />
-      </span>
-      <div>
-        شوبيفيت
-        <small>لوحة التحكم</small>
-      </div>
+      <Logo />
+      <small>لوحة التحكم</small>
     </div>
   );
 }

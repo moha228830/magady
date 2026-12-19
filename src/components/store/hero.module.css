@@ -1,0 +1,126 @@
+.hero {
+  margin-bottom: 56px;
+  background: var(--band);
+  color: var(--on-band);
+}
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 41%;
+  align-items: end;
+  gap: 10px;
+  padding-top: 18px;
+}
+.text {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding-bottom: 26px;
+}
+.text h1 {
+  margin: 0;
+  font-size: clamp(27px, 8.3vw, 60px);
+  font-weight: 900;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+/* on a phone the picture and the headline say it; the sentence needs a wider screen */
+.text p {
+  display: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.shop,
+.deals {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border-radius: var(--pill);
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.shop {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.shop:hover {
+  background: var(--accent-dark);
+}
+.shop svg {
+  width: 20px;
+  height: 20px;
+}
+.deals {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.deals:hover {
+  background: var(--on-band);
+  color: var(--band);
+}
+.hero a:focus-visible {
+  outline-color: var(--on-band);
+}
+.photo {
+  position: relative;
+  aspect-ratio: 0.7;
+  margin-bottom: -24px;
+  -webkit-mask: var(--ears);
+  mask: var(--ears);
+}
+.photo img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+@media (max-width: 400px) {
+  .shop svg {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .hero {
+    margin-bottom: 100px;
+  }
+  .inner {
+    grid-template-columns: minmax(0, 1fr) 42%;
+    gap: 40px;
+    padding-top: 30px;
+  }
+  .text {
+    gap: 24px;
+    padding-bottom: 50px;
+  }
+  .text p {
+    display: block;
+    max-width: 480px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+  .text h1 {
+    font-size: clamp(42px, 6.4vw, 92px);
+    line-height: 1.14;
+  }
+  .shop,
+  .deals {
+    min-height: 58px;
+    padding: 0 30px;
+    font-size: 19px;
+  }
+  .photo {
+    aspect-ratio: 1;
+    margin-bottom: -52px;
+  }
+  .photo img {
+    object-position: 50% 30%;
+  }
+}

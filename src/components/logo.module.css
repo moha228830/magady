@@ -1,0 +1,10 @@
+.logo {
+  display: block;
+  flex: none;
+  width: auto;
+  height: var(--logo, 40px);
+  direction: ltr;
+}
+.ears {
+  fill: var(--logo-ears, var(--accent));
+}

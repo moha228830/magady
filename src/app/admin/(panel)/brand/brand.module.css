@@ -1,0 +1,58 @@
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-4);
+}
+.theme {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  cursor: pointer;
+}
+.theme:has(input:checked) {
+  box-shadow: inset 0 0 0 3px var(--brand);
+}
+.theme:has(input:focus-visible) {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+.colors {
+  display: flex;
+  height: 84px;
+  border-radius: var(--radius-small);
+  overflow: hidden;
+}
+.band {
+  flex: 5;
+  background: var(--band);
+}
+.base {
+  flex: 3;
+  background: var(--base);
+}
+.accent {
+  flex: 2;
+  background: var(--accent);
+}
+.name {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-large);
+  font-weight: 800;
+}
+.name input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  accent-color: var(--brand);
+}
+.name small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  font-weight: 400;
+}

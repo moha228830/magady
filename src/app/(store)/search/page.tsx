@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Listing, PageHeading } from "@/components/sites/shopivet/Listing";
+import { Listing, PageHeading } from "@/components/store/Listing";
 import { listCards, parseListQuery } from "@/lib/catalog";
 import { cardsOf, findCards } from "@/server/live-catalog";
-import { WishlistLoader } from "@/components/sites/shopivet/WishlistLoader";
+import { WishlistLoader } from "@/components/store/WishlistLoader";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 

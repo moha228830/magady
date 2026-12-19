@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/sites/shopivet/Listing";
-import { OrderBox } from "@/components/sites/shopivet/OrderBox";
-import { ProductGallery } from "@/components/sites/shopivet/ProductGallery";
-import { Reviews } from "@/components/sites/shopivet/Reviews";
-import { ProductSection, SIX_LAYOUT } from "@/components/sites/shopivet/Sections";
-import { ShareLinks } from "@/components/sites/shopivet/ShareLinks";
-import s from "@/components/sites/shopivet/product-page.module.css";
+import { Breadcrumbs } from "@/components/store/Listing";
+import { CashIcon, TruckIcon } from "@/components/store/icons";
+import { OrderBox } from "@/components/store/OrderBox";
+import { ProductGallery } from "@/components/store/ProductGallery";
+import { Reviews } from "@/components/store/Reviews";
+import { ProductSection } from "@/components/store/Sections";
+import { ShareLinks } from "@/components/store/ShareLinks";
+import s from "@/components/store/product-page.module.css";
 import {
   decodeHandle,
   formatPrice,
@@ -17,6 +18,7 @@ import {
 import { getDb } from "@/server/db";
 import { findCollection, findProduct, relatedCards } from "@/server/live-catalog";
 import { productReviews } from "@/server/reviews";
+import { storeInfo } from "../../../_lib/store-info";
 
 export type ProductPageProps = { params: Promise<{ handle?: string; product?: string }> };
 
@@ -44,6 +46,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     .catch(() => []);
 
   const col = (await Promise.all(p.collections.map(findCollection))).find(Boolean);
+  const { contacts } = await storeInfo();
   const off = salePercent(p.price, p.compareAt);
   const related = await relatedCards(p);
 
@@ -68,6 +71,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <ProductGallery images={p.images} title={p.title} />
 
         <div className={s.info}>
+          {p.vendor && <bdi className={s.vendor}>{p.vendor}</bdi>}
           <h1 className={s.title}>{p.title}</h1>
           {p.titleEn && p.titleEn !== p.title && <p className={s.titleEn}>{p.titleEn}</p>}
 
@@ -97,24 +101,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
             available={p.available}
             price={formatPrice(p.price)}
             image={p.images[0]?.src ?? null}
+            contacts={contacts}
           />
 
-          <p className={s.secure}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="4" y="11" width="16" height="10" rx="2" />
-              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-            </svg>
-            الدفع نقداً عند الاستلام، بدون بطاقة
-          </p>
-          <p className={s.ship}>🚚 التوصيل داخل الإمارات خلال 2–3 أيام عمل</p>
+          <ul className={s.promises}>
+            <li>
+              <TruckIcon />
+              التوصيل داخل الإمارات خلال 2–3 أيام عمل
+            </li>
+            <li>
+              <CashIcon />
+              الدفع نقداً عند الاستلام
+            </li>
+          </ul>
 
           <dl className={s.meta}>
-            {p.vendor && (
-              <div>
-                <dt>العلامة التجارية:</dt>
-                <dd>{p.vendor}</dd>
-              </div>
-            )}
             {p.sku && (
               <div>
                 <dt>SKU:</dt>
@@ -138,8 +139,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       {related.length > 0 && (
         <ProductSection
-          data={{ heading: "منتجات قد تعجبك أيضاً", items: related.map(toProduct), viewAll: null }}
-          layout={SIX_LAYOUT}
+          heading="منتجات قد تعجبك أيضاً"
+          items={related.map(toProduct)}
         />
       )}
 

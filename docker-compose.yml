@@ -1,24 +1,24 @@
 # The whole store on one server: database, site, and automatic HTTPS. Steps: docs/commerce/deploy.md
-name: shopivet
+name: vetshop
 services:
   db:
     image: postgres:17
     restart: unless-stopped
     environment:
-      POSTGRES_USER: shopivet
-      POSTGRES_DB: shopivet
+      POSTGRES_USER: vetshop
+      POSTGRES_DB: vetshop
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
     volumes:
       - db:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shopivet -d shopivet"]
+      test: ["CMD-SHELL", "pg_isready -U vetshop -d vetshop"]
       interval: 5s
       timeout: 5s
       retries: 20
 
   app:
     build: .
-    image: shopivet-web
+    image: vetshop-web
     restart: unless-stopped
     depends_on:
       db:
@@ -26,7 +26,7 @@ services:
     environment:
       NEXT_TELEMETRY_DISABLED: 1
       SITE_URL: https://${DOMAIN}
-      DATABASE_URL: postgres://shopivet:${POSTGRES_PASSWORD}@db:5432/shopivet
+      DATABASE_URL: postgres://vetshop:${POSTGRES_PASSWORD}@db:5432/vetshop
       ADMIN_EMAIL: ${ADMIN_EMAIL:?run npm run admin:password and copy it to .env}
       ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?run npm run admin:password and copy it to .env}
     healthcheck:

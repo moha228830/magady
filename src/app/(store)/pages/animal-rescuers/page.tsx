@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { PageHeading } from "@/components/sites/shopivet/Listing";
-import s from "@/components/sites/shopivet/content-page.module.css";
+import { PageHeading } from "@/components/store/Listing";
+import s from "@/components/store/content-page.module.css";
 import { RESCUE_PERCENT } from "@/domain/rescuers";
 import { RescuerForm } from "./RescuerForm";
 

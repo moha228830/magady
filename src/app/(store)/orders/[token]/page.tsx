@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { WhatsAppIcon } from "@/components/sites/shopivet/icons";
-import { PageHeading } from "@/components/sites/shopivet/Listing";
+import { WhatsAppIcon } from "@/components/store/icons";
+import { PageHeading } from "@/components/store/Listing";
 import { ReviewForm } from "./ReviewForm";
-import { OrderLines } from "@/components/sites/shopivet/OrderLines";
-import s from "@/components/sites/shopivet/cart.module.css";
+import { OrderLines } from "@/components/store/OrderLines";
+import s from "@/components/store/cart.module.css";
+import { STORE_NAME } from "@/domain/brand";
+import { whatsappUrl } from "@/domain/contacts";
 import { formatPrice } from "@/lib/catalog";
 import { orderTotal, STATUS_LABELS } from "@/domain/order-status";
 import { getDb } from "@/server/db";
 import { getOrderByToken } from "@/server/orders";
 import { reviewedHandles } from "@/server/reviews";
+import { storeInfo } from "../../../_lib/store-info";
 
 // the address is the only key to the order, so it must not leak to search engines or other sites
 export const metadata: Metadata = { title: "طلبك", robots: { index: false }, referrer: "no-referrer" };
 
-const WA_NUMBER = "971502907064";
 const fils = (n: number) => formatPrice(n / 100);
 
 export default async function OrderPage({ params }: { params: Promise<{ token: string }> }) {
@@ -26,10 +28,11 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
   const toReview = o.status === "delivered" ? o.items.filter((i) => !done.includes(i.handle)) : [];
 
   const message = [
-    `مرحباً شوبيفيت، طلبي رقم ${o.number}`,
+    `مرحباً ${STORE_NAME}، طلبي رقم ${o.number}`,
     ...o.items.map((i) => `- ${i.title} × ${i.qty}`),
     `المجموع بدون الشحن: ${fils(o.subtotal_fils - o.discount_fils)}`,
   ].join("\n");
+  const chat = whatsappUrl((await storeInfo()).contacts, message);
 
   return (
     <>
@@ -38,7 +41,7 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
         <section className={s.receipt}>
           <h2>{o.status === "pending" ? "استلمنا طلبك، شكراً لك" : `حالة الطلب: ${STATUS_LABELS[o.status]}`}</h2>
           {o.status === "pending" && (
-            <p>سيتواصل معك فريق شوبيفيت لتأكيد الطلب ورسوم الشحن. احفظ رابط هذه الصفحة لمتابعة حالة الطلب.</p>
+            <p>سيتواصل معك فريقنا لتأكيد الطلب ورسوم الشحن. احفظ رابط هذه الصفحة لمتابعة حالة الطلب.</p>
           )}
           <dl>
             <dt>الحالة</dt>
@@ -62,15 +65,16 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
               </>
             )}
           </dl>
-          <a
-            href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={s.primary}
-          >
-            <WhatsAppIcon />
-            تواصل معنا بخصوص الطلب
-          </a>
+          {chat ? (
+            <a href={chat} target="_blank" rel="noopener noreferrer" className={s.primary}>
+              <WhatsAppIcon />
+              تواصل معنا بخصوص الطلب
+            </a>
+          ) : (
+            <Link href="/pages/contact" className={s.primary}>
+              تواصل معنا بخصوص الطلب
+            </Link>
+          )}
           <Link href="/" className={s.secondary}>
             متابعة التسوق
           </Link>

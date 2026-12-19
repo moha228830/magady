@@ -1,57 +1,59 @@
-import { content } from "@/components/sites/shopivet/content";
-import { Hero } from "@/components/sites/shopivet/Hero";
+import { content, type ProductSection as SectionData } from "@/components/store/content";
+import { Hero } from "@/components/store/Hero";
 import {
   AnimalTiles,
   Blog,
   Brands,
-  DEALS_LAYOUT,
   HealthGrid,
   ProductSection,
   Rescuers,
   TrustStrip,
   WhatsAppCta,
-  WhyShopivet,
-} from "@/components/sites/shopivet/Sections";
-import { salePercent, toProduct } from "@/lib/catalog";
+  WhyUs,
+} from "@/components/store/Sections";
+import { ASK_ABOUT_PRODUCT, whatsappUrl } from "@/domain/contacts";
+import { salePercent, toProduct, type Card } from "@/lib/catalog";
 import { cardsOf, collectionCards } from "@/server/live-catalog";
+import { storeInfo } from "../_lib/store-info";
 
 export const dynamic = "force-dynamic"; // prices and stock change without a new build
 
-type Section = (typeof content)["dogFood"];
-
 /** The store's hand-picked products that can be ordered now, topped up from the section's collection. */
-async function fill(section: Section, size: number): Promise<Section> {
+async function fill(section: SectionData, size: number): Promise<Card[]> {
   const handle = decodeURIComponent(section.viewAll?.href.split("/").pop() ?? "");
-  const picked = await cardsOf(section.items.flatMap((p) => p.handle ?? []));
+  const picked = await cardsOf(section.handles);
   const seen = new Set(picked.map((c) => c.h));
   const cards = [...picked, ...(await collectionCards(handle)).filter((c) => !seen.has(c.h))];
-  return { ...section, items: cards.filter((c) => c.a && c.i).slice(0, size).map(toProduct) };
+  return cards.filter((c) => c.a && c.i).slice(0, size);
 }
 
-/** Clone of https://shopivet.com/ar-gcc (section order as on the source). */
 export default async function Home() {
-  const [onSale, dogFood, catFood, horseHealth] = await Promise.all([
+  const [info, onSale, dogFood, catFood, horseHealth] = await Promise.all([
+    storeInfo(),
     collectionCards("discounts"),
-    fill(content.dogFood, 8),
-    fill(content.catFood, 8),
+    fill(content.dogFood, 10),
+    fill(content.catFood, 10),
     fill(content.horseHealth, 10),
   ]);
   const deals = onSale.filter((c) => c.a);
+  const products = (section: SectionData, cards: Card[]) => (
+    <ProductSection heading={section.heading} items={cards.map(toProduct)} more={section.viewAll} />
+  );
   return (
     <>
-      {deals.length > 0 && <Hero off={salePercent(deals[0].p, deals[0].c) ?? 0} />}
-      <TrustStrip />
+      <Hero off={deals.length ? salePercent(deals[0].p, deals[0].c) : null} />
+      <TrustStrip chat={info.contacts.whatsapp !== ""} />
       <AnimalTiles />
+      {products(content.deals, deals.slice(0, 12))}
       <HealthGrid />
-      <ProductSection data={{ ...content.deals, items: deals.slice(0, 12).map(toProduct) }} layout={DEALS_LAYOUT} />
-      <WhatsAppCta />
-      <ProductSection data={dogFood} />
-      <ProductSection data={catFood} />
+      {products(content.dogFood, dogFood)}
+      {products(content.catFood, catFood)}
       <Rescuers />
-      <ProductSection data={horseHealth} />
+      {products(content.horseHealth, horseHealth)}
+      <WhatsAppCta href={whatsappUrl(info.contacts, ASK_ABOUT_PRODUCT)} />
       <Brands />
       <Blog />
-      <WhyShopivet />
+      <WhyUs />
     </>
   );
 }

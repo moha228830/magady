@@ -1,11 +1,12 @@
 {
-  "name": "لوحة تحكم شوبيفيت",
-  "short_name": "شوبيفيت",
+  "name": "لوحة تحكم vetShop",
+  "short_name": "vetShop",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/admin",
   "scope": "/admin",
   "display": "standalone",
-  "background_color": "#f4f7f5",
-  "theme_color": "#0f7a3e"
+  "background_color": "#1f3bff",
+  "theme_color": "#0a0f2c",
+  "icons": [{ "src": "/admin/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
 }

@@ -2,8 +2,8 @@
 
 import { startTransition, useActionState, useState } from "react";
 import { reviewAction } from "./actions";
-import { StarIcon } from "@/components/sites/shopivet/icons";
-import s from "@/components/sites/shopivet/content-page.module.css";
+import { StarIcon } from "@/components/store/icons";
+import s from "@/components/store/content-page.module.css";
 
 export function ReviewForm({ token, handle, title }: { token: string; handle: string; title: string }) {
   const [error, action, busy] = useActionState(reviewAction, "");

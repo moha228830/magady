@@ -1,0 +1,49 @@
+.main {
+  min-height: 50vh;
+}
+.skip {
+  position: fixed;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: var(--pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+.notFound {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-block: 90px 110px;
+  text-align: center;
+}
+.notFound svg {
+  width: 96px;
+  color: var(--brand);
+}
+.notFound h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+.notFound p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+.notFound a {
+  margin-top: 10px;
+  padding: 14px 30px;
+  border-radius: var(--pill);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 17px;
+  font-weight: 800;
+}

@@ -1,0 +1,186 @@
+/*
+ * The design tokens of the whole project. Store and dashboard styles name a role ("brand", "line"), never a color, so a
+ * theme is one block of values. To add one: copy a block, change the values, and list it in src/domain/themes.ts.
+ * A test checks that every theme there has a complete block here.
+ */
+:root,
+[data-theme="cobalt"] {
+  color-scheme: light;
+  /* the colored band behind the header and the hero, and the dark bottom of the page */
+  --band: #1f3bff;
+  --band-deep: #162bc4;
+  --on-band: #ffffff;
+  --base: #0a0f2c;
+  --on-base: #ffffff;
+  --on-base-soft: #b9c1de;
+  /* actions and links */
+  --brand: #1f3bff;
+  --brand-dark: #162bc4;
+  --brand-soft: #e8ebff;
+  --on-brand: #ffffff;
+  /* offers, the cart, the one thing to notice */
+  --accent: #d2ff3a;
+  --accent-dark: #bdec1c;
+  --on-accent: #0a0f2c;
+  /* text */
+  --ink: #0a0f2c;
+  --ink-soft: #535c7c;
+  --ink-faint: #9aa3c2;
+  /* surfaces; `field` is the search box on the band; `photo` stays light in every theme because product pictures are blended into it */
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f2f4fd;
+  --field: #ffffff;
+  --photo: #f2f4fd;
+  --line: #dce1f2;
+  --line-strong: #b9c2e0;
+  /* states */
+  --good: #0b6b48;
+  --good-soft: #dff5eb;
+  --warn: #7a4b00;
+  --warn-soft: #fff0cf;
+  --bad: #b3202c;
+  --bad-soft: #fdeaec;
+  --info: #1b36c9;
+  --info-soft: #e4e9ff;
+  --idle: #4c5577;
+  --idle-soft: #eceff9;
+  --shade: rgb(10 15 44 / 0.55);
+  --shadow: 0 18px 40px -22px rgb(10 15 44 / 0.45);
+  --focus: 0 0 0 3px rgb(31 59 255 / 0.28);
+}
+
+[data-theme="cobalt-night"] {
+  color-scheme: dark;
+  --band: #141b45;
+  --band-deep: #232d6b;
+  --on-band: #ffffff;
+  --base: #060922;
+  --on-base: #ffffff;
+  --on-base-soft: #b4bddf;
+  --brand: #d2ff3a;
+  --brand-dark: #bdec1c;
+  --brand-soft: #2a3363;
+  --on-brand: #0a0f2c;
+  --accent: #d2ff3a;
+  --accent-dark: #bdec1c;
+  --on-accent: #0a0f2c;
+  --ink: #ffffff;
+  --ink-soft: #b4bddf;
+  --ink-faint: #7f8ab8;
+  --page: #0a0f2c;
+  --surface: #141b45;
+  --surface-soft: #10163a;
+  --field: #0a0f2c;
+  --photo: #e6eafb;
+  --line: #2a3363;
+  --line-strong: #46518a;
+  --good: #7be3b4;
+  --good-soft: #123d3a;
+  --warn: #ffd27a;
+  --warn-soft: #43341c;
+  --bad: #ff9aa4;
+  --bad-soft: #4a1c34;
+  --info: #a9b7ff;
+  --info-soft: #232d6b;
+  --idle: #c3cae6;
+  --idle-soft: #2a3363;
+  --shade: rgb(3 5 20 / 0.7);
+  --shadow: 0 18px 40px -22px rgb(0 0 0 / 0.8);
+  --focus: 0 0 0 3px rgb(210 255 58 / 0.4);
+}
+
+[data-theme="crimson"] {
+  color-scheme: light;
+  --band: #d9142b;
+  --band-deep: #a90d20;
+  --on-band: #ffffff;
+  --base: #26060b;
+  --on-base: #ffffff;
+  --on-base-soft: #e3c3c8;
+  --brand: #d9142b;
+  --brand-dark: #a90d20;
+  --brand-soft: #fde7ea;
+  --on-brand: #ffffff;
+  --accent: #ffd84a;
+  --accent-dark: #f5c71f;
+  --on-accent: #26060b;
+  --ink: #26060b;
+  --ink-soft: #74505a;
+  --ink-faint: #b3939a;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #fcf1f2;
+  --field: #ffffff;
+  --photo: #fcf1f2;
+  --line: #f0dadd;
+  --line-strong: #ddb6bc;
+  --good: #0b6b48;
+  --good-soft: #dff5eb;
+  --warn: #7a4b00;
+  --warn-soft: #fff0cf;
+  --bad: #8f1020;
+  --bad-soft: #fbdfe2;
+  --info: #1d4f91;
+  --info-soft: #e7effa;
+  --idle: #6b4a52;
+  --idle-soft: #f6e9eb;
+  --shade: rgb(38 6 11 / 0.55);
+  --shadow: 0 18px 40px -22px rgb(38 6 11 / 0.45);
+  --focus: 0 0 0 3px rgb(217 20 43 / 0.28);
+}
+
+[data-theme="emerald"] {
+  color-scheme: light;
+  --band: #007a4d;
+  --band-deep: #005b39;
+  --on-band: #ffffff;
+  --base: #04231a;
+  --on-base: #ffffff;
+  --on-base-soft: #b5d0c6;
+  --brand: #007a4d;
+  --brand-dark: #005b39;
+  --brand-soft: #dff3ea;
+  --on-brand: #ffffff;
+  --accent: #ffc93c;
+  --accent-dark: #f0b41a;
+  --on-accent: #04231a;
+  --ink: #04231a;
+  --ink-soft: #476a5e;
+  --ink-faint: #8aa99d;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #eef7f3;
+  --field: #ffffff;
+  --photo: #eef7f3;
+  --line: #d6e8e0;
+  --line-strong: #adcdc0;
+  --good: #0b6b48;
+  --good-soft: #dff5eb;
+  --warn: #7a4b00;
+  --warn-soft: #fff0cf;
+  --bad: #b3202c;
+  --bad-soft: #fdeaec;
+  --info: #1d4f91;
+  --info-soft: #e7effa;
+  --idle: #42605a;
+  --idle-soft: #e6f0ec;
+  --shade: rgb(4 35 26 / 0.55);
+  --shadow: 0 18px 40px -22px rgb(4 35 26 / 0.45);
+  --focus: 0 0 0 3px rgb(0 122 77 / 0.28);
+}
+
+/* The same in every theme: shape and type. */
+:root {
+  /* named here, not through next/font's variables: those put an Arial stand-in, which has Arabic letters, before Tajawal */
+  --font: Manrope, Tajawal, sans-serif;
+  --radius: 24px;
+  --radius-medium: 16px;
+  --radius-small: 12px;
+  --pill: 999px;
+  /* a button on a photo: light in every theme, like the photo */
+  --chip: #ffffff;
+  --on-chip: #0a0f2c;
+  /* the logo's two ears, cut into the top edge of a box */
+  --ears: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0C24 2 42 8 50 19C58 8 76 2 100 0V88Q100 100 88 100H12Q0 100 0 88Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}

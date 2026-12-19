@@ -27,6 +27,7 @@ export default async function SettingsPage() {
           <Facts
             rows={[
               ["كلمة المرور والتنبيهات والأجهزة", <LinkButton key="account" href="/admin/account">حسابي</LinkButton>],
+              ["الثيم وبيانات التواصل والسوشيال", <LinkButton key="brand" href="/admin/brand">الهوية والتواصل</LinkButton>],
               ["السياسات والأسئلة الشائعة", <LinkButton key="texts" href="/admin/texts">نصوص الصفحات</LinkButton>],
             ]}
           />

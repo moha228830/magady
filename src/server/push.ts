@@ -1,9 +1,14 @@
 import webpush from "web-push";
 import { mayUse, STAFF_ROLES } from "../domain/staff.ts";
 import type { Db } from "./db.ts";
+import { getStoreInfo } from "./store-info.ts";
 
 /** Who the browsers' push services may contact about these messages: the store's public address. */
-const CONTACT = "mailto:info@shopivet.com";
+async function senderAddress(db: Db) {
+  const { email } = (await getStoreInfo(db)).contacts;
+  if (email) return `mailto:${email}`;
+  return process.env.SITE_URL?.startsWith("https://") ? process.env.SITE_URL : "mailto:store@example.com";
+}
 
 export interface PushTarget {
   endpoint: string;
@@ -63,7 +68,7 @@ export async function notifyNewOrder(db: Db, number: string, send: Send = webpus
     [STAFF_ROLES.filter((r) => mayUse(r, "orders"))],
   );
   if (!rows.length) return 0;
-  const options = { vapidDetails: { subject: CONTACT, ...(await vapidKeys(db)) }, TTL: 24 * 3600, timeout: 10_000 };
+  const options = { vapidDetails: { subject: await senderAddress(db), ...(await vapidKeys(db)) }, TTL: 24 * 3600, timeout: 10_000 };
   const sent = await Promise.all(
     rows.map(async (r) => {
       try {

@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, ImagePlus, Trash2 } from "lucide-react";
 import { useState, type ChangeEvent } from "react";
-import { CatalogImage } from "@/components/sites/shopivet/CatalogImage";
+import { CatalogImage } from "@/components/store/CatalogImage";
 import { uploadImageAction } from "./image-action";
 import { Message } from "./kit";
 import s from "./fields.module.css";
