@@ -1,0 +1,8 @@
+{
+  "DATA_URL": "https://raw.githubusercontent.com/moha228830/magady/6669caa6f37d8adbf2d74cf68a0a3d90dcc1f243/data/",
+  "SHARDS": 128,
+  "EXTERNALS": {
+    "@electric-sql/pglite-7966c14983af6418": "@electric-sql/pglite",
+    "pg-587764f78a6c7a9c": "pg"
+  }
+}

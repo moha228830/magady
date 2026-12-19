@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "project": "magady",
+  "api": {
+    "entry": "server.js",
+    "health": "/healthz",
+    "env": [
+      "ADMIN_EMAIL",
+      "ADMIN_PASSWORD_HASH"
+    ]
+  },
+  "web": {
+    "dir": "web"
+  }
+}

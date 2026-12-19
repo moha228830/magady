@@ -1,0 +1,46 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(store)/layout,_N_T_/(store)/blogs/layout,_N_T_/(store)/blogs/news/layout,_N_T_/(store)/blogs/news/page,_N_T_/blogs/news"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/!KHN0b3JlKQ",
+    "/!KHN0b3JlKQ/blogs/news/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 0,
+        "slots": {
+          "children": {
+            "hints": 64,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 160,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/583f67169f5063d1db1204dc365d5f59c6a11debcc37db837e9019d9298c1cb3/$/blogs/news",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(store)/blogs/news/page"
+    },
+    "isFallback": false
+  }
+}
