@@ -1,4 +1,4 @@
-module.exports=[82197,55577,e=>{"use strict";var t=e.i(50227),i=e.i(2157);function E(e){let E=globalThis.svData;return JSON.parse(E?.get(e)??(0,i.readFileSync)(t.default.join(process.cwd(),"data",e),"utf8"))}e.s(["f",0,E],55577);let s=[{id:"001_orders",sql:`
+module.exports=[82197,55577,e=>{"use strict";var t=e.i(50227),E=e.i(2157);function i(e){let i=globalThis.svData;return JSON.parse(i?.get(e)??(0,E.readFileSync)(t.default.join(process.cwd(),"data",e),"utf8"))}e.s(["f",0,i],55577);let a=[{id:"001_orders",sql:`
 CREATE TABLE products (
   handle      text PRIMARY KEY,
   title       text NOT NULL,
@@ -156,12 +156,55 @@ CREATE TABLE rate_limits (
 DROP TABLE admin_login; -- wrong passwords are counted per address in rate_limits now
 ALTER TABLE admin_sessions
   ADD COLUMN device text NOT NULL DEFAULT '',
-  ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();`}];async function r(t){let{PGlite:i}=await e.A(19988),E=t?await i.create(t):await i.create();return{query:async(e,t)=>(await E.query(e,t)).rows,exec:e=>E.exec(e),tx:e=>E.transaction(t=>e({query:async(e,i)=>(await t.query(e,i)).rows})),close:()=>E.close()}}async function a(t){let{Pool:i}=await e.A(19208),E=new i({connectionString:t,max:10});return E.on("error",e=>console.error("postgres pool:",e.message)),{query:async(e,t)=>(await E.query(e,t)).rows,exec:e=>E.query(e),async tx(e){let t,i=await E.connect();try{await i.query("BEGIN");let t=await e({query:async(e,t)=>(await i.query(e,t)).rows});return await i.query("COMMIT"),t}catch(e){throw await i.query("ROLLBACK").catch(e=>t=e),e}finally{i.release(t)}},close:()=>E.end()}}async function n(e){await e.exec("CREATE TABLE IF NOT EXISTS migrations (id text PRIMARY KEY, at timestamptz NOT NULL DEFAULT now())");let t=new Set((await e.query("SELECT id FROM migrations")).map(e=>e.id));for(let i of s)t.has(i.id)||await e.exec(`BEGIN;SELECT pg_advisory_xact_lock(7261);${i.sql};INSERT INTO migrations (id) VALUES ('${i.id}');COMMIT;`)}async function L(e,t){for(let i=0;i<t.length;i+=2e3)await e.query(`INSERT INTO products (handle, title, sku, image, price_fils, compare_fils, available)
+  ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();`},{id:"005_catalog_staff",sql:`
+-- What the merchant wrote (src/domain/product.ts). NULL = shown as exported. Set: the catalog import leaves the texts alone.
+ALTER TABLE products
+  ADD COLUMN detail jsonb,
+  ADD COLUMN added_at timestamptz; -- NULL = came with the catalog
+CREATE TABLE collections (
+  handle      text PRIMARY KEY,
+  title       text NOT NULL,
+  description text NOT NULL DEFAULT '', -- plain text
+  image       text,
+  added_at    timestamptz -- NULL = changes a collection of the catalog
+);
+CREATE TABLE media (
+  id         text PRIMARY KEY, -- from the content, so the same picture is kept once
+  type       text NOT NULL CHECK (type IN ('image/jpeg','image/png','image/webp')),
+  bytes      bytea NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE texts (
+  slug       text PRIMARY KEY,
+  body       text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE staff (
+  id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name          text NOT NULL,
+  email         text NOT NULL UNIQUE CHECK (email = lower(email)),
+  password_hash text NOT NULL,
+  must_change   boolean NOT NULL DEFAULT true, -- still on the password the owner handed out
+  role          text NOT NULL CHECK (role IN ('manager','orders','catalog')),
+  active        boolean NOT NULL DEFAULT true,
+  last_login    timestamptz,
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+-- NULL staff = the owner
+ALTER TABLE admin_sessions ADD COLUMN staff_id bigint REFERENCES staff(id) ON DELETE CASCADE;
+ALTER TABLE push_subscriptions ADD COLUMN staff_id bigint REFERENCES staff(id) ON DELETE CASCADE;
+ALTER TABLE admin_log ADD COLUMN who text NOT NULL DEFAULT '';
+-- the owner's password when changed in the dashboard; counts only while ADMIN_PASSWORD_HASH is still the one it replaced
+ALTER TABLE settings ADD COLUMN owner_hash text, ADD COLUMN owner_hash_over text;`}];async function s(t){let{PGlite:E}=await e.A(19988),i=t?await E.create(t):await E.create();return{query:async(e,t)=>(await i.query(e,t)).rows,exec:e=>i.exec(e),tx:e=>i.transaction(t=>e({query:async(e,E)=>(await t.query(e,E)).rows})),close:()=>i.close()}}async function L(t){let{Pool:E}=await e.A(19208),i=new E({connectionString:t,max:10});return i.on("error",e=>console.error("postgres pool:",e.message)),{query:async(e,t)=>(await i.query(e,t)).rows,exec:e=>i.query(e),async tx(e){let t,E=await i.connect();try{await E.query("BEGIN");let t=await e({query:async(e,t)=>(await E.query(e,t)).rows});return await E.query("COMMIT"),t}catch(e){throw await E.query("ROLLBACK").catch(e=>t=e),e}finally{E.release(t)}},close:()=>i.end()}}async function r(e){await e.exec("CREATE TABLE IF NOT EXISTS migrations (id text PRIMARY KEY, at timestamptz NOT NULL DEFAULT now())");let t=new Set((await e.query("SELECT id FROM migrations")).map(e=>e.id));for(let E of a)t.has(E.id)||await e.exec(`BEGIN;SELECT pg_advisory_xact_lock(7261);${E.sql};INSERT INTO migrations (id) VALUES ('${E.id}');COMMIT;`)}async function n(e,t){for(let E=0;E<t.length;E+=2e3)await e.query(`INSERT INTO products (handle, title, sku, image, price_fils, compare_fils, available)
        SELECT * FROM jsonb_to_recordset($1::jsonb)
          AS r(handle text, title text, sku text, image text, price_fils int, compare_fils int, available boolean)
-       ON CONFLICT (handle) DO UPDATE SET title = EXCLUDED.title, sku = EXCLUDED.sku, image = EXCLUDED.image,
+       ON CONFLICT (handle) DO UPDATE SET
+         title = CASE WHEN products.detail IS NULL THEN EXCLUDED.title ELSE products.title END,
+         sku = CASE WHEN products.detail IS NULL THEN EXCLUDED.sku ELSE products.sku END,
+         image = CASE WHEN products.detail IS NULL THEN EXCLUDED.image ELSE products.image END,
          price_fils = CASE WHEN products.price_set THEN products.price_fils ELSE EXCLUDED.price_fils END,
          compare_fils = CASE WHEN products.price_set THEN products.compare_fils ELSE EXCLUDED.compare_fils END,
-         available = EXCLUDED.available`,[JSON.stringify(t.slice(i,i+2e3))])}async function o(){let e="memory"===process.env.EMBEDDED_DB,i=e?void 0:process.env.DATABASE_URL;if(!i&&!e)throw Error("DATABASE_URL is required in production");let s=i?await a(i):await r(e?void 0:t.default.join(process.cwd(),".pglite"));try{await n(s);let[{n:e}]=await s.query("SELECT count(*)::int AS n FROM products");return e||await L(s,function(){let e=new Map;for(let t=0;t<128;t++)for(let[i,s]of Object.entries(E(`products/${String(t).padStart(3,"0")}.json`)))e.set(i,s.sku??"");let t=e=>null==e?null:Math.round(100*e);return E("cards.json").map(i=>({handle:i.h,title:i.t,sku:e.get(i.h)??"",image:i.i,price_fils:t(i.p),compare_fils:t(i.c),available:i.a}))}()),s}catch(e){throw await s.close().catch(()=>{}),e}}let N=globalThis;e.s(["f",0,function(){return N.svDb??=o().catch(e=>{throw N.svDb=void 0,e}),N.svDb}],82197)}];
+         available = EXCLUDED.available`,[JSON.stringify(t.slice(E,E+2e3))])}async function o(){let e="memory"===process.env.EMBEDDED_DB,E=e?void 0:process.env.DATABASE_URL;if(!E&&!e)throw Error("DATABASE_URL is required in production");let a=E?await L(E):await s(e?void 0:t.default.join(process.cwd(),".pglite"));try{await r(a);let[{n:e}]=await a.query("SELECT count(*)::int AS n FROM products");return e||await n(a,function(){let e=new Map;for(let t=0;t<128;t++)for(let[E,a]of Object.entries(i(`products/${String(t).padStart(3,"0")}.json`)))e.set(E,a.sku??"");let t=e=>null==e?null:Math.round(100*e);return i("cards.json").map(E=>({handle:E.h,title:E.t,sku:e.get(E.h)??"",image:E.i,price_fils:t(E.p),compare_fils:t(E.c),available:E.a}))}()),a}catch(e){throw await a.close().catch(()=>{}),e}}let N=globalThis;e.s(["f",0,function(){return N.svDb??=o().catch(e=>{throw N.svDb=void 0,e}),N.svDb}],82197)}];
 
 //# sourceMappingURL=src_server_db_ts_151um1724ess3._.js.map

@@ -4,7 +4,7 @@
 6:I[37457,["$4"],"default"]
 d:"/api/_next/static/chunks/3lzmx142ha3ll.js"
 e:"/api/_next/static/chunks/08z4r5ky8zk0j.js"
-f:"/api/_next/static/chunks/251x-whxk2cja.js"
+f:"/api/_next/static/chunks/1cj2savzq0eke.js"
 10:"/api/_next/static/chunks/3_w76cy4k112h.js"
 11:I[22016,["$4","$d","$e","$f","$10"],""]
 12:I[5500,["$4","$d","$e","$f","$10"],"Image"]
@@ -21,7 +21,7 @@ c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$"
 a:[["children",{"s":"news","h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
 2:[["children",{"s":"blogs","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":"(store)","c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f7a3e"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"المقالات | شوبيفيت"}],["$","meta","1",{"name":"description","content":"شوبيفيت متخصص في بيع الأدوية البيطرية والمستلزمات والمطهرات ومبيدات الحشرات لكل الحيوانات من خيول، إبل،أبقار، أغنام، طيور، صقور، حمام، عصافير، دواجن، كلاب وقطط"}],["$","link","2",{"rel":"icon","href":"/api/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"a":"$@23","u":"$@24","b":"Iy59-gFR2g6Sj6o62Onw6"}
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f7a3e"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"المقالات | شوبيفيت"}],["$","meta","1",{"name":"description","content":"شوبيفيت متخصص في بيع الأدوية البيطرية والمستلزمات والمطهرات ومبيدات الحشرات لكل الحيوانات من خيول، إبل،أبقار، أغنام، طيور، صقور، حمام، عصافير، دواجن، كلاب وقطط"}],["$","link","2",{"rel":"icon","href":"/api/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"a":"$@23","u":"$@24","b":"TjetYT55bEVFJVFxXanBT"}
 25:I[97367,["$4"],"OutletBoundary"]
 13:["$","$L12",null,{"src":"/sites/shopivet/blog/ilium-dermotic-ear-skin-suspension-20ml-844133.jpg","alt":"","width":400,"height":400}]
 14:["$","h2",null,{"children":"علاج فطريات والتهابات الجلد عند الكلاب: كيف تختار"}]

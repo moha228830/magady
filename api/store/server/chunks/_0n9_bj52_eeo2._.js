@@ -4,6 +4,6 @@ module.exports=[71112,e=>{"use strict";var t=e.i(47909),r=e.i(74017),a=e.i(96250
     count(*)::int AS orders, (count(*) FILTER (WHERE status IN ('cancelled','returned')))::int AS lost,
     COALESCE(sum(subtotal_fils - discount_fils) FILTER (WHERE status NOT IN ('cancelled','returned')), 0)::float8 AS spent,
     min(created_at) AS first_at, max(created_at) AS last_at
-  FROM orders GROUP BY phone`;async function a(e){let a=await e.query(`${r} ORDER BY max(created_at) DESC LIMIT 20000`);return(0,t.E)(["name","phone","emirate","orders","cancelled_or_returned","spent_aed","last_order"],a.map(e=>[e.name,e.phone,e.emirate,e.orders,e.lost,(e.spent/100).toFixed(2),e.last_at.toISOString().slice(0,10)]))}var n=e.i(97420);e.s(["GET",0,()=>(0,n.f)("customers",a)],92581)}];
+  FROM orders GROUP BY phone`;async function a(e){let a=await e.query(`${r} ORDER BY max(created_at) DESC LIMIT 20000`);return(0,t.E)(["name","phone","emirate","orders","cancelled_or_returned","spent_aed","last_order"],a.map(e=>[e.name,e.phone,e.emirate,e.orders,e.lost,(e.spent/100).toFixed(2),e.last_at.toISOString().slice(0,10)]))}var n=e.i(97420);e.s(["GET",0,()=>(0,n.f)("customers","customers",a)],92581)}];
 
 //# sourceMappingURL=_0n9_bj52_eeo2._.js.map
