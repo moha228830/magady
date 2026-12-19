@@ -73,9 +73,10 @@ run("npm install --package-lock-only --ignore-scripts --no-audit --no-fund", { c
 
 // the old home page's product pictures are not used any more; the rest are served from the root of the address; every other path goes to the store
 cpSync("public/sites", path.join(out, "web", "sites"), { recursive: true, filter: (f) => !/\.gitkeep$|[\\/]shopivet[\\/]products$/.test(f) });
+cpSync("scripts/tapnova/go.js", path.join(out, "web", "go.js"));
 writeFileSync(
   path.join(out, "web", "index.html"),
-  '<!doctype html>\n<html lang="ar" dir="rtl">\n<head><meta charset="utf-8"><title>magady</title><meta http-equiv="refresh" content="0;url=/api/"></head>\n<body><a href="/api/">افتح المتجر</a></body>\n</html>\n',
+  '<!doctype html>\n<html lang="ar" dir="rtl">\n<head><meta charset="utf-8"><title>شوبيفيت</title><script src="/go.js"></script><noscript><meta http-equiv="refresh" content="0;url=/api/"></noscript></head>\n<body><a href="/api/">افتح المتجر</a></body>\n</html>\n',
 );
 json(path.join(out, "tapnova.server.json"), {
   version: 1,
