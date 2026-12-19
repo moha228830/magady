@@ -158,6 +158,8 @@ http
         return res.end(text);
       }
       if (req.url.startsWith(`${BASE}/_img/`)) return await picture(req, res);
+      // the host sends only /api/... here: a bare /api gets web/index.html, which leads to /api/, the home page
+      if (/^\/api\/(\?|$)/.test(req.url)) req.url = BASE + req.url.slice(BASE.length + 1);
       const handle = await ready;
       res.setHeader("x-robots-tag", "noindex");
       rewriteHtml(res);
