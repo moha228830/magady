@@ -2,9 +2,9 @@
 4:"/api/_next/static/chunks/3qfy96eoyh-ek.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/api/_next/static/chunks/3lzmx142ha3ll.js"
+b:"/api/_next/static/chunks/2wpxer8v2zqgs.js"
 c:"/api/_next/static/chunks/08z4r5ky8zk0j.js"
-d:"/api/_next/static/chunks/1cj2savzq0eke.js"
+d:"/api/_next/static/chunks/0dscl2v1t_t38.js"
 e:"/api/_next/static/chunks/3j1thoxnutdu0.js"
 f:I[22016,["$4","$b","$c","$d","$e"],""]
 10:I[86691,["$4","$b","$c","$d","$e"],"CartView"]
@@ -21,7 +21,7 @@ f:I[22016,["$4","$b","$c","$d","$e"],""]
 a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"k32v6q_heading","children":["$","div",null,{"className":"sv-container k32v6q_headingInner","children":[["$","nav",null,{"className":"k32v6q_bc ","aria-label":"مسار التنقل","children":[["$","$Lf",null,{"href":"/","className":"k32v6q_bcHome","children":"الرئيسية"}],[["$","span","0",{"className":"k32v6q_bcItem","children":[["$","span",null,{"className":"k32v6q_bcSep","aria-hidden":"true","children":"›"}],["$","span",null,{"aria-current":"page","children":"عربة التسوق"}]]}]]]}],["$","h1",null,{"className":"k32v6q_title","children":"عربة التسوق"}],false]}]}],["$","div",null,{"className":"sv-container","children":["$","$L10",null,{}]}]],[["$","script","script-0",{"src":"/api/_next/static/chunks/3j1thoxnutdu0.js","async":true}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$9"}}]]
 2:[["children",{"s":"cart","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":"(store)","c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f7a3e"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"عربة التسوق | شوبيفيت"}],["$","meta","1",{"name":"description","content":"شوبيفيت متخصص في بيع الأدوية البيطرية والمستلزمات والمطهرات ومبيدات الحشرات لكل الحيوانات من خيول، إبل،أبقار، أغنام، طيور، صقور، حمام، عصافير، دواجن، كلاب وقطط"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/api/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L19","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$9"}},"a":"$@1b","u":"$@1c","b":"TjetYT55bEVFJVFxXanBT"}
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0f7a3e"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"عربة التسوق | شوبيفيت"}],["$","meta","1",{"name":"description","content":"شوبيفيت متخصص في بيع الأدوية البيطرية والمستلزمات والمطهرات ومبيدات الحشرات لكل الحيوانات من خيول، إبل،أبقار، أغنام، طيور، صقور، حمام، عصافير، دواجن، كلاب وقطط"}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"icon","href":"/api/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L19","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$9"}},"a":"$@1b","u":"$@1c","b":"Pn9dqoU5AMhcHWvaEWytb"}
 13:null
 1c:true
 9:300

@@ -1,5 +1,5 @@
 {
-  "DATA_URL": "https://raw.githubusercontent.com/moha228830/magady/eaee3e256ecbaf2f9af2bd191526a22ad8a407bb/data/",
+  "DATA_URL": "https://raw.githubusercontent.com/moha228830/magady/4d31caca579c45ed6aca353061aa3659600fa2bb/data/",
   "SHARDS": 128,
   "EXTERNALS": {
     "@electric-sql/pglite-7966c14983af6418": "@electric-sql/pglite",
