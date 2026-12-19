@@ -1,4 +1,5 @@
 import webpush from "web-push";
+import { mayUse, STAFF_ROLES } from "../domain/staff.ts";
 import type { Db } from "./db.ts";
 
 /** Who the browsers' push services may contact about these messages: the store's public address. */
@@ -41,11 +42,11 @@ export function parsePushTarget(raw: string): PushTarget | null {
   }
 }
 
-export async function addPushTarget(db: Db, t: PushTarget) {
+export async function addPushTarget(db: Db, t: PushTarget, staffId: string | null) {
   await db.query(
-    `INSERT INTO push_subscriptions (endpoint, p256dh, auth) VALUES ($1, $2, $3)
-     ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth`,
-    [t.endpoint, t.keys.p256dh, t.keys.auth],
+    `INSERT INTO push_subscriptions (endpoint, p256dh, auth, staff_id) VALUES ($1, $2, $3, $4)
+     ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, staff_id = EXCLUDED.staff_id`,
+    [t.endpoint, t.keys.p256dh, t.keys.auth, staffId],
   );
 }
 export async function removePushTarget(db: Db, endpoint: string) {
@@ -54,9 +55,13 @@ export async function removePushTarget(db: Db, endpoint: string) {
 
 type Send = (target: PushTarget, payload: string, options: webpush.RequestOptions) => Promise<unknown>;
 
-/** Tells every registered device. Carries the order number only, no customer data. Returns how many got it. */
+/** Tells every registered device whose account may still see orders. Carries the order number only, no customer data. Returns how many got it. */
 export async function notifyNewOrder(db: Db, number: string, send: Send = webpush.sendNotification): Promise<number> {
-  const rows = await db.query<{ endpoint: string; p256dh: string; auth: string }>("SELECT endpoint, p256dh, auth FROM push_subscriptions");
+  const rows = await db.query<{ endpoint: string; p256dh: string; auth: string }>(
+    `SELECT endpoint, p256dh, auth FROM push_subscriptions p LEFT JOIN staff s ON s.id = p.staff_id
+     WHERE p.staff_id IS NULL OR (s.active AND s.role = ANY($1::text[]))`,
+    [STAFF_ROLES.filter((r) => mayUse(r, "orders"))],
+  );
   if (!rows.length) return 0;
   const options = { vapidDetails: { subject: CONTACT, ...(await vapidKeys(db)) }, TTL: 24 * 3600, timeout: 10_000 };
   const sent = await Promise.all(

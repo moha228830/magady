@@ -44,14 +44,18 @@ function chipsOf(handle: string): { all: NavLink; links: NavLink[] } | null {
   return { all: to("الكل", parent), links: GROUPS[parent].filter(([, h]) => getCollection(h)).map(([t, h]) => to(t, h)) };
 }
 
-export function SubCollections({ handle }: { handle: string }) {
-  const chips = chipsOf(handle);
+type Extra = { handle: string; title: string; image: string | null };
+
+/** `more`: collections the menu does not know, shown when this one has no chips of its own. */
+export function SubCollections({ handle, more }: { handle: string; more: Extra[] }) {
+  const to = (h: string, title: string) => ({ title, href: `/collections/${encodeURIComponent(h)}` });
+  const chips = chipsOf(handle) ?? (more.length ? { all: to(handle, ""), links: more.map((c) => to(c.handle, c.title)) } : null);
   if (!chips) return null;
   return (
     <nav className={`sv-container ${s.subs}`} aria-label="الأقسام الفرعية">
       {[{ ...chips.all, title: "الكل" }, ...chips.links].map((l) => {
         const h = handleOf(l.href);
-        const image = getCollection(h)?.image;
+        const image = (more.find((c) => c.handle === h) ?? getCollection(h))?.image;
         return (
           <Link key={l.href} href={l.href} aria-current={h === handle ? "page" : undefined}>
             {image ? <CatalogImage src={image} size={40} /> : <span className={s.subNoImg} />}

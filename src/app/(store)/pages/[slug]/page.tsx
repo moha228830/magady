@@ -5,10 +5,14 @@ import { WhatsAppIcon } from "@/components/sites/shopivet/icons";
 import { PageHeading } from "@/components/sites/shopivet/Listing";
 import { ProductSection, WhatsAppCta } from "@/components/sites/shopivet/Sections";
 import s from "@/components/sites/shopivet/content-page.module.css";
-import { type Card, decodeHandle, getCard, toProduct } from "@/lib/catalog";
+import { textToHtml } from "@/domain/rich-text";
+import { type Card, decodeHandle, toProduct } from "@/lib/catalog";
 import { siteContent } from "@/lib/site-content";
-import { FAQ } from "@/lib/store-texts";
-import { withLive } from "@/server/live-catalog";
+import { getDb } from "@/server/db";
+import { cardsOf } from "@/server/live-catalog";
+import { getText, originalText } from "@/server/texts";
+
+export const dynamic = "force-dynamic"; // the merchant can change the questions
 
 type Props = { params: Promise<{ slug: string }> };
 const TITLES: Record<string, string> = { contact: "اتصل بنا", "الأسئلة-الشائعة": "الأسئلة الشائعة" };
@@ -39,9 +43,31 @@ function Contact() {
   );
 }
 
+/** One question per heading; the text below it is its answer. */
+async function Questions() {
+  const body = await getDb()
+    .then((db) => getText(db, "faq"))
+    .then((t) => t.body)
+    .catch(() => originalText("faq"));
+  const [, ...parts] = `\n${body.replace(/\r/g, "")}`.split(/\n#+\s+/);
+  return (
+    <div className={`sv-container ${s.text}`}>
+      {parts.map((part, i) => {
+        const [question, ...answer] = part.split("\n");
+        return (
+          <details key={i}>
+            <summary>{question}</summary>
+            <div dangerouslySetInnerHTML={{ __html: textToHtml(answer.join("\n")) }} />
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
 async function Guide({ sections }: { sections: { title: string; text: string[]; products: string[] }[] }) {
   const cards = new Map(
-    (await withLive(sections.flatMap((x) => x.products).map(getCard).filter((c): c is Card => Boolean(c)))).map((c) => [c.h, c]),
+    (await cardsOf(sections.flatMap((x) => x.products))).map((c) => [c.h, c]),
   );
   return (
     <>
@@ -71,14 +97,7 @@ export default async function InfoPage({ params }: Props) {
       ) : slug === "contact" ? (
         <Contact />
       ) : (
-        <div className={`sv-container ${s.text}`}>
-          {FAQ.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
+        <Questions />
       )}
     </>
   );

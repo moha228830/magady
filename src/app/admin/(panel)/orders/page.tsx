@@ -4,7 +4,7 @@ import { listOrders, ORDERS_PER_PAGE, orderTotals } from "@/server/admin-orders"
 import { count, first, pageNumber, withQuery, type SearchParams } from "../../_lib/format";
 import { requireAdmin } from "../../_lib/session";
 import { Field } from "../../_ui/form";
-import { Card, DownloadLink, Empty, FilterForm, PageHeader, Pager, Tabs } from "../../_ui/kit";
+import { Card, DownloadLink, Empty, FilterForm, LinkButton, PageHeader, Pager, Tabs } from "../../_ui/kit";
 import { OrderTable } from "../../_ui/OrderTable";
 import { orderQuery, readOrderFilter } from "./query";
 
@@ -12,7 +12,7 @@ export const metadata = { title: "الطلبات" };
 const PATH = "/admin/orders";
 
 export default async function OrdersPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("orders");
   const sp = await searchParams;
   const filter = readOrderFilter((k) => first(sp[k]));
   const query = orderQuery(filter);
@@ -23,6 +23,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
   return (
     <>
       <PageHeader title="الطلبات" sub={`${count(total)} طلب`}>
+        <LinkButton href={`${PATH}/new`}>طلب جديد</LinkButton>
         <DownloadLink path={withQuery(`${PATH}/export`, query)}>تنزيل CSV</DownloadLink>
       </PageHeader>
       <Tabs

@@ -1,3 +1,4 @@
+import { normalizePhone, type Delivery } from "../domain/order-input.ts";
 import { NEXT_STATUS, orderTotal, STATUS_LABELS, type OrderStatus } from "../domain/order-status.ts";
 import { contains, toCsv } from "./csv.ts";
 import type { Db } from "./db.ts";
@@ -75,6 +76,20 @@ export async function addNote(db: Db, number: string, note: string): Promise<boo
     [number, note],
   );
   return rows.length > 0;
+}
+
+/** Corrects where an order goes, until it leaves the store. `d` is already validated. */
+export function updateDelivery(db: Db, number: string, d: Delivery): Promise<boolean> {
+  return db.tx(async (q) => {
+    const [o] = await q.query<{ id: string }>(
+      `UPDATE orders SET name = $2, phone = $3, emirate = $4, address = $5, notes = $6
+       WHERE number = $1 AND status IN ('pending','confirmed') RETURNING id`,
+      [number, d.name.trim(), normalizePhone(d.phone), d.emirate, d.address.trim(), d.notes.trim()],
+    );
+    if (!o) return false;
+    await q.query("INSERT INTO order_events (order_id, what, note) VALUES ($1, 'note', 'تعديل بيانات التوصيل')", [o.id]);
+    return true;
+  });
 }
 
 export const ORDERS_PER_PAGE = 30;

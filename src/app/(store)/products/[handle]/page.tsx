@@ -11,21 +11,18 @@ import s from "@/components/sites/shopivet/product-page.module.css";
 import {
   decodeHandle,
   formatPrice,
-  getCollection,
-  getProduct,
-  relatedCards,
   salePercent,
   toProduct,
 } from "@/lib/catalog";
 import { getDb } from "@/server/db";
-import { liveProduct, withLive } from "@/server/live-catalog";
+import { findCollection, findProduct, relatedCards } from "@/server/live-catalog";
 import { productReviews } from "@/server/reviews";
 
 export type ProductPageProps = { params: Promise<{ handle?: string; product?: string }> };
 
 async function load(params: ProductPageProps["params"]) {
   const p = await params;
-  return getProduct(decodeHandle((p.product ?? p.handle)!));
+  return findProduct(decodeHandle((p.product ?? p.handle)!));
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
@@ -40,17 +37,15 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const exported = await load(params);
-  if (!exported) notFound();
-  const p = await liveProduct(exported);
+  const p = await load(params);
   if (!p) notFound();
   const reviews = await getDb()
     .then((db) => productReviews(db, p.handle))
     .catch(() => []);
 
-  const col = p.collections.map(getCollection).find(Boolean);
+  const col = (await Promise.all(p.collections.map(findCollection))).find(Boolean);
   const off = salePercent(p.price, p.compareAt);
-  const related = (await withLive(relatedCards(p))).filter((c) => c.a);
+  const related = await relatedCards(p);
 
   return (
     <>

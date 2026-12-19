@@ -11,7 +11,7 @@ export const metadata = { title: "التقارير" };
 const PATH = "/admin/reports";
 
 export default async function ReportsPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("reports");
   const sp = await searchParams;
   const period = resolvePeriod({ period: first(sp.period), from: first(sp.from), to: first(sp.to) });
   const [now, before, days, emirates, top] = await Promise.all([

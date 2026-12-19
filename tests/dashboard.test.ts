@@ -190,9 +190,9 @@ test("notes and the activity log", async () => {
   assert.equal(await addNote(db, number, "اتصل مساءً"), true);
   assert.equal(await addNote(db, "SV-0", "x"), false);
   assert.deepEqual((await getOrder(db, number))!.events.map((e) => [e.what, e.note]), [["pending", ""], ["note", "اتصل مساءً"]]);
-  await record(db, "price", "a", "x".repeat(900));
+  await record(db, { name: "سارة" }, "price", "a", "x".repeat(900));
   const { rows, total } = await listLog(db, "price", 1);
-  assert.deepEqual([total, rows[0].detail.length], [1, 500]);
+  assert.deepEqual([total, rows[0].detail.length, rows[0].who], [1, 500, "سارة"]);
   assert.equal((await listLog(db, "login", 1)).total, 0);
 });
 

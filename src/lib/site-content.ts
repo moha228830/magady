@@ -1,5 +1,5 @@
 /** Articles, guides and policies saved from the store (data/content.json, built by scripts/build_content.py). */
-import { readDataFile } from "./data-files";
+import { readDataFile } from "./data-files.ts";
 
 export interface FullArticle {
   slug: string;

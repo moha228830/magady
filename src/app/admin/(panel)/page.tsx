@@ -12,7 +12,7 @@ import { ProductName } from "../_ui/ProductName";
 import { SalesChart } from "../_ui/SalesChart";
 
 export default async function OverviewPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("reports");
   const sp = await searchParams;
   const period = resolvePeriod({ period: first(sp.period), from: first(sp.from), to: first(sp.to) });
   const [now, before, days, statuses, top, stock, recent, all] = await Promise.all([

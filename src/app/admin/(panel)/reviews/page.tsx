@@ -19,7 +19,7 @@ const TABS: [ReviewStatus, string][] = [
 ];
 
 export default async function ReviewsPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("catalog");
   const sp = await searchParams;
   const status = TABS.find(([k]) => k === first(sp.status))?.[0] ?? "pending";
   const page = pageNumber(sp.page);

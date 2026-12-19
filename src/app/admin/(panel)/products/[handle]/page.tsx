@@ -7,6 +7,7 @@ import { count, when } from "../../../_lib/format";
 import { requireAdmin } from "../../../_lib/session";
 import { ActionForm } from "../../../_ui/form";
 import { Badge, Card, Empty, Hint, LinkButton, PageHeader, Split, Stack, StatTile, Table, Tiles } from "../../../_ui/kit";
+import { adminProductHref } from "../../../_ui/ProductName";
 import { visibilityAction } from "../actions";
 import { PriceForm, StockForm } from "../ProductForms";
 
@@ -14,7 +15,7 @@ export const metadata = { title: "منتج" };
 const WHY: Record<StockMove["why"], string> = { count: "تعديل يدوي", sheet: "ملف كميات", shipped: "خرج مع طلب", returned: "رجع من طلب" };
 
 export default async function ProductPage({ params }: { params: Promise<{ handle: string }> }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("catalog");
   const item = await getStockItem(db, decodeHandle((await params).handle));
   if (!item) notFound();
   const { product: p, moves, sold } = item;
@@ -26,6 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
             فتح في المتجر
           </LinkButton>
         )}
+        <LinkButton href={`${adminProductHref(p.handle)}/edit`}>تعديل البيانات والصور</LinkButton>
         <LinkButton href="/admin/products">كل المنتجات</LinkButton>
       </PageHeader>
       <Tiles>

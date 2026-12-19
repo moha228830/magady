@@ -2,7 +2,7 @@ import { isStockFilter, listStock, LOW_STOCK, PRODUCTS_PER_PAGE, type StockFilte
 import { count, first, pageNumber, withQuery, type SearchParams } from "../../_lib/format";
 import { requireAdmin } from "../../_lib/session";
 import { ActionForm, Field, More } from "../../_ui/form";
-import { Badge, Card, DownloadLink, Empty, FilterForm, Hint, PageHeader, Pager, Table, Tabs } from "../../_ui/kit";
+import { Badge, Card, DownloadLink, Empty, FilterForm, Hint, LinkButton, PageHeader, Pager, Table, Tabs } from "../../_ui/kit";
 import { ProductName } from "../../_ui/ProductName";
 import { importAction } from "./actions";
 import { PriceForm, StockForm } from "./ProductForms";
@@ -16,10 +16,11 @@ const TABS: [StockFilter | undefined, string][] = [
   ["out", "نفد"],
   ["sale", "عليه خصم"],
   ["hidden", "مخفي"],
+  ["added", "أضفته بنفسك"],
 ];
 
 export default async function ProductsPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("catalog");
   const sp = await searchParams;
   const search = first(sp.q);
   const raw = first(sp.filter);
@@ -30,6 +31,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   return (
     <>
       <PageHeader title="المنتجات والمخزون" sub={`${count(total)} منتج`}>
+        <LinkButton href={`${PATH}/new`}>منتج جديد</LinkButton>
         <DownloadLink path={`${PATH}/export`}>تنزيل ملف الكميات</DownloadLink>
       </PageHeader>
       <Tabs label="تصفية المنتجات" items={TABS.map(([key, title]) => ({ title, href: withQuery(PATH, { filter: key, q: search }), on: filter === key }))} />

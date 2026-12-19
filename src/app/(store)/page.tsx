@@ -12,8 +12,8 @@ import {
   WhatsAppCta,
   WhyShopivet,
 } from "@/components/sites/shopivet/Sections";
-import { type Card, getCard, getCards, getCollection, salePercent, saleCards, toProduct } from "@/lib/catalog";
-import { withLive } from "@/server/live-catalog";
+import { salePercent, toProduct } from "@/lib/catalog";
+import { cardsOf, collectionCards } from "@/server/live-catalog";
 
 export const dynamic = "force-dynamic"; // prices and stock change without a new build
 
@@ -22,21 +22,21 @@ type Section = (typeof content)["dogFood"];
 /** The store's hand-picked products that can be ordered now, topped up from the section's collection. */
 async function fill(section: Section, size: number): Promise<Section> {
   const handle = decodeURIComponent(section.viewAll?.href.split("/").pop() ?? "");
-  const picked = section.items.map((p) => p.handle);
-  const pool = [...new Set([...picked, ...(getCollection(handle)?.items ?? []).slice(0, 200)])];
-  const cards = await withLive(pool.map((h) => h && getCard(h)).filter((c): c is Card => Boolean(c)));
+  const picked = await cardsOf(section.items.flatMap((p) => p.handle ?? []));
+  const seen = new Set(picked.map((c) => c.h));
+  const cards = [...picked, ...(await collectionCards(handle)).filter((c) => !seen.has(c.h))];
   return { ...section, items: cards.filter((c) => c.a && c.i).slice(0, size).map(toProduct) };
 }
 
 /** Clone of https://shopivet.com/ar-gcc (section order as on the source). */
 export default async function Home() {
-  const [all, dogFood, catFood, horseHealth] = await Promise.all([
-    withLive(getCards()),
+  const [onSale, dogFood, catFood, horseHealth] = await Promise.all([
+    collectionCards("discounts"),
     fill(content.dogFood, 8),
     fill(content.catFood, 8),
     fill(content.horseHealth, 10),
   ]);
-  const deals = saleCards(all).filter((c) => c.a);
+  const deals = onSale.filter((c) => c.a);
   return (
     <>
       {deals.length > 0 && <Hero off={salePercent(deals[0].p, deals[0].c) ?? 0} />}

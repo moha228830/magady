@@ -10,18 +10,26 @@ Four layers. An import may only point inwards; ESLint (`eslint.config.mjs`) refu
 | App | `src/app` | Routes: read the request, call one server function, render | all |
 
 - A server function takes `db` as its first argument, so tests run the same code on an in-memory PostgreSQL.
-- Every dashboard page, action and export begins with `requireAdmin()` (or `isAdmin()` in `csvDownload`). Layouts and
-  `src/proxy.ts` do not protect anything by themselves.
+- Every dashboard page and action begins with `requireAdmin("<area>")`; exports name their area to `csvDownload`. Roles and
+  areas are in `src/domain/staff.ts`. Layouts, the menu and `src/proxy.ts` do not protect anything by themselves.
+- Store pages read products and collections from `src/server/live-catalog.ts` only: the export in `data/` with the
+  merchant's changes laid over it. After such a change call `refreshStore()`.
+- Text written in the dashboard is plain text. `src/domain/rich-text.ts` is the only place that turns it into HTML.
 - Dashboard features live in `src/app/admin/(panel)/<feature>/`: `page.tsx`, `actions.ts`, their own small components.
 
 ## Dashboard design system (`src/app/admin/_ui`)
 - `theme.module.css`: the tokens (colors, spacing, radius, type). Other files use the names, never a raw value.
 - `kit.tsx`: page header, card, tabs, table, badges, tiles, bars, pager. `form.tsx`: `ActionForm` and fields.
+  `ImagePicker.tsx`, `PickList.tsx`: pictures and long tick lists, sent as repeated hidden fields.
 - `TrendChart.tsx`: one series with crosshair, keyboard and table view. `Shell.tsx`: side menu, drawer on phones.
 - Tables turn into cards below 900px. Right to left throughout; time runs right to left too.
 
 ## Security
 - Prices, discounts, stock and statuses are decided in the database transaction, never taken from the browser.
+- Staff accounts are created by the owner with a first password, which must be replaced at the first sign-in. Role and
+  state are read on every request. A password changed in the dashboard gives way when ADMIN_PASSWORD_HASH is set anew.
+- Pictures: the type comes from the file's first bytes (JPEG, PNG, WebP), up to 3 MB, stored in the database, served
+  with `nosniff`. Forms accept only addresses of stored pictures or ones the item already had.
 - Passwords: scrypt. Sessions: random token, stored hashed, 12 hours, `HttpOnly` and `SameSite=Lax`, path `/admin`.
 - Limits per visitor (`rate-limit.ts`): login 5 per 5 minutes, orders 40 and rescuer applications 5 per hour, discount
   codes 20 per 10 minutes. They trust the last `X-Forwarded-For` entry, so the app must stay behind the Caddy proxy.

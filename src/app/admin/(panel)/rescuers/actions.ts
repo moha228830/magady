@@ -10,20 +10,20 @@ import { requireAdmin } from "../../_lib/session";
 const GONE = "تغيّرت حالة هذا الطلب. حدّث الصفحة.";
 
 export async function approveAction(_: FormState, form: FormData): Promise<FormState> {
-  const db = await requireAdmin();
+  const { db, me } = await requireAdmin("marketing");
   const id = text(form, "id");
   const code = await approveRescuer(db, id);
   if (!code) return { error: GONE };
-  await record(db, "rescuer_yes", code);
+  await record(db, me, "rescuer_yes", code);
   revalidatePath("/admin", "layout");
   redirect("/admin/rescuers?status=approved"); // where the code and its WhatsApp message are
 }
 
 export async function rejectAction(_: FormState, form: FormData): Promise<FormState> {
-  const db = await requireAdmin();
+  const { db, me } = await requireAdmin("marketing");
   const id = text(form, "id");
   if (!(await rejectRescuer(db, id, text(form, "note").slice(0, 300)))) return { error: GONE };
-  await record(db, "rescuer_no", id);
+  await record(db, me, "rescuer_no", id);
   revalidatePath("/admin", "layout");
   return {};
 }

@@ -3,7 +3,7 @@ import type { DiscountProblem } from "../domain/discounts.ts";
 import { normalizePhone, type OrderRequest } from "../domain/order-input.ts";
 import type { OrderStatus } from "../domain/order-status.ts";
 import type { Db, Queryable } from "./db.ts";
-import { spendDiscount } from "./discounts.ts";
+import { quoteDiscount, spendDiscount } from "./discounts.ts";
 
 /** Open orders one phone may place per hour: COD holds stock, so this limits fake orders. */
 export const MAX_ORDERS_PER_HOUR = 5;
@@ -155,4 +155,27 @@ export function getProductRows(db: Db, handles: string[]): Promise<ProductRow[]>
 /** The fixed delivery fee for new orders, or null when it is agreed on confirmation. */
 export async function getShippingFils(q: Queryable): Promise<number | null> {
   return (await q.query<{ shipping_fils: number | null }>("SELECT shipping_fils FROM settings"))[0].shipping_fils;
+}
+
+/**
+ * An order the merchant takes by phone or WhatsApp: same rules as the store's checkout, at today's prices. What the server
+ * reads here stands for what a customer would have seen on the page.
+ */
+export async function placeOrderFor(
+  db: Db,
+  o: Pick<OrderRequest, "key" | "lines" | "code" | "delivery">,
+): Promise<{ number: string; replayed?: true }> {
+  // a repeated request: its code may be used up by the first one
+  const [first] = await db.query<{ number: string }>("SELECT number FROM orders WHERE request_key = $1", [o.key]);
+  if (first) return { ...first, replayed: true };
+  const [rows, expectedShippingFils] = await Promise.all([getProductRows(db, o.lines.map((l) => l.h)), getShippingFils(db)]);
+  const price = new Map(rows.map((r) => [r.handle, r.price_fils ?? 0]));
+  const quote = o.code ? await quoteDiscount(db, { code: o.code, phone: normalizePhone(o.delivery.phone), lines: o.lines }) : null;
+  if (quote && "problem" in quote) throw new OrderError("discount", { discount: quote.problem });
+  return placeOrder(db, {
+    ...o,
+    expectedFils: o.lines.reduce((sum, l) => sum + (price.get(l.h) ?? 0) * l.q, 0),
+    expectedShippingFils,
+    expectedDiscountFils: quote?.fils ?? 0,
+  });
 }

@@ -2,7 +2,10 @@
 
 import {
   ChartColumn,
+  CircleUser,
   ExternalLink,
+  FileText,
+  FolderTree,
   History,
   LayoutDashboard,
   LogOut,
@@ -13,12 +16,14 @@ import {
   ShoppingBag,
   Star,
   TicketPercent,
+  UserCog,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import { mayUse, ROLES, type Area, type Role } from "@/domain/staff";
 import { OrderWatch } from "./OrderWatch";
 import s from "./shell.module.css";
 
@@ -28,31 +33,35 @@ export interface Waiting {
   reviews: number;
   rescuers: number;
 }
-type Item = { href: string; title: string; icon: LucideIcon; badge?: keyof Waiting };
+type Item = { href: string; area: Area; title: string; icon: LucideIcon; badge?: keyof Waiting };
 const MENU: { title: string; items: Item[] }[] = [
   {
     title: "البيع",
     items: [
-      { href: "/admin", title: "نظرة عامة", icon: LayoutDashboard },
-      { href: "/admin/orders", title: "الطلبات", icon: ShoppingBag, badge: "orders" },
-      { href: "/admin/customers", title: "العملاء", icon: Users },
+      { href: "/admin", area: "reports", title: "نظرة عامة", icon: LayoutDashboard },
+      { href: "/admin/orders", area: "orders", title: "الطلبات", icon: ShoppingBag, badge: "orders" },
+      { href: "/admin/customers", area: "customers", title: "العملاء", icon: Users },
     ],
   },
   {
     title: "المتجر",
     items: [
-      { href: "/admin/products", title: "المنتجات والمخزون", icon: Package },
-      { href: "/admin/discounts", title: "أكواد الخصم", icon: TicketPercent },
-      { href: "/admin/rescuers", title: "منقذو الحيوانات", icon: PawPrint, badge: "rescuers" },
-      { href: "/admin/reviews", title: "التقييمات", icon: Star, badge: "reviews" },
+      { href: "/admin/products", area: "catalog", title: "المنتجات والمخزون", icon: Package },
+      { href: "/admin/collections", area: "catalog", title: "الأقسام", icon: FolderTree },
+      { href: "/admin/discounts", area: "marketing", title: "أكواد الخصم", icon: TicketPercent },
+      { href: "/admin/rescuers", area: "marketing", title: "منقذو الحيوانات", icon: PawPrint, badge: "rescuers" },
+      { href: "/admin/reviews", area: "catalog", title: "التقييمات", icon: Star, badge: "reviews" },
+      { href: "/admin/texts", area: "settings", title: "نصوص الصفحات", icon: FileText },
     ],
   },
   {
     title: "المتابعة",
     items: [
-      { href: "/admin/reports", title: "التقارير", icon: ChartColumn },
-      { href: "/admin/activity", title: "سجل النشاط", icon: History },
-      { href: "/admin/settings", title: "الإعدادات", icon: Settings },
+      { href: "/admin/reports", area: "reports", title: "التقارير", icon: ChartColumn },
+      { href: "/admin/activity", area: "activity", title: "سجل النشاط", icon: History },
+      { href: "/admin/staff", area: "staff", title: "الموظفون", icon: UserCog },
+      { href: "/admin/settings", area: "settings", title: "الإعدادات", icon: Settings },
+      { href: "/admin/account", area: "account", title: "حسابي", icon: CircleUser },
     ],
   },
 ];
@@ -71,20 +80,28 @@ export function Brand() {
   );
 }
 
-export function Shell({ waiting, logout, children }: { waiting: Waiting; logout: () => Promise<void>; children: ReactNode }) {
+/** The menu shows what the account may open; each page checks it again on the server. */
+export function Shell({ waiting, me, logout, children }: {
+  waiting: Waiting;
+  me: { name: string; role: Role; locked: boolean };
+  logout: () => Promise<void>;
+  children: ReactNode;
+}) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const isOn = (href: string) => (href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`));
+  const may = (area: Area) => mayUse(me.role, area) && (!me.locked || area === "account");
+  const menu = MENU.map((g) => ({ ...g, items: g.items.filter((i) => may(i.area)) })).filter((g) => g.items.length);
   const title = MENU.flatMap((g) => g.items).find((i) => isOn(i.href))?.title ?? "لوحة التحكم";
   return (
     <>
-      <OrderWatch latest={waiting.latest} />
+      {may("orders") && <OrderWatch latest={waiting.latest} />}
       <div className={s.bar}>
         <button type="button" className={s.icon} onClick={() => setOpen(true)} aria-label="القائمة" aria-expanded={open}>
           <Menu />
         </button>
         <strong>{title}</strong>
-        {waiting.orders > 0 && (
+        {may("orders") && waiting.orders > 0 && (
           <Link href="/admin/orders?status=pending" className={s.dot} aria-label={`${waiting.orders} طلب بانتظار التأكيد`}>
             {waiting.orders}
           </Link>
@@ -93,7 +110,7 @@ export function Shell({ waiting, logout, children }: { waiting: Waiting; logout:
       {open && <button type="button" className={s.shade} onClick={() => setOpen(false)} aria-label="إغلاق القائمة" />}
       <aside className={`${s.side} ${open ? s.open : ""}`} onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
         <Brand />
-        {MENU.map((g) => (
+        {menu.map((g) => (
           <nav key={g.title} className={s.group} aria-label={g.title}>
             <h2>{g.title}</h2>
             {g.items.map(({ href, title, icon: Icon, badge }) => (
@@ -106,6 +123,10 @@ export function Shell({ waiting, logout, children }: { waiting: Waiting; logout:
           </nav>
         ))}
         <div className={s.foot}>
+          <p className={s.who}>
+            {me.name}
+            {me.role !== "owner" && <small>{ROLES[me.role].label}</small>}
+          </p>
           <Link href="/" target="_blank" className={s.link}>
             <ExternalLink aria-hidden="true" />
             فتح المتجر

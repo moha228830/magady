@@ -10,7 +10,7 @@ export const metadata = { title: "العملاء" };
 const PATH = "/admin/customers";
 
 export default async function CustomersPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("customers");
   const sp = await searchParams;
   const search = first(sp.q);
   const raw = first(sp.sort);

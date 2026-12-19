@@ -9,7 +9,7 @@ import { PrintButton } from "./PrintButton";
 
 /** Goes in the parcel. Not a tax invoice, and it does not call itself one. */
 export default async function PrintPage({ params }: { params: Promise<{ number: string }> }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("orders");
   const o = await getOrder(db, (await params).number);
   if (!o) notFound();
   return (

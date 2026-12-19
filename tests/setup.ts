@@ -11,7 +11,9 @@ export async function openTestDb(): Promise<Db> {
 
 export const emptyDb = (db: Db) =>
   db.exec(`DELETE FROM orders; DELETE FROM products; DELETE FROM rescuers; DELETE FROM discounts; DELETE FROM rate_limits;
-    DELETE FROM admin_log; DELETE FROM admin_sessions; DELETE FROM push_subscriptions; UPDATE settings SET shipping_fils = NULL`);
+    DELETE FROM admin_log; DELETE FROM admin_sessions; DELETE FROM push_subscriptions; DELETE FROM staff;
+    DELETE FROM media; DELETE FROM collections; DELETE FROM texts;
+    UPDATE settings SET shipping_fils = NULL, owner_hash = NULL, owner_hash_over = NULL`);
 
 export const testProduct = (handle: string, over: object = {}) => ({
   handle, title: `T ${handle}`, sku: `S-${handle}`, image: null, price_fils: 1000, compare_fils: null, available: true, ...over,

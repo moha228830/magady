@@ -3,7 +3,7 @@
  * Files are read once per server process and kept in memory.
  */
 import { createHash } from "node:crypto";
-import { readDataFile as readJson } from "./data-files";
+import { readDataFile as readJson } from "./data-files.ts";
 
 const SHARDS = 128;
 export const PAGE_SIZE = 20; // the source lists 20 products per page
@@ -87,12 +87,12 @@ export function getCard(handle: string): Card | undefined {
   return cardMap!.get(handle);
 }
 
-export function getCollection(handle: string): CollectionData | undefined {
-  if (!collectionMap) {
-    collectionMap = new Map(readJson<CollectionData[]>("collections.json").map((c) => [c.handle, c]));
-  }
-  return collectionMap.get(handle);
+function collections() {
+  collectionMap ??= new Map(readJson<CollectionData[]>("collections.json").map((c) => [c.handle, c]));
+  return collectionMap;
 }
+export const getCollection = (handle: string): CollectionData | undefined => collections().get(handle);
+export const allCollections = (): CollectionData[] => [...collections().values()];
 
 /** Must match shard_of() in scripts/build_site_data.py. */
 function shardOf(handle: string): number {
@@ -290,13 +290,6 @@ export function saleCards(cards: Card[]): Card[] {
     .map((x) => x.c);
 }
 
-/** Products of a collection, in the store's order. "all" lists the whole catalog. */
-export function collectionCards(col: CollectionData | undefined, handle: string): Card[] {
-  if (handle === "all") return getCards();
-  if (!col) return [];
-  return col.items.map(getCard).filter((c): c is Card => Boolean(c));
-}
-
 /* ------------------------------------------------------------------ search */
 
 /** Fold Arabic spelling variants and diacritics so "اقراص" finds "أقراص". */
@@ -386,22 +379,28 @@ const SYNONYMS: Record<string, string[]> = {
   سرير: ["bed"],
 };
 
-let searchIndex: { card: Card; text: string; title: string }[] | null = null;
+interface SearchEntry {
+  card: Card;
+  text: string;
+  title: string;
+}
+function searchEntry(card: Card, extra = ""): SearchEntry {
+  const title = normalize(`${card.t} ${card.te ?? ""}`);
+  return { card, title, text: `${title} ${normalize([card.v, card.h.replace(/-/g, " "), card.g.join(" "), extra].join(" "))}` };
+}
+let searchIndex: SearchEntry[] | null = null;
 
-export function searchCards(query: string): Card[] {
+/** `edited`: cards that are new or differ from the export; they are searched by what they say now. */
+export function searchCards(query: string, edited: Card[] = []): Card[] {
   const words = normalize(query).split(" ").filter(Boolean);
   if (!words.length) return [];
   if (!searchIndex) {
     const extra = readJson<Record<string, string>>("search.json");
-    searchIndex = getCards().map((card) => {
-      const title = normalize(`${card.t} ${card.te ?? ""}`);
-      return {
-        card,
-        title,
-        text: `${title} ${normalize([card.v, card.h.replace(/-/g, " "), card.g.join(" "), extra[card.h] ?? ""].join(" "))}`,
-      };
-    });
+    searchIndex = getCards().map((card) => searchEntry(card, extra[card.h]));
   }
+  const replaced = new Set(edited.map((c) => c.h));
+  const same = replaced.size ? searchIndex.filter((e) => !replaced.has(e.card.h)) : searchIndex;
+  const index = [...edited.map((c) => searchEntry(c)), ...same];
   // each word matches itself, its form without a prefix (ال، لل، بال، وال، فال), or an English equivalent
   const alts = words.map((w) => {
     const prefix = ["وال", "بال", "فال", "كال", "لل", "ال"].find((p) => w.startsWith(p) && w.length - p.length >= 2);
@@ -409,31 +408,8 @@ export function searchCards(query: string): Card[] {
     return [...new Set([w, base, ...(SYNONYMS[w] ?? []), ...(SYNONYMS[base] ?? [])])];
   });
   const hits = (text: string) => alts.every((a) => a.some((w) => text.includes(w)));
-  return searchIndex
+  return index
     .filter((e) => hits(e.text))
     .sort((a, b) => Number(hits(b.title)) - Number(hits(a.title)) || Number(b.card.a) - Number(a.card.a))
     .map((e) => e.card);
-}
-
-/** A few products to suggest beside a product: same first collection, else same vendor. */
-export function relatedCards(p: ProductDetail, limit = 12): Card[] {
-  const out: Card[] = [];
-  const seen = new Set([p.handle]);
-  const add = (c: Card | undefined) => {
-    if (c && !seen.has(c.h) && c.a) {
-      seen.add(c.h);
-      out.push(c);
-    }
-  };
-  for (const h of p.collections.slice(0, 2)) {
-    for (const x of getCollection(h)?.items ?? []) {
-      add(getCard(x));
-      if (out.length >= limit) return out;
-    }
-  }
-  for (const c of getCards()) {
-    if (c.v === p.vendor) add(c);
-    if (out.length >= limit) break;
-  }
-  return out;
 }

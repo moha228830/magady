@@ -58,7 +58,7 @@ function Application({ r }: { r: Rescuer }) {
 }
 
 export default async function RescuersPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("marketing");
   const sp = await searchParams;
   const status = STATUSES.find((k) => k === first(sp.status)) ?? "pending";
   const page = pageNumber(sp.page);

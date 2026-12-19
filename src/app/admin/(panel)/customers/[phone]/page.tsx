@@ -9,7 +9,7 @@ import { OrderTable } from "../../../_ui/OrderTable";
 export const metadata = { title: "عميل" };
 
 export default async function CustomerPage({ params }: { params: Promise<{ phone: string }> }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("customers");
   const c = await getCustomer(db, `+${(await params).phone}`);
   if (!c) notFound();
   const kept = c.orders - c.lost;

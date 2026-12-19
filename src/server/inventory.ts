@@ -10,6 +10,7 @@ const FILTERS = {
   out: "stock - reserved <= 0",
   sale: "compare_fils > price_fils",
   hidden: "hidden",
+  added: "added_at IS NOT NULL",
 };
 export type StockFilter = keyof typeof FILTERS;
 export const isStockFilter = (v: unknown): v is StockFilter => typeof v === "string" && Object.hasOwn(FILTERS, v);

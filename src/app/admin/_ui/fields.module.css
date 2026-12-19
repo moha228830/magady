@@ -1,0 +1,223 @@
+/* Larger form controls: pictures, long tick lists, order lines. */
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pictures li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+.pictures img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.pictures small {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 6px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.tools {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+.tools button,
+.remove {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.tools button:hover,
+.remove:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+.tools button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.tools svg,
+.remove svg {
+  width: 17px;
+  height: 17px;
+}
+.add {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 112px;
+  padding: var(--space-3);
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-small);
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+.add:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.add svg {
+  width: 22px;
+  height: 22px;
+}
+.add input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.add:focus-within,
+.tools button:focus-visible,
+.remove:focus-visible,
+.chips button:focus-visible,
+.found button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.block legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-2);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.chips svg {
+  width: 13px;
+  height: 13px;
+}
+.options {
+  display: grid;
+  gap: var(--space-2);
+  max-height: 260px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  overflow: auto;
+}
+
+.found,
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.found {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  overflow: hidden;
+}
+.found button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.found button:hover {
+  background: var(--brand-soft);
+}
+.found button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.found img {
+  flex: none;
+  object-fit: contain;
+}
+.found li:last-child button {
+  border-bottom: 0;
+}
+.lines li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 34px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.lines input {
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  text-align: center;
+}
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.name small {
+  display: block;
+  color: var(--ink-soft);
+}

@@ -13,7 +13,7 @@ import { requireAdmin } from "../../_lib/session";
 const MAX_PERCENT = 90;
 
 export async function createAction(_: FormState, form: FormData): Promise<FormState> {
-  const db = await requireAdmin();
+  const { db, me } = await requireAdmin("marketing");
   const code = normalizeCode(text(form, "code"));
   if (!code) return { error: "الكود من 3 إلى 30 حرفاً إنجليزياً أو رقماً، بدون مسافات." };
   const kind = text(form, "kind") === "fixed" ? "fixed" : "percent";
@@ -38,16 +38,16 @@ export async function createAction(_: FormState, form: FormData): Promise<FormSt
     phone, ends_on: ends, note: text(form, "note").slice(0, 200),
   });
   if (!created) return { error: "هذا الكود موجود بالفعل." };
-  await record(db, "discount_new", code, kind === "fixed" ? `${value / 100} د.إ.` : `${value}%`);
+  await record(db, me, "discount_new", code, kind === "fixed" ? `${value / 100} د.إ.` : `${value}%`);
   revalidatePath("/admin/discounts");
   return { ok: `تم إنشاء الكود ${code}.` };
 }
 
 export async function activeAction(_: FormState, form: FormData): Promise<FormState> {
-  const db = await requireAdmin();
+  const { db, me } = await requireAdmin("marketing");
   const [code, on] = [text(form, "code"), text(form, "on") === "yes"];
   if (!(await setDiscountActive(db, code, on))) return { error: "الكود غير موجود." };
-  await record(db, on ? "discount_on" : "discount_off", code);
+  await record(db, me, on ? "discount_on" : "discount_off", code);
   revalidatePath("/admin/discounts");
   return {};
 }

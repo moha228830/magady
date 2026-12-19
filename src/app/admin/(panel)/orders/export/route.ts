@@ -5,5 +5,5 @@ import { readOrderFilter } from "../query";
 
 export async function GET(request: NextRequest) {
   const filter = readOrderFilter((k) => request.nextUrl.searchParams.get(k) ?? "");
-  return csvDownload("orders", (db) => exportOrders(db, filter));
+  return csvDownload("orders", "orders", (db) => exportOrders(db, filter));
 }

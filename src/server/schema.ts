@@ -174,4 +174,48 @@ ALTER TABLE admin_sessions
   ADD COLUMN device text NOT NULL DEFAULT '',
   ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();`,
   },
+  {
+    id: "005_catalog_staff",
+    sql: `
+-- What the merchant wrote (src/domain/product.ts). NULL = shown as exported. Set: the catalog import leaves the texts alone.
+ALTER TABLE products
+  ADD COLUMN detail jsonb,
+  ADD COLUMN added_at timestamptz; -- NULL = came with the catalog
+CREATE TABLE collections (
+  handle      text PRIMARY KEY,
+  title       text NOT NULL,
+  description text NOT NULL DEFAULT '', -- plain text
+  image       text,
+  added_at    timestamptz -- NULL = changes a collection of the catalog
+);
+CREATE TABLE media (
+  id         text PRIMARY KEY, -- from the content, so the same picture is kept once
+  type       text NOT NULL CHECK (type IN ('image/jpeg','image/png','image/webp')),
+  bytes      bytea NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE texts (
+  slug       text PRIMARY KEY,
+  body       text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE staff (
+  id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name          text NOT NULL,
+  email         text NOT NULL UNIQUE CHECK (email = lower(email)),
+  password_hash text NOT NULL,
+  must_change   boolean NOT NULL DEFAULT true, -- still on the password the owner handed out
+  role          text NOT NULL CHECK (role IN ('manager','orders','catalog')),
+  active        boolean NOT NULL DEFAULT true,
+  last_login    timestamptz,
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+-- NULL staff = the owner
+ALTER TABLE admin_sessions ADD COLUMN staff_id bigint REFERENCES staff(id) ON DELETE CASCADE;
+ALTER TABLE push_subscriptions ADD COLUMN staff_id bigint REFERENCES staff(id) ON DELETE CASCADE;
+ALTER TABLE admin_log ADD COLUMN who text NOT NULL DEFAULT '';
+-- the owner's password when changed in the dashboard; counts only while ADMIN_PASSWORD_HASH is still the one it replaced
+ALTER TABLE settings ADD COLUMN owner_hash text, ADD COLUMN owner_hash_over text;`,
+  },
 ];

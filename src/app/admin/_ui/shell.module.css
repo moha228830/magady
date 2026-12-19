@@ -146,6 +146,17 @@
   padding-top: var(--space-3);
   border-top: 1px solid var(--line);
 }
+.who {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.who small {
+  display: block;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
 .main {
   max-width: 1280px;
   margin-inline: auto;

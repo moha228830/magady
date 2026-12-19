@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Listing, PageHeading } from "@/components/sites/shopivet/Listing";
-import { type Card, getCard, listCards, parseListQuery, searchCards } from "@/lib/catalog";
-import { withLive } from "@/server/live-catalog";
+import { listCards, parseListQuery } from "@/lib/catalog";
+import { cardsOf, findCards } from "@/server/live-catalog";
 import { WishlistLoader } from "@/components/sites/shopivet/WishlistLoader";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -22,14 +22,13 @@ export default async function SearchPage({ searchParams }: Props) {
   // The header's heart links here; the list lives in the visitor's browser (localStorage).
   if (first(sp.view) === "wishlist") {
     const handles = first(sp.items).split(",").filter(Boolean);
-    const cards = handles.map(getCard).filter((c): c is Card => Boolean(c));
     const q = parseListQuery(sp);
     return (
       <>
         <PageHeading title="قائمة الأمنيات" crumbs={[{ title: "قائمة الأمنيات" }]} />
         <WishlistLoader hasItems={handles.length > 0} />
         <Listing
-          result={listCards(await withLive(cards), q)}
+          result={listCards(await cardsOf(handles), q)}
           q={q}
           basePath="/search"
           extra={{ view: "wishlist", items: handles.join(",") }}
@@ -47,7 +46,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
   const term = first(sp.q).trim();
   const q = parseListQuery(sp);
-  const result = listCards(await withLive(term ? searchCards(term) : []), q);
+  const result = listCards(term ? await findCards(term) : [], q);
   return (
     <>
       <PageHeading

@@ -9,6 +9,7 @@ import { setPrice } from "../src/server/inventory.ts";
 import { getProductRows, OrderError, placeOrder } from "../src/server/orders.ts";
 import { addPushTarget, notifyNewOrder, parsePushTarget, pushPublicKey } from "../src/server/push.ts";
 import { addReview, listReviews, productReviews, reviewedHandles, setReviewStatus } from "../src/server/reviews.ts";
+import { createStaff, listStaff } from "../src/server/staff.ts";
 import { emptyDb, openTestDb, testOrder, testProduct } from "./setup.ts";
 
 let db: Db;
@@ -65,8 +66,11 @@ const device = (name: string) => {
 };
 
 test("a new order reaches every device, and devices that left are removed", async () => {
-  await addPushTarget(db, device("on"));
-  await addPushTarget(db, device("gone"));
+  await addPushTarget(db, device("on"), null);
+  await addPushTarget(db, device("gone"), null);
+  // a device of an account that may not see orders stays silent
+  await createStaff(db, { name: "سارة", email: "sara@example.com", role: "catalog" });
+  await addPushTarget(db, device("catalog"), (await listStaff(db))[0].id);
   assert.equal(await pushPublicKey(db), await pushPublicKey(db));
   const got: string[] = [];
   const send = async (t: { endpoint: string; keys: { p256dh: string; auth: string } }, payload: string, options: webpush.RequestOptions) => {
@@ -77,7 +81,7 @@ test("a new order reaches every device, and devices that left are removed", asyn
   };
   assert.equal(await notifyNewOrder(db, "SV-1", send), 1);
   assert.deepEqual(got, ['{"number":"SV-1"}']);
-  assert.equal((await db.query("SELECT 1 FROM push_subscriptions")).length, 1);
+  assert.equal((await db.query("SELECT 1 FROM push_subscriptions")).length, 2);
 });
 
 test("only a real push address is accepted", () => {

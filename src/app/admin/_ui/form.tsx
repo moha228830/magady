@@ -41,6 +41,11 @@ function Result({ state }: { state: FormState }) {
   return (
     <>
       {state.ok && <Message tone="good">{state.ok}</Message>}
+      {state.copy && (
+        <code className={s.copy} dir="ltr">
+          {state.copy}
+        </code>
+      )}
       {state.error && <Message tone="bad">{state.error}</Message>}
       {!!state.details?.length && (
         <ul className={s.messageList}>

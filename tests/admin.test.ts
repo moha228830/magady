@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { after, before, beforeEach, test } from "node:test";
-import { parseFils, parseQty } from "../src/domain/numbers.ts";
+import { MAX_PRICE_FILS, parseFils, parseQty } from "../src/domain/numbers.ts";
 import type { OrderStatus } from "../src/domain/order-status.ts";
-import { adminConfig, hashPassword, isSession, listSessions, login, logout, logoutOthers, type AdminConfig } from "../src/server/admin-auth.ts";
+import { adminConfig, hashPassword, sessionAccount, listSessions, login, logout, logoutOthers, type AdminConfig } from "../src/server/admin-auth.ts";
 import { changeStatus, getOrder, listOrders, markPaid, orderTotals, setShippingFils } from "../src/server/admin-orders.ts";
 import { parseCsv } from "../src/server/csv.ts";
 import { importProducts, type Db } from "../src/server/db.ts";
@@ -133,12 +133,12 @@ test("login: a new password ends sessions, and one session can end the others", 
   const other = await signIn(good);
   assert.ok(typeof r === "object" && typeof other === "object");
   for (const [token, c, ok] of [[r.token, conf, true], ["x", conf, false], [undefined, conf, false], [r.token, { ...conf, hash: "scrypt:other" }, false]] as const)
-    assert.equal(await isSession(db, c, token), ok);
-  assert.deepEqual((await listSessions(db, conf, r.token)).map((x) => [x.device, x.current]), [["phone", true], ["", false]]);
+    assert.equal(!!(await sessionAccount(db, c, token)), ok);
+  assert.deepEqual((await listSessions(db, r.token)).map((x) => [x.device, x.current]), [["phone", true], ["", false]]);
   assert.equal(await logoutOthers(db, r.token), 1);
-  assert.deepEqual([await isSession(db, conf, r.token), await isSession(db, conf, other.token)], [true, false]);
+  assert.deepEqual([(await sessionAccount(db, conf, r.token))?.role, await sessionAccount(db, conf, other.token)], ["owner", null]);
   await logout(db, r.token);
-  assert.equal(await isSession(db, conf, r.token), false);
+  assert.equal(await sessionAccount(db, conf, r.token), null);
   assert.equal(adminConfig({ ADMIN_EMAIL: "a@b.c", ADMIN_PASSWORD_HASH: "plain" }), null);
 });
 
@@ -150,7 +150,8 @@ test("login: five wrong tries lock that address only", async () => {
 });
 
 test("numbers", () => {
-  assert.deepEqual(["25", "25.5", "٢٥٫٥٠", "0"].map(parseFils), [2500, 2550, 2550, 0]);
+  assert.deepEqual(["25", "25.5", "٢٥٫٥٠", "0"].map((s) => parseFils(s)), [2500, 2550, 2550, 0]);
   for (const bad of ["", "-1", "1.234", "abc", "99999"]) assert.equal(parseFils(bad), null);
+  assert.deepEqual([parseFils("14209.50", MAX_PRICE_FILS), parseFils("1000001", MAX_PRICE_FILS)], [1420950, null]);
   assert.deepEqual(["0", "٧", "1.5", "-1", ""].map(parseQty), [0, 7, null, null, null]);
 });

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
+import { ROLES } from "@/domain/staff";
 import { adminConfig } from "@/server/admin-auth";
-import { isAdmin } from "../_lib/session";
+import { currentAccount } from "../_lib/session";
 import { ActionForm, Field } from "../_ui/form";
 import { Card } from "../_ui/kit";
 import { Brand } from "../_ui/Shell";
@@ -10,7 +11,8 @@ import { loginAction } from "./actions";
 export const metadata = { title: "الدخول" };
 
 export default async function LoginPage() {
-  if (await isAdmin()) redirect("/admin");
+  const me = await currentAccount();
+  if (me) redirect(ROLES[me.role].home);
   return (
     <main className={s.login}>
       <div>

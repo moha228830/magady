@@ -2,13 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatFils, plainFils } from "@/domain/numbers";
 import { NEXT_STATUS, orderTotal, STATUS_LABELS } from "@/domain/order-status";
+import { mayUse } from "@/domain/staff";
 import { getOrder } from "@/server/admin-orders";
 import { whatsApp, when } from "../../../_lib/format";
 import { requireAdmin } from "../../../_lib/session";
-import { ActionForm, Field } from "../../../_ui/form";
+import { ActionForm, Field, More } from "../../../_ui/form";
 import { Badge, Card, Facts, Hint, LinkButton, Log, PageHeader, Split, Stack, StatusBadge, Table } from "../../../_ui/kit";
 import { ProductName } from "../../../_ui/ProductName";
-import { noteAction, paidAction } from "../actions";
+import { deliveryAction, noteAction, paidAction } from "../actions";
+import { DeliveryFields } from "../DeliveryFields";
 import { OrderSteps } from "./OrderSteps";
 import { OrderSums } from "./OrderSums";
 
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function OrderPage({ params }: Props) {
-  const db = await requireAdmin();
+  const { db, me } = await requireAdmin("orders");
   const o = await getOrder(db, (await params).number);
   if (!o) notFound();
   const open = NEXT_STATUS[o.status].length > 0;
@@ -40,6 +42,7 @@ export default async function OrderPage({ params }: Props) {
           واتساب العميل
         </LinkButton>
         <LinkButton href={`/admin/orders/${o.number}/print`}>بيان للطباعة</LinkButton>
+        <LinkButton href={`/admin/orders/new?from=${o.number}`}>نسخ كطلب جديد</LinkButton>
         <LinkButton href="/admin/orders">كل الطلبات</LinkButton>
       </PageHeader>
       <Split>
@@ -53,6 +56,7 @@ export default async function OrderPage({ params }: Props) {
                   <ProductName
                     key="name"
                     {...i}
+                    plain={!mayUse(me.role, "catalog")}
                     sub={
                       <>
                         {i.sku && <bdi>{i.sku}</bdi>}
@@ -105,6 +109,13 @@ export default async function OrderPage({ params }: Props) {
                 ["ملاحظات", o.notes],
               ]}
             />
+            {(o.status === "pending" || o.status === "confirmed") && (
+              <More title="تعديل بيانات التوصيل">
+                <ActionForm action={deliveryAction} hidden={{ number: o.number }} submit="حفظ البيانات">
+                  <DeliveryFields value={o} />
+                </ActionForm>
+              </More>
+            )}
           </Card>
           <Card title="ملاحظة داخلية">
             <ActionForm action={noteAction} hidden={{ number: o.number }} submit="إضافة" look="plain">

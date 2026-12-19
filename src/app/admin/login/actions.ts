@@ -2,6 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { ROLES } from "@/domain/staff";
 import { BASE } from "@/lib/base-path";
 import { adminConfig, login, SESSION_HOURS } from "@/server/admin-auth";
 import { record } from "@/server/audit";
@@ -25,7 +26,7 @@ export async function loginAction(_: FormState, form: FormData): Promise<FormSta
   });
   if (result === "locked") return { error: "محاولات كثيرة. انتظر 5 دقائق ثم حاول مرة أخرى." };
   if (result === "wrong") {
-    await record(db, "login_failed", "", device);
+    await record(db, null, "login_failed", "", device);
     return { error: "البريد أو كلمة المرور غير صحيحة." };
   }
   (await cookies()).set(COOKIE, result.token, {
@@ -35,6 +36,6 @@ export async function loginAction(_: FormState, form: FormData): Promise<FormSta
     path: `${BASE}/admin`,
     maxAge: SESSION_HOURS * 3600,
   });
-  await record(db, "login", "", device);
-  redirect("/admin");
+  await record(db, result.account, "login", "", device);
+  redirect(ROLES[result.account.role].home);
 }

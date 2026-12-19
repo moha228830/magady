@@ -365,6 +365,16 @@
   font-size: var(--text-small);
   font-weight: 600;
 }
+.copy {
+  padding: var(--space-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface-soft);
+  font-size: var(--text-large);
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 .messageList {
   margin: 0;
   padding: 0;

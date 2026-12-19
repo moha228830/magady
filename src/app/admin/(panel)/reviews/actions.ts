@@ -8,10 +8,10 @@ import { text, type FormState } from "../../_lib/form";
 import { requireAdmin } from "../../_lib/session";
 
 export async function reviewAction(_: FormState, form: FormData): Promise<FormState> {
-  const db = await requireAdmin();
+  const { db, me } = await requireAdmin("catalog");
   const [id, status] = [text(form, "id"), text(form, "status")];
   if ((status !== "published" && status !== "hidden") || !(await setReviewStatus(db, id, status))) return { error: "التقييم غير موجود." };
-  await record(db, "review", id, status === "published" ? "نشر" : "إخفاء");
+  await record(db, me, "review", id, status === "published" ? "نشر" : "إخفاء");
   forgetLive();
   revalidatePath("/admin", "layout");
   return {};

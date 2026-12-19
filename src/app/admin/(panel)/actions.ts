@@ -8,10 +8,10 @@ import { record } from "@/server/audit";
 import { COOKIE, requireAdmin, sessionToken } from "../_lib/session";
 
 export async function logoutAction() {
-  const db = await requireAdmin();
+  const { db, me } = await requireAdmin("account");
   const token = await sessionToken();
   if (token) await logout(db, token);
-  await record(db, "logout");
+  await record(db, me, "logout");
   (await cookies()).delete({ name: COOKIE, path: `${BASE}/admin` });
   redirect("/admin/login");
 }

@@ -19,7 +19,7 @@
 3. Cash is recorded separately from delivery.
 4. A shelf count cannot be lower than what open orders reserve. Counted products override the catalog's available flag.
 5. A step sent from an outdated page is refused.
-6. One login, from ADMIN_EMAIL and ADMIN_PASSWORD_HASH (`npm run admin:password`). Sessions last 12 hours; 5 tries
+6. The owner signs in with ADMIN_EMAIL and ADMIN_PASSWORD_HASH (`npm run admin:password`); staff have their own accounts. Sessions last 12 hours; 5 tries
    with a wrong password lock that address for 5 minutes. Every page, action and export checks the session itself.
 
 ## Prices, reviews, alerts (checked in `tests/store.test.ts`)
@@ -34,6 +34,14 @@
 4. A rescuer's code is 10%, permanent, and works only with the approved phone number. Withdrawing approval stops it.
 5. A hidden product leaves the store and cannot be ordered. Every change of a count is logged with its reason.
 6. Sales in reports: products after discount, without delivery, cancelled or returned orders, on the UAE day of the order.
+
+## Products, collections, staff, phone orders (checked in `tests/content.test.ts`)
+1. Once a product is edited here, a catalog import leaves its name, SKU and picture alone.
+2. Only products and collections created here can be deleted, and a product not while an open order holds it.
+3. The "discounts" collection fills itself. The store's main menu is fixed; new collections show above "all products".
+4. An order taken by phone follows the checkout's rules at today's prices, also when sent twice.
+5. Delivery details can change until the order ships. To change its products: cancel it and copy it as a new order.
+6. Only the owner manages staff. New-order alerts go only to accounts that may see orders.
 
 ## Open
 - Stock counts are unknown (the public catalog has no quantities). `stock = NULL` means "not counted": only the

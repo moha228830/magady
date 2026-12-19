@@ -74,14 +74,17 @@ export interface SeedProduct {
   available: boolean;
 }
 
-/** Adds or refreshes products from the catalog. Stock, reservations and prices set by the merchant stay. */
+/** Adds or refreshes products from the catalog. What the merchant set here (stock, prices, texts, pictures) stays. */
 export async function importProducts(db: Db, rows: SeedProduct[]) {
   for (let i = 0; i < rows.length; i += 2000) {
     await db.query(
       `INSERT INTO products (handle, title, sku, image, price_fils, compare_fils, available)
        SELECT * FROM jsonb_to_recordset($1::jsonb)
          AS r(handle text, title text, sku text, image text, price_fils int, compare_fils int, available boolean)
-       ON CONFLICT (handle) DO UPDATE SET title = EXCLUDED.title, sku = EXCLUDED.sku, image = EXCLUDED.image,
+       ON CONFLICT (handle) DO UPDATE SET
+         title = CASE WHEN products.detail IS NULL THEN EXCLUDED.title ELSE products.title END,
+         sku = CASE WHEN products.detail IS NULL THEN EXCLUDED.sku ELSE products.sku END,
+         image = CASE WHEN products.detail IS NULL THEN EXCLUDED.image ELSE products.image END,
          price_fils = CASE WHEN products.price_set THEN products.price_fils ELSE EXCLUDED.price_fils END,
          compare_fils = CASE WHEN products.price_set THEN products.compare_fils ELSE EXCLUDED.compare_fils END,
          available = EXCLUDED.available`,

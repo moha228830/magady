@@ -1,5 +1,4 @@
-import { getCard } from "@/lib/catalog";
-import { AUDIT_LABELS, isAuditAction, listLog, LOG_PER_PAGE, type AuditAction, type LogRow } from "@/server/audit";
+import { AUDIT_LABELS, isAuditAction, listLog, LOG_PER_PAGE, type LogRow } from "@/server/audit";
 import { count, deviceName, first, pageNumber, when, withQuery, type SearchParams } from "../../_lib/format";
 import { requireAdmin } from "../../_lib/session";
 import { Field } from "../../_ui/form";
@@ -7,13 +6,11 @@ import { Badge, Card, Empty, FilterForm, PageHeader, Pager, Table } from "../../
 
 export const metadata = { title: "سجل النشاط" };
 const PATH = "/admin/activity";
-const ABOUT_PRODUCT: AuditAction[] = ["price", "stock", "hide", "show"];
-
-const targetOf = (r: LogRow) => (ABOUT_PRODUCT.includes(r.what) && getCard(r.target)?.t) || r.target || "—";
+const targetOf = (r: LogRow) => r.product || r.target || "—";
 const detailOf = (r: LogRow) => (r.what === "login" || r.what === "login_failed" ? deviceName(r.detail) : r.detail || "—");
 
 export default async function ActivityPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("activity");
   const sp = await searchParams;
   const raw = first(sp.what);
   const what = isAuditAction(raw) ? raw : undefined;
@@ -37,11 +34,12 @@ export default async function ActivityPage({ searchParams }: { searchParams: Sea
       <Card>
         {rows.length ? (
           <Table
-            head={["الحركة", "على", "التفاصيل", "الوقت"]}
+            head={["الحركة", "بواسطة", "على", "التفاصيل", "الوقت"]}
             rows={rows.map((r) => ({
               key: r.id,
               cells: [
                 r.what === "login_failed" ? <Badge key="what" tone="bad">{AUDIT_LABELS[r.what]}</Badge> : AUDIT_LABELS[r.what],
+                r.who || "—",
                 <bdi key="target">{targetOf(r)}</bdi>,
                 detailOf(r),
                 when(r.at),

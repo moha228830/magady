@@ -28,7 +28,7 @@ function State({ d }: { d: Discount }) {
 }
 
 export default async function DiscountsPage({ searchParams }: { searchParams: SearchParams }) {
-  const db = await requireAdmin();
+  const { db } = await requireAdmin("marketing");
   const page = pageNumber((await searchParams).page);
   const { rows, total } = await listDiscounts(db, page);
   return (
