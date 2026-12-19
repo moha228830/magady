@@ -1,66 +1,53 @@
 import Link from "next/link";
-import { productHref } from "@/lib/catalog";
-import { getDb } from "@/server/db";
-import { listReviews, REVIEWS_PER_PAGE, type ReviewStatus } from "@/server/reviews";
-import { reviewStatusAction } from "../../actions";
-import s from "../../admin.module.css";
-import { requireAdmin } from "../../session";
-import { first, Pager, pageNumber, type SearchParams, when, withQuery } from "../../ui";
+import { Stars } from "@/components/sites/shopivet/icons";
+import type { ReviewStatus } from "@/domain/reviews";
+import { listReviews, REVIEWS_PER_PAGE } from "@/server/reviews";
+import { first, pageNumber, when, withQuery, type SearchParams } from "../../_lib/format";
+import { requireAdmin } from "../../_lib/session";
+import { ActionForm } from "../../_ui/form";
+import { Card, Empty, PageHeader, Pager, Stack, Sub, Tabs } from "../../_ui/kit";
+import s from "../../_ui/kit.module.css";
+import { adminProductHref } from "../../_ui/ProductName";
+import { reviewAction } from "./actions";
 
+export const metadata = { title: "التقييمات" };
+const PATH = "/admin/reviews";
 const TABS: [ReviewStatus, string][] = [
   ["pending", "بانتظار المراجعة"],
   ["published", "منشورة"],
   ["hidden", "مخفية"],
 ];
 
-function Move({ id, status, label }: { id: string; status: ReviewStatus; label: string }) {
-  return (
-    <form action={reviewStatusAction}>
-      <input type="hidden" name="id" value={id} />
-      <input type="hidden" name="status" value={status} />
-      <button className={s.small}>{label}</button>
-    </form>
-  );
-}
-
 export default async function ReviewsPage({ searchParams }: { searchParams: SearchParams }) {
-  await requireAdmin();
+  const db = await requireAdmin();
   const sp = await searchParams;
   const status = TABS.find(([k]) => k === first(sp.status))?.[0] ?? "pending";
   const page = pageNumber(sp.page);
-  const { rows, total } = await listReviews(await getDb(), status, page);
+  const { rows, total } = await listReviews(db, status, page);
   return (
     <>
-      <h1>تقييمات العملاء</h1>
-      <section className={s.card}>
-        <nav className={s.tabs} aria-label="تصفية التقييمات">
-          {TABS.map(([k, label]) => (
-            <Link key={k} href={withQuery("/admin/reviews", { status: k })} aria-current={status === k ? "page" : undefined}>
-              {label}
-            </Link>
-          ))}
-        </nav>
-        {rows.length === 0 ? (
-          <p className={s.empty}>مفيش تقييمات هنا. العميل يقدر يقيّم من صفحة طلبه بعد ما يتوصّل.</p>
-        ) : (
-          <ol className={s.log}>
-            {rows.map((r) => (
-              <li key={r.id} className={s.more}>
-                <strong>{r.rating} من 5</strong> · <Link href={productHref(r.handle)} target="_blank">{r.title}</Link>
-                {r.body && <p className={s.title}>{r.body}</p>}
-                <span className={s.sub}>
-                  {r.name} · <Link href={`/admin/orders/${r.number}`}>{r.number}</Link> · {when(r.created_at)}
-                </span>
-                <div className={s.stockForm}>
-                  {status !== "published" && <Move id={r.id} status="published" label="نشر" />}
-                  {status !== "hidden" && <Move id={r.id} status="hidden" label="إخفاء" />}
-                </div>
-              </li>
-            ))}
-          </ol>
+      <PageHeader title="تقييمات العملاء" sub="يقيّم العميل من صفحة طلبه بعد التوصيل، ويظهر التقييم في المتجر بعد نشرك له." />
+      <Tabs label="حالة التقييم" items={TABS.map(([k, title]) => ({ title, href: withQuery(PATH, { status: k }), on: status === k }))} />
+      <Stack>
+        {rows.map((r) => (
+          <Card key={r.id} title={<Link href={adminProductHref(r.handle)}>{r.title}</Link>} aside={<Stars rating={r.rating} className={s.stars} />}>
+            {r.body && <p>{r.body}</p>}
+            <Sub>
+              {r.rating} من 5 · {r.name} · <Link href={`/admin/orders/${r.number}`}>{r.number}</Link> · {when(r.created_at)}
+            </Sub>
+            <div className={s.actions}>
+              {status !== "published" && <ActionForm inline action={reviewAction} hidden={{ id: r.id, status: "published" }} submit="نشر" />}
+              {status !== "hidden" && <ActionForm inline look="plain" action={reviewAction} hidden={{ id: r.id, status: "hidden" }} submit="إخفاء" />}
+            </div>
+          </Card>
+        ))}
+        {!rows.length && (
+          <Card>
+            <Empty>لا توجد تقييمات هنا.</Empty>
+          </Card>
         )}
-        <Pager page={page} pages={Math.ceil(total / REVIEWS_PER_PAGE)} href={(n) => withQuery("/admin/reviews", { status, page: n })} />
-      </section>
+      </Stack>
+      <Pager page={page} total={total} size={REVIEWS_PER_PAGE} href={(n) => withQuery(PATH, { status, page: n })} />
     </>
   );
 }

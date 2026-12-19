@@ -1,3 +1,4 @@
+import type { Product } from "@/lib/catalog";
 import raw from "./content.json";
 import empty from "./empty-collections.json";
 
@@ -12,21 +13,6 @@ export interface MenuNode extends Link {
 export interface Tile extends Link {
   image: string | null;
 }
-export interface Product {
-  title: string;
-  href: string;
-  handle: string | null;
-  vendor: string | null;
-  image: string | null;
-  hoverImage: string | null;
-  price: string;
-  compareAt: string | null;
-  salePercent: number | null;
-  rating: number | null;
-  reviews: number;
-  /** false = sold out; missing on the home page's hand-picked products */
-  available?: boolean;
-}
 export interface ProductSection {
   heading: string;
   items: Product[];
@@ -40,6 +26,15 @@ export interface Article {
   excerpt: string;
   image: string | null;
 }
+export interface Rescue {
+  pill: string;
+  heading: string;
+  body: string;
+  points: string[];
+  cta: Link;
+  image: string;
+  imageAlt: string;
+}
 export interface SiteContent {
   header: { logo: string; flag: string | null; animals: MenuNode[]; nav: MenuNode[] };
   animals: { heading: string; items: Tile[] };
@@ -47,6 +42,7 @@ export interface SiteContent {
   deals: ProductSection;
   dogFood: ProductSection;
   catFood: ProductSection;
+  rescue: Rescue;
   horseHealth: ProductSection;
   brands: { heading: string; items: Tile[] };
   blog: { heading: string; items: Article[] };
@@ -61,7 +57,7 @@ export interface SiteContent {
 }
 
 /** Pages that depend on customer accounts, which this store does not have. */
-const NO_PAGE = ["/pages/animal-rescuers", "/pages/joy-loyalty-page", "/pages/delete-account"];
+const NO_PAGE = ["/pages/joy-loyalty-page", "/pages/delete-account"];
 const hidden = new Set([...NO_PAGE, ...empty.map((h) => `/collections/${encodeURIComponent(h)}`)]);
 const works = (l: Link) => !hidden.has(l.href) && !hidden.has(encodeURI(decodeURI(l.href)));
 /** Leaves out links to collections that have no products yet (written by scripts/build_site_data.py). */

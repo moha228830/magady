@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Listing, PageHeading } from "@/components/sites/shopivet/Listing";
+import { SubCollections } from "@/components/sites/shopivet/SubCollections";
 import { collectionCards, decodeHandle, getCards, getCollection, listCards, parseListQuery, saleCards } from "@/lib/catalog";
 import { withLive } from "@/server/live-catalog";
 
@@ -34,6 +35,7 @@ export default async function CollectionPage({ params, searchParams }: Props) {
   return (
     <>
       <PageHeading title={title} crumbs={[{ title }]} count={result.total} />
+      <SubCollections handle={handle} />
       <Listing
         result={result}
         q={q}

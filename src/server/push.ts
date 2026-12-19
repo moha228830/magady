@@ -24,13 +24,16 @@ async function vapidKeys(db: Db) {
 
 export const pushPublicKey = async (db: Db) => (await vapidKeys(db)).publicKey;
 
+/** The push services of Chrome/Edge/Samsung, Firefox, Windows and Safari. The server contacts no other address. */
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /\.notify\.windows\.com$/, /(^|\.)push\.apple\.com$/];
+
 /** Checks what the browser sent before it is stored and later contacted. */
 export function parsePushTarget(raw: string): PushTarget | null {
   try {
     const t = JSON.parse(raw) as PushTarget;
     const url = new URL(t.endpoint);
     const ok =
-      url.protocol === "https:" && !url.port && t.endpoint.length < 1000 &&
+      url.protocol === "https:" && !url.port && PUSH_HOSTS.some((h) => h.test(url.hostname)) && t.endpoint.length < 1000 &&
       /^[\w-]{80,100}=*$/.test(t.keys.p256dh) && /^[\w-]{16,40}=*$/.test(t.keys.auth);
     return ok ? { endpoint: t.endpoint, keys: { p256dh: t.keys.p256dh, auth: t.keys.auth } } : null;
   } catch {

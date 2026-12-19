@@ -7,6 +7,7 @@ import {
   DEALS_LAYOUT,
   HealthGrid,
   ProductSection,
+  Rescuers,
   TrustStrip,
   WhatsAppCta,
   WhyShopivet,
@@ -46,6 +47,7 @@ export default async function Home() {
       <WhatsAppCta />
       <ProductSection data={dogFood} />
       <ProductSection data={catFood} />
+      <Rescuers />
       <ProductSection data={horseHealth} />
       <Brands />
       <Blog />

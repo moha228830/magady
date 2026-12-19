@@ -1,28 +1,32 @@
 import { randomBytes } from "node:crypto";
-import { normalizePhone, type OrderRequest } from "../lib/order-input.ts";
-import type { OrderStatus } from "../lib/order-status.ts";
+import type { DiscountProblem } from "../domain/discounts.ts";
+import { normalizePhone, type OrderRequest } from "../domain/order-input.ts";
+import type { OrderStatus } from "../domain/order-status.ts";
 import type { Db, Queryable } from "./db.ts";
+import { spendDiscount } from "./discounts.ts";
 
 /** Open orders one phone may place per hour: COD holds stock, so this limits fake orders. */
 export const MAX_ORDERS_PER_HOUR = 5;
 
-export type OrderProblem = "unavailable" | "price_changed" | "too_many";
+export type OrderProblem = "unavailable" | "price_changed" | "too_many" | "discount";
 export class OrderError extends Error {
   code: OrderProblem;
   products: { title: string; left: number }[];
-  constructor(code: OrderProblem, products: { title: string; left: number }[] = []) {
+  discount?: DiscountProblem;
+  constructor(code: OrderProblem, more: { products?: { title: string; left: number }[]; discount?: DiscountProblem } = {}) {
     super(code);
     this.code = code;
-    this.products = products;
+    this.products = more.products ?? [];
+    this.discount = more.discount;
   }
 }
 
 /** Units a customer can order; NULL = not counted, so no limit. A count overrides the catalog's flag. */
-const FREE = `CASE WHEN price_fils IS NULL THEN 0 WHEN stock IS NOT NULL THEN stock - reserved
+const FREE = `CASE WHEN price_fils IS NULL OR hidden THEN 0 WHEN stock IS NOT NULL THEN stock - reserved
   WHEN available THEN NULL ELSE 0 END`;
 
 /**
- * Places a cash-on-delivery order in one transaction: reserve stock, price from the database, save.
+ * Places a cash-on-delivery order in one transaction: reserve stock, price and discount from the database, save.
  * Repeating a request key returns the first order instead of creating another.
  */
 export async function placeOrder(db: Db, req: OrderRequest): Promise<{ number: string; token: string; replayed?: true }> {
@@ -47,18 +51,18 @@ export async function placeOrder(db: Db, req: OrderRequest): Promise<{ number: s
 
     // a fixed lock order keeps two overlapping orders from deadlocking
     const lines = [...req.lines].sort((a, b) => (a.h < b.h ? -1 : 1));
-    const items: { handle: string; title: string; sku: string; image: string | null; unit_fils: number; qty: number }[] = [];
+    const items: { handle: string; title: string; sku: string; image: string | null; unit_fils: number; compare_fils: number | null; qty: number }[] = [];
     const missing: { title: string; left: number }[] = [];
     for (const l of lines) {
-      const [p] = await q.query<{ title: string; sku: string; image: string | null; price_fils: number }>(
+      const [p] = await q.query<{ title: string; sku: string; image: string | null; price_fils: number; compare_fils: number | null }>(
         `UPDATE products SET reserved = reserved + $2
-         WHERE handle = $1 AND price_fils IS NOT NULL
+         WHERE handle = $1 AND price_fils IS NOT NULL AND NOT hidden
            AND CASE WHEN stock IS NULL THEN available ELSE stock - reserved >= $2 END
-         RETURNING title, sku, image, price_fils`,
+         RETURNING title, sku, image, price_fils, compare_fils`,
         [l.h, l.q],
       );
       if (p) {
-        items.push({ handle: l.h, title: p.title, sku: p.sku, image: p.image, unit_fils: p.price_fils, qty: l.q });
+        items.push({ handle: l.h, title: p.title, sku: p.sku, image: p.image, unit_fils: p.price_fils, compare_fils: p.compare_fils, qty: l.q });
       } else {
         const [row] = await q.query<{ title: string; left: number }>(
           `SELECT title, ${FREE} AS left FROM products WHERE handle = $1`,
@@ -67,17 +71,24 @@ export async function placeOrder(db: Db, req: OrderRequest): Promise<{ number: s
         missing.push(row ?? { title: l.h, left: 0 });
       }
     }
-    if (missing.length) throw new OrderError("unavailable", missing); // rolls every reservation back
+    if (missing.length) throw new OrderError("unavailable", { products: missing }); // rolls every reservation back
 
     const subtotal = items.reduce((sum, i) => sum + i.unit_fils * i.qty, 0);
     const shipping = await getShippingFils(q);
     if (subtotal !== req.expectedFils || shipping !== req.expectedShippingFils) throw new OrderError("price_changed");
+    const discount = req.code ? await spendDiscount(q, { code: req.code, phone, lines: items }) : null;
+    if (discount && "problem" in discount) throw new OrderError("discount", { discount: discount.problem });
+    if ((discount?.fils ?? 0) !== req.expectedDiscountFils) throw new OrderError("price_changed");
 
     const d = req.delivery;
     const [order] = await q.query<{ id: string; number: string; token: string }>(
-      `INSERT INTO orders (token, request_key, name, phone, emirate, address, notes, subtotal_fils, shipping_fils)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id, number, token`,
-      [randomBytes(24).toString("base64url"), req.key, d.name.trim(), phone, d.emirate, d.address.trim(), d.notes.trim(), subtotal, shipping],
+      `INSERT INTO orders (token, request_key, name, phone, emirate, address, notes, subtotal_fils, shipping_fils,
+         discount_code, discount_fils)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id, number, token`,
+      [
+        randomBytes(24).toString("base64url"), req.key, d.name.trim(), phone, d.emirate, d.address.trim(), d.notes.trim(),
+        subtotal, shipping, discount?.code ?? null, discount?.fils ?? 0,
+      ],
     );
     await q.query(
       `INSERT INTO order_items (order_id, handle, title, sku, image, unit_fils, qty)
@@ -100,13 +111,15 @@ export interface SavedOrder {
   address: string;
   notes: string;
   subtotal_fils: number;
+  discount_code: string | null;
+  discount_fils: number;
   shipping_fils: number | null;
   items: { handle: string; title: string; sku: string; image: string | null; unit_fils: number; qty: number }[];
 }
 
 export async function getOrderByToken(db: Db, token: string): Promise<SavedOrder | null> {
   const [o] = await db.query<Omit<SavedOrder, "items">>(
-    `SELECT id, number, status, name, phone, emirate, address, notes, subtotal_fils, shipping_fils
+    `SELECT id, number, status, name, phone, emirate, address, notes, subtotal_fils, discount_code, discount_fils, shipping_fils
      FROM orders WHERE token = $1`,
     [token],
   );

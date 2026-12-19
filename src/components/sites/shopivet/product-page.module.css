@@ -4,6 +4,21 @@
   margin-bottom: 30px;
   background: #f6f6f8;
 }
+.bcRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bcAll {
+  flex: none;
+  color: #222;
+}
+.bcAll svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -252,6 +267,87 @@ button.orderBtn {
   fill: currentColor;
 }
 
+.secure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #555;
+}
+.secure svg {
+  width: 16px;
+  height: 16px;
+  color: #01a652;
+}
+.share {
+  display: flex;
+  gap: 22px;
+  margin: 24px 0;
+}
+.share a {
+  color: #444;
+}
+.share a:hover {
+  color: #01a652;
+}
+.share svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* the bar that follows the page once the main button is out of sight (source: hdt-sticky-btn-atc, 86px) */
+.bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  height: 86px;
+  padding-inline: 15px;
+  box-sizing: border-box;
+  background: #fff;
+  box-shadow: 0 -1px 8px rgb(0 0 0 / 0.1);
+}
+.bar[hidden] {
+  display: none;
+}
+.bar img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+.bar .orderBtn {
+  flex: 0 1 220px;
+}
+.barPrice {
+  color: #0f7a3e;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 1149px) {
+  .bar {
+    bottom: 55px;
+    height: 64px;
+    gap: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .bar .qty {
+    display: none;
+  }
+  .bar img {
+    width: 44px;
+    height: 44px;
+  }
+  .bar .orderBtn {
+    flex: 1;
+  }
+}
 .ship {
   margin: 0 0 20px;
   font-size: 13px;

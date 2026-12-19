@@ -4,9 +4,11 @@ import { BASE } from "@/lib/base-path";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
-import { EMIRATES, validateDelivery, type Delivery, type DeliveryErrors } from "@/lib/order-input";
+import { EMIRATES, validateDelivery, type Delivery, type DeliveryErrors } from "@/domain/order-input";
+import { DISCOUNT_PROBLEMS, type DiscountProblem } from "@/domain/discounts";
 import { cart, money, shippingNote, useCartItems, useCartLines } from "./cart-store";
 import { EmptyCart } from "./CartLines";
+import { CouponField, linesKey, type Coupon } from "./CouponField";
 import { OrderLines } from "./OrderLines";
 import s from "./cart.module.css";
 
@@ -21,14 +23,16 @@ function newKey(): string {
 
 const EMPTY: Delivery = { name: "", phone: "", emirate: "", address: "", notes: "" };
 
-type Refusal = { error?: string; fields?: Errors; products?: { title: string; left: number }[] };
+type Refusal = { error?: string; discount?: DiscountProblem; fields?: Errors; products?: { title: string; left: number }[] };
 function explain(r: Refusal): string {
   if (r.error === "unavailable")
     return (r.products ?? [])
       .map((p) => (p.left > 0 ? `المتاح من «${p.title}» هو ${p.left} فقط.` : `«${p.title}» لم يعد متوفراً.`))
       .concat("عدّل السلة ثم أعد الإرسال.")
       .join(" ");
+  if (r.discount) return DISCOUNT_PROBLEMS[r.discount];
   if (r.error === "price_changed") return "تغيّر سعر منتج أو رسوم الشحن. راجع المجموع الجديد ثم أعد الإرسال.";
+  if (r.error === "busy") return "طلبات كثيرة من شبكتك. انتظر قليلاً ثم حاول مرة أخرى، أو اطلب عبر واتساب.";
   if (r.error === "too_many") return "لديك عدة طلبات بانتظار التأكيد. انتظر تواصل المتجر معك قبل إرسال طلب جديد.";
   return "تعذّر تسجيل الطلب. سلتك محفوظة، حاول مرة أخرى.";
 }
@@ -42,11 +46,13 @@ export function Checkout() {
   const [errors, setErrors] = useState<Errors>({});
   const [problem, setProblem] = useState<string | null>(null);
   const [stage, setStage] = useState<"form" | "sending" | "placed">("form");
+  const [coupon, setCoupon] = useState<Coupon | null>(null);
   // one key per checkout: pressing twice or retrying after a lost reply cannot order twice
   const requestKey = useRef<string | null>(null);
 
   const buyable = items.filter((i) => i.data?.available && i.data.price != null);
   const skipped = items.length - buyable.length;
+  const off = coupon && coupon.lines === linesKey(buyable.map((i) => i.line)) ? coupon.fils / 100 : 0;
   const set = (k: keyof Delivery) => (e: { target: { value: string } }) =>
     setF((v) => ({ ...v, [k]: e.target.value }));
 
@@ -75,6 +81,8 @@ export function Checkout() {
           lines: buyable.map((i) => i.line),
           expectedFils: Math.round(subtotal * 100),
           expectedShippingFils: shipping == null ? null : Math.round(shipping * 100),
+          code: off ? coupon!.code : null,
+          expectedDiscountFils: Math.round(off * 100),
           delivery: f,
         }),
       });
@@ -87,7 +95,10 @@ export function Checkout() {
       }
       if (data.fields) showErrors(data.fields);
       else setProblem(explain(data));
-      if (res.status === 409) refresh();
+      if (res.status === 409) {
+        setCoupon(null); // it was worked out for the old prices
+        refresh();
+      }
     } catch {
       setProblem(explain({}));
     }
@@ -179,9 +190,29 @@ export function Checkout() {
             {skipped} منتج غير متوفر في سلتك ولن يدخل في الطلب. <Link href="/cart">راجع السلة</Link>
           </p>
         )}
+        <CouponField
+          key={coupon?.code ?? "none"}
+          coupon={off ? coupon : null}
+          phone={f.phone}
+          lines={buyable.map((i) => i.line)}
+          disabled={loading || stage === "sending" || !buyable.length}
+          onChange={setCoupon}
+        />
+        {off > 0 && (
+          <>
+            <div className={s.totalRow}>
+              <span>المجموع الفرعي</span>
+              <span>{money(subtotal)}</span>
+            </div>
+            <div className={`${s.totalRow} ${s.saving}`}>
+              <span>الخصم</span>
+              <span>−{money(off)}</span>
+            </div>
+          </>
+        )}
         <div className={`${s.totalRow} ${s.grand}`}>
-          <span>{shipping == null ? "المجموع الفرعي" : "الإجمالي مع الشحن"}</span>
-          <strong>{loading ? "…" : money(subtotal + (shipping ?? 0))}</strong>
+          <span>{shipping != null ? "الإجمالي مع الشحن" : off ? "الإجمالي بدون الشحن" : "المجموع الفرعي"}</span>
+          <strong>{loading ? "…" : money(subtotal - off + (shipping ?? 0))}</strong>
         </div>
         <p className={s.note}>{shippingNote(shipping)}</p>
         {problem && (

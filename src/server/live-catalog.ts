@@ -2,13 +2,14 @@ import type { Card } from "@/lib/catalog";
 import { getDb } from "./db";
 
 /**
- * What changed since the catalog export: stock counts, prices set by the merchant, and reviews. Pages list
+ * What changed since the catalog export: hidden products, stock counts, prices set by the merchant, and reviews. Pages list
  * products from ./data and lay this over them. Kept for a few seconds; an order always checks the database.
  */
 const KEEP_MS = 10_000;
 interface Live {
   handle: string;
   free: boolean | null;
+  hidden: boolean;
   price_set: boolean;
   price_fils: number | null;
   compare_fils: number | null;
@@ -19,12 +20,12 @@ const store = globalThis as unknown as { svLive?: { at: number; map: Promise<Map
 
 async function load() {
   const rows = await (await getDb()).query<Live>(
-    `SELECT handle, stock > reserved AS free, price_set, price_fils, compare_fils, r.rating, r.reviews
+    `SELECT handle, stock > reserved AS free, hidden, price_set, price_fils, compare_fils, r.rating, r.reviews
      FROM products LEFT JOIN (
        SELECT handle, avg(rating)::float8 AS rating, count(*)::int AS reviews
        FROM reviews WHERE status = 'published' GROUP BY handle
      ) r USING (handle)
-     WHERE stock IS NOT NULL OR price_set OR r.reviews IS NOT NULL`,
+     WHERE stock IS NOT NULL OR price_set OR hidden OR r.reviews IS NOT NULL`,
   );
   return new Map(rows.map((r) => [r.handle, r]));
 }
@@ -49,7 +50,7 @@ const dirhams = (fils: number | null) => (fils == null ? null : fils / 100);
 export async function withLive(cards: Card[]): Promise<Card[]> {
   const map = await changes();
   if (!map.size) return cards;
-  return cards.map((c) => {
+  return cards.filter((c) => !map.get(c.h)?.hidden).map((c) => {
     const l = map.get(c.h);
     if (!l) return c;
     return {
@@ -63,11 +64,13 @@ export async function withLive(cards: Card[]): Promise<Card[]> {
   });
 }
 
+/** The product as it is sold now, or null when the merchant hid it. */
 export async function liveProduct<T extends { handle: string; price: number | null; compareAt: number | null; available: boolean }>(
   p: T,
-): Promise<T> {
+): Promise<T | null> {
   const l = (await changes()).get(p.handle);
   if (!l) return p;
+  if (l.hidden) return null;
   return {
     ...p,
     available: l.free ?? p.available,

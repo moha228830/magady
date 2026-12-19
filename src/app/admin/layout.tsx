@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import s from "./admin.module.css";
+import theme from "./_ui/theme.module.css";
 
 export const metadata: Metadata = {
   title: { default: "لوحة التحكم", template: "%s | لوحة التحكم" },
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <div className={s.shell}>{children}</div>;
+  return <div className={theme.theme}>{children}</div>;
 }

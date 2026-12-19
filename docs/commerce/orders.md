@@ -19,13 +19,21 @@
 3. Cash is recorded separately from delivery.
 4. A shelf count cannot be lower than what open orders reserve. Counted products override the catalog's available flag.
 5. A step sent from an outdated page is refused.
-6. One login, from ADMIN_EMAIL and ADMIN_PASSWORD_HASH (`npm run admin:password`). Sessions last 12 hours; 5 wrong
-   passwords lock the login for 5 minutes. Every page, action and export checks the session itself.
+6. One login, from ADMIN_EMAIL and ADMIN_PASSWORD_HASH (`npm run admin:password`). Sessions last 12 hours; 5 tries
+   with a wrong password lock that address for 5 minutes. Every page, action and export checks the session itself.
 
 ## Prices, reviews, alerts (checked in `tests/store.test.ts`)
 1. A price set in the dashboard is what customers see and pay, and a catalog import leaves it alone.
 2. Only a delivered product can be reviewed, once, from the order's page. The merchant publishes it. First name only.
 3. A new order rings while the dashboard is open and notifies every registered device. The message has no customer data.
+
+## Discounts, rescuers, catalog (checked in `tests/dashboard.test.ts`)
+1. The server works out a discount. If it differs from what the customer saw, the order is refused. Delivery is never discounted.
+2. A percentage does not add to a sale price unless the code says so: the better of the two applies.
+3. An order uses a code once; cancelling gives the use back. Parallel orders cannot share the last use.
+4. A rescuer's code is 10%, permanent, and works only with the approved phone number. Withdrawing approval stops it.
+5. A hidden product leaves the store and cannot be ordered. Every change of a count is logged with its reason.
+6. Sales in reports: products after discount, without delivery, cancelled or returned orders, on the UAE day of the order.
 
 ## Open
 - Stock counts are unknown (the public catalog has no quantities). `stock = NULL` means "not counted": only the

@@ -1,37 +1,24 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
 import { after, before, beforeEach, test } from "node:test";
-import { normalizePhone, parseOrderRequest, validateDelivery, type OrderRequest } from "../src/lib/order-input.ts";
-import { importProducts, migrate, openPglite, openPostgres, type Db } from "../src/server/db.ts";
+import { normalizePhone, parseOrderRequest, validateDelivery } from "../src/domain/order-input.ts";
+import { importProducts, type Db } from "../src/server/db.ts";
 import { getOrderByToken, getProductRows, MAX_ORDERS_PER_HOUR, OrderError, placeOrder } from "../src/server/orders.ts";
+import { emptyDb, openTestDb, testOrder as req, testProduct } from "./setup.ts";
 
-// TEST_DATABASE_URL must be an empty throw-away database; the default is in-memory PostgreSQL.
 let db: Db;
-const product = (handle: string, price_fils: number | null, available = true) => ({
-  handle, title: `T ${handle}`, sku: `S-${handle}`, image: null, price_fils, compare_fils: null, available,
-});
+const product = (handle: string, price_fils: number | null, available = true) => testProduct(handle, { price_fils, available });
 const SEED = [product("a", 15840), product("b", 28875), product("off", 1000, false), product("noprice", null)];
 
 before(async () => {
-  db = process.env.TEST_DATABASE_URL ? await openPostgres(process.env.TEST_DATABASE_URL) : await openPglite();
-  await migrate(db);
+  db = await openTestDb();
 });
 after(() => db.close());
 beforeEach(async () => {
-  await db.exec("DELETE FROM orders; DELETE FROM products");
+  await emptyDb(db);
   await importProducts(db, SEED);
   await db.query("UPDATE products SET stock = 5 WHERE handle = 'a'");
 });
 
-let n = 0;
-const req = (lines: OrderRequest["lines"], expectedFils: number, over: Partial<OrderRequest> = {}): OrderRequest => ({
-  key: randomUUID(),
-  lines,
-  expectedFils,
-  expectedShippingFils: null,
-  delivery: { name: "عميل تجريبي", phone: `050${String(++n).padStart(7, "0")}`, emirate: "دبي", address: "عنوان تجريبي", notes: "" },
-  ...over,
-});
 const reserved = async (h: string) =>
   (await db.query<{ reserved: number }>("SELECT reserved FROM products WHERE handle = $1", [h]))[0].reserved;
 const orderCount = async () => (await db.query<{ n: number }>("SELECT count(*)::int AS n FROM orders"))[0].n;

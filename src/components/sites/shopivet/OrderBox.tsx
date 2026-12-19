@@ -1,13 +1,30 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { cart } from "./cart-store";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { cart, MAX_QTY } from "./cart-store";
 import { CartIcon, HeartIcon, WhatsAppIcon } from "./icons";
 import { useWishlist } from "./ProductCard";
+import { loaderFor } from "./shopify-image";
 import s from "./product-page.module.css";
 
 const WA_NUMBER = "971502907064";
+
+function Quantity({ title, qty, onChange }: { title: string; qty: number; onChange: (n: number) => void }) {
+  const set = (n: number) => onChange(Math.min(MAX_QTY, Math.max(1, n || 1)));
+  return (
+    <div className={s.qty}>
+      <button type="button" onClick={() => set(qty - 1)} aria-label={`تقليل الكمية لـ ${title}`}>
+        −
+      </button>
+      <input type="number" min={1} max={MAX_QTY} value={qty} onChange={(e) => set(parseInt(e.target.value, 10))} aria-label="الكمية" />
+      <button type="button" onClick={() => set(qty + 1)} aria-label={`زيادة الكمية لـ ${title}`}>
+        +
+      </button>
+    </div>
+  );
+}
 
 /** Quantity, add to cart, buy now, and a direct WhatsApp order as a fallback. */
 export function OrderBox({
@@ -15,11 +32,15 @@ export function OrderBox({
   title,
   sku,
   available,
+  price,
+  image,
 }: {
   handle: string;
   title: string;
   sku: string;
   available: boolean;
+  price: string;
+  image: string | null;
 }) {
   const router = useRouter();
   const [qty, setQty] = useState(1);
@@ -28,23 +49,17 @@ export function OrderBox({
     .filter(Boolean)
     .join("\n");
   const href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  const box = useRef<HTMLDivElement>(null);
+  const [passed, setPassed] = useState(false);
+  useEffect(() => {
+    if (!box.current) return;
+    const o = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting && e.boundingClientRect.top < 0));
+    o.observe(box.current);
+    return () => o.disconnect();
+  }, []);
   return (
-    <div className={s.order}>
-      <div className={s.qty}>
-        <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label={`تقليل الكمية لـ ${title}`}>
-          −
-        </button>
-        <input
-          type="number"
-          min={1}
-          value={qty}
-          onChange={(e) => setQty(Math.max(1, parseInt(e.target.value, 10) || 1))}
-          aria-label="الكمية"
-        />
-        <button type="button" onClick={() => setQty((q) => q + 1)} aria-label={`زيادة الكمية لـ ${title}`}>
-          +
-        </button>
-      </div>
+    <div className={s.order} ref={box}>
+      <Quantity title={title} qty={qty} onChange={setQty} />
       {available ? (
         <button type="button" className={s.orderBtn} onClick={() => cart.add(handle, qty)}>
           <CartIcon />
@@ -80,6 +95,16 @@ export function OrderBox({
             <WhatsAppIcon />
             أو اطلب عبر واتساب
           </a>
+        </div>
+      )}
+      {available && (
+        <div className={s.bar} hidden={!passed}>
+          {image && <Image src={image} loader={loaderFor(image)} alt="" width={60} height={60} />}
+          <span className={s.barPrice}>{price}</span>
+          <Quantity title={title} qty={qty} onChange={setQty} />
+          <button type="button" className={s.orderBtn} onClick={() => cart.add(handle, qty)}>
+            أضف إلى السلة
+          </button>
         </div>
       )}
     </div>

@@ -1,147 +1,120 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { productHref } from "@/lib/catalog";
-import { STATUS_LABELS } from "@/lib/order-status";
+import { formatFils, plainFils } from "@/domain/numbers";
+import { NEXT_STATUS, orderTotal, STATUS_LABELS } from "@/domain/order-status";
 import { getOrder } from "@/server/admin-orders";
-import { getDb } from "@/server/db";
-import s from "../../../admin.module.css";
-import { OrderSteps, PaidForm } from "../../../forms";
-import { requireAdmin } from "../../../session";
-import { aed, StatusBadge, when } from "../../../ui";
+import { whatsApp, when } from "../../../_lib/format";
+import { requireAdmin } from "../../../_lib/session";
+import { ActionForm, Field } from "../../../_ui/form";
+import { Badge, Card, Facts, Hint, LinkButton, Log, PageHeader, Split, Stack, StatusBadge, Table } from "../../../_ui/kit";
+import { ProductName } from "../../../_ui/ProductName";
+import { noteAction, paidAction } from "../actions";
+import { OrderSteps } from "./OrderSteps";
+import { OrderSums } from "./OrderSums";
 
-export default async function AdminOrderPage({ params }: { params: Promise<{ number: string }> }) {
-  await requireAdmin();
-  const o = await getOrder(await getDb(), (await params).number);
+const EVENTS = { ...STATUS_LABELS, pending: "وصول الطلب", paid: "استلام المبلغ", note: "ملاحظة" };
+type Props = { params: Promise<{ number: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  return { title: `طلب ${(await params).number}` };
+}
+
+export default async function OrderPage({ params }: Props) {
+  const db = await requireAdmin();
+  const o = await getOrder(db, (await params).number);
   if (!o) notFound();
-  const total = aed(o.subtotal_fils + (o.shipping_fils ?? 0));
+  const open = NEXT_STATUS[o.status].length > 0;
   const hello = `مرحباً ${o.name}، معك متجر شوبيفيت بخصوص طلبك رقم ${o.number}.`;
-  const canStep = ["pending", "confirmed", "shipped"].includes(o.status);
 
   return (
     <>
-      <div className={s.head}>
-        <h1>
-          طلب <bdi>{o.number}</bdi> <StatusBadge status={o.status} />
-        </h1>
-        <Link href="/admin">كل الطلبات</Link>
-      </div>
-      <div className={s.cols}>
-        <div className={s.column}>
-          <section className={s.card}>
-            <h2>المنتجات</h2>
-            <table className={s.table}>
-              <thead>
-                <tr>
-                  <th>المنتج</th>
-                  <th>الكمية</th>
-                  <th>السعر</th>
-                  <th>الإجمالي</th>
-                </tr>
-              </thead>
-              <tbody>
-                {o.items.map((i) => (
-                  <tr key={i.handle}>
-                    <td className={`${s.title} ${s.wide}`}>
-                      <Link href={productHref(i.handle)} target="_blank">
-                        {i.title}
-                      </Link>
-                      {i.sku && (
-                        <span className={s.sub}>
-                          <bdi>{i.sku}</bdi>
-                        </span>
-                      )}
-                      {i.stock != null && canStep && <span className={s.sub}>على الرف: {i.stock}</span>}
-                    </td>
-                    <td className={s.num}>
-                      <span className={s.phoneOnly}>الكمية: </span>
-                      {i.qty}
-                    </td>
-                    <td className={s.num}>{aed(i.unit_fils)}</td>
-                    <td className={`${s.num} ${s.wide}`}>
-                      <span className={s.phoneOnly}>الإجمالي: </span>
-                      {aed(i.unit_fils * i.qty)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className={s.total}>
-              <span>المجموع الفرعي</span>
-              <span>{aed(o.subtotal_fils)}</span>
-            </div>
-            <div className={s.total}>
-              <span>الشحن</span>
-              <span>{o.shipping_fils == null ? "لم يُحدَّد بعد" : aed(o.shipping_fils)}</span>
-            </div>
-            <div className={`${s.total} ${s.grand}`}>
-              <span>المطلوب عند الاستلام</span>
-              <span>{total}</span>
-            </div>
-          </section>
-          <section className={s.card}>
-            <h2>سجل الطلب</h2>
-            <ol className={s.log}>
-              {o.events.map((e, i) => (
-                <li key={i}>
-                  {e.what === "paid" ? "استلام المبلغ" : e.what === "pending" ? "وصول الطلب" : STATUS_LABELS[e.what]}
-                  {e.note && `: ${e.note}`}
-                  <span className={s.sub}>{when(e.at)}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </div>
-
-        <div className={`${s.column} ${s.side}`}>
-          {canStep && (
-            <section className={s.card}>
-              <h2>الخطوة التالية</h2>
-              <OrderSteps
-                key={o.status}
-                number={o.number}
-                status={o.status}
-                shipping={o.shipping_fils == null ? "" : (o.shipping_fils / 100).toString()}
-              />
-            </section>
+      <PageHeader
+        title={
+          <>
+            طلب <bdi>{o.number}</bdi> <StatusBadge status={o.status} />
+          </>
+        }
+        sub={when(o.created_at)}
+      >
+        <LinkButton href={whatsApp(o.phone, hello)} external>
+          واتساب العميل
+        </LinkButton>
+        <LinkButton href={`/admin/orders/${o.number}/print`}>بيان للطباعة</LinkButton>
+        <LinkButton href="/admin/orders">كل الطلبات</LinkButton>
+      </PageHeader>
+      <Split>
+        <Stack>
+          <Card title="المنتجات">
+            <Table
+              head={["المنتج", "الكمية", "السعر", "الإجمالي"]}
+              rows={o.items.map((i) => ({
+                key: i.handle,
+                cells: [
+                  <ProductName
+                    key="name"
+                    {...i}
+                    sub={
+                      <>
+                        {i.sku && <bdi>{i.sku}</bdi>}
+                        {i.stock != null && open && ` · على الرف: ${i.stock}`}
+                      </>
+                    }
+                  />,
+                  i.qty,
+                  formatFils(i.unit_fils),
+                  formatFils(i.unit_fils * i.qty),
+                ],
+              }))}
+            />
+            <OrderSums order={o} />
+          </Card>
+          <Card title="سجل الطلب">
+            <Log
+              rows={o.events.map((e, i) => ({
+                key: String(i),
+                title: `${EVENTS[e.what]}${e.note && `: ${e.note}`}`,
+                sub: when(e.at),
+              }))}
+            />
+          </Card>
+        </Stack>
+        <Stack>
+          {open && (
+            <Card title="الخطوة التالية">
+              <OrderSteps key={o.status} number={o.number} status={o.status} shipping={plainFils(o.shipping_fils)} />
+            </Card>
           )}
           {o.status === "delivered" && (
-            <section className={s.card}>
-              <h2>التحصيل</h2>
-              {o.payment_status === "paid" ? <p className={s.ok}>المبلغ اتحصّل.</p> : <PaidForm number={o.number} total={total} />}
-            </section>
-          )}
-          <section className={s.card}>
-            <h2>العميل</h2>
-            <dl className={s.facts}>
-              <dt>الاسم</dt>
-              <dd>{o.name}</dd>
-              <dt>الجوال</dt>
-              <dd>
-                <a href={`tel:${o.phone}`}>
-                  <bdi dir="ltr">{o.phone}</bdi>
-                </a>
-              </dd>
-              <dt>الإمارة</dt>
-              <dd>{o.emirate}</dd>
-              <dt>العنوان</dt>
-              <dd>{o.address}</dd>
-              {o.notes && (
-                <>
-                  <dt>ملاحظات</dt>
-                  <dd>{o.notes}</dd>
-                </>
+            <Card title="التحصيل">
+              {o.payment_status === "paid" ? (
+                <Badge tone="good">تم استلام المبلغ</Badge>
+              ) : (
+                <ActionForm action={paidAction} hidden={{ number: o.number }} submit="استلمت المبلغ">
+                  <Hint>اضغط بعد أن يصلك {formatFils(orderTotal(o))} من شركة الشحن.</Hint>
+                </ActionForm>
               )}
-            </dl>
-            <a
-              href={`https://wa.me/${o.phone.slice(1)}?text=${encodeURIComponent(hello)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              راسل العميل على واتساب
-            </a>
-          </section>
-        </div>
-      </div>
+            </Card>
+          )}
+          <Card title="العميل" aside={<Link href={`/admin/customers/${o.phone.slice(1)}`}>كل طلباته</Link>}>
+            <Facts
+              rows={[
+                ["الاسم", o.name],
+                ["الجوال", <a key="tel" href={`tel:${o.phone}`}><bdi dir="ltr">{o.phone}</bdi></a>],
+                ["الإمارة", o.emirate],
+                ["العنوان", o.address],
+                ["ملاحظات", o.notes],
+              ]}
+            />
+          </Card>
+          <Card title="ملاحظة داخلية">
+            <ActionForm action={noteAction} hidden={{ number: o.number }} submit="إضافة" look="plain">
+              <Field label="الملاحظة" hint="لا تظهر للعميل.">
+                <textarea key={o.events.length} name="note" rows={2} maxLength={500} />
+              </Field>
+            </ActionForm>
+          </Card>
+        </Stack>
+      </Split>
     </>
   );
 }

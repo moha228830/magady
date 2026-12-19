@@ -1,7 +1,6 @@
+import { MAX_REVIEW, type PublicReview, type ReviewStatus } from "../domain/reviews.ts";
 import type { Db } from "./db.ts";
 
-export type ReviewStatus = "pending" | "published" | "hidden";
-export const MAX_REVIEW = 1000;
 
 /** Saves a review by someone who received the product. It shows in the store once the merchant publishes it. */
 export async function addReview(db: Db, r: { token: string; handle: string; rating: number; body: string }): Promise<boolean> {
@@ -25,14 +24,6 @@ export async function reviewedHandles(db: Db, token: string): Promise<string[]> 
   return rows.map((r) => r.handle);
 }
 
-export interface PublicReview {
-  id: string;
-  rating: number;
-  body: string;
-  /** First name only. */
-  name: string;
-  created_at: Date;
-}
 export function productReviews(db: Db, handle: string): Promise<PublicReview[]> {
   return db.query<PublicReview>(
     `SELECT r.id::text, r.rating, r.body, split_part(btrim(o.name), ' ', 1) AS name, r.created_at

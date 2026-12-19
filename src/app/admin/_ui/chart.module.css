@@ -1,0 +1,36 @@
+.wrap {
+  position: relative;
+}
+.wrap svg {
+  display: block;
+  width: 100%;
+  height: 240px;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.wrap svg:focus-visible {
+  outline: none;
+  border-radius: var(--radius-small);
+  box-shadow: var(--focus);
+}
+.wrap text {
+  fill: var(--ink-soft);
+  font-size: 11.5px;
+}
+.tip {
+  position: absolute;
+  top: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: var(--text-small);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.tip strong {
+  display: block;
+  font-size: var(--text);
+}

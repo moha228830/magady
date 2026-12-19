@@ -317,6 +317,106 @@
   }
 }
 
+/* ---------------- columns switch (source: list, 2, 3 and 4 columns; phones keep 2) ---------------- */
+.views {
+  display: none;
+}
+.views button {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid #c4ccc7;
+  background: none;
+  color: #b4bcb7;
+  cursor: pointer;
+}
+.views button[aria-pressed="true"],
+.views button:hover {
+  border-color: #222;
+  color: #444;
+}
+.views svg {
+  width: auto;
+  height: 18px;
+}
+@media (min-width: 768px) {
+  .views {
+    display: flex;
+    gap: 10px;
+  }
+  .grid[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid[data-cols="1"] article {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+  .grid[data-cols="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid[data-cols="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------------- sub-collection chips (source: .sv-subcat, verbatim values) ---------------- */
+.subs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -14px;
+  margin-bottom: 40px;
+}
+.subs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 3px 3px 12px;
+  border: 1px solid #dfe7e2;
+  border-radius: 999px;
+  background: #fff;
+  color: #1d2b22;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: border-color 0.15s;
+}
+.subs a:hover {
+  border-color: #12924a;
+}
+.subs a[aria-current] {
+  border-color: #12924a;
+  background: #12924a;
+  color: #fff;
+}
+.subs img,
+.subNoImg {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e8f3ec;
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .subs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-top: -8px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .subs a {
+    flex: none;
+  }
+}
+
 /* ---------------- toolbar ---------------- */
 .toolbar {
   display: flex;

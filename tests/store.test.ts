@@ -1,35 +1,28 @@
 import assert from "node:assert/strict";
-import { createECDH, randomBytes, randomUUID } from "node:crypto";
+import { createECDH, randomBytes } from "node:crypto";
 import { after, before, beforeEach, test } from "node:test";
 import webpush from "web-push";
-import type { OrderStatus } from "../src/lib/order-status.ts";
+import type { OrderStatus } from "../src/domain/order-status.ts";
 import { changeStatus } from "../src/server/admin-orders.ts";
-import { importProducts, migrate, openPglite, openPostgres, type Db } from "../src/server/db.ts";
+import { importProducts, type Db } from "../src/server/db.ts";
 import { setPrice } from "../src/server/inventory.ts";
 import { getProductRows, OrderError, placeOrder } from "../src/server/orders.ts";
 import { addPushTarget, notifyNewOrder, parsePushTarget, pushPublicKey } from "../src/server/push.ts";
 import { addReview, listReviews, productReviews, reviewedHandles, setReviewStatus } from "../src/server/reviews.ts";
+import { emptyDb, openTestDb, testOrder, testProduct } from "./setup.ts";
 
 let db: Db;
-const product = (handle: string, price_fils = 1000) => ({
-  handle, title: `T ${handle}`, sku: "", image: null, price_fils, compare_fils: null, available: true,
-});
+const product = (handle: string, price_fils = 1000) => testProduct(handle, { price_fils });
 before(async () => {
-  db = process.env.TEST_DATABASE_URL ? await openPostgres(process.env.TEST_DATABASE_URL) : await openPglite();
-  await migrate(db);
+  db = await openTestDb();
 });
 after(() => db.close());
 beforeEach(async () => {
-  await db.exec("DELETE FROM orders; DELETE FROM products; DELETE FROM push_subscriptions; UPDATE settings SET shipping_fils = NULL");
+  await emptyDb(db);
   await importProducts(db, [product("a"), product("b")]);
 });
 
-let n = 0;
-const place = (expectedFils: number) =>
-  placeOrder(db, {
-    key: randomUUID(), lines: [{ h: "a", q: 1 }], expectedFils, expectedShippingFils: null,
-    delivery: { name: "سارة تجريبي", phone: `052${String(++n).padStart(7, "0")}`, emirate: "دبي", address: "عنوان تجريبي", notes: "" },
-  });
+const place = (expectedFils: number) => placeOrder(db, testOrder([{ h: "a", q: 1 }], expectedFils, { to: { name: "سارة تجريبي" } }));
 
 test("a price set by the merchant is what customers pay, and survives a catalog import", async () => {
   assert.equal(await setPrice(db, "a", 800, 1200), true);
@@ -68,7 +61,7 @@ test("only a delivered product can be reviewed, once, and it shows after publish
 const device = (name: string) => {
   const key = createECDH("prime256v1");
   key.generateKeys();
-  return { endpoint: `https://push.example.com/${name}`, keys: { p256dh: key.getPublicKey("base64url"), auth: randomBytes(16).toString("base64url") } };
+  return { endpoint: `https://fcm.googleapis.com/${name}`, keys: { p256dh: key.getPublicKey("base64url"), auth: randomBytes(16).toString("base64url") } };
 };
 
 test("a new order reaches every device, and devices that left are removed", async () => {
@@ -90,7 +83,7 @@ test("a new order reaches every device, and devices that left are removed", asyn
 test("only a real push address is accepted", () => {
   const ok = device("x");
   assert.deepEqual(parsePushTarget(JSON.stringify(ok)), ok);
-  for (const endpoint of ["http://push.example.com/x", "https://push.example.com:8443/x", "nope"])
+  for (const endpoint of ["http://fcm.googleapis.com/x", "https://fcm.googleapis.com:8443/x", "nope", "https://169.254.169.254/x", "https://fcm.googleapis.com.example.com/x"])
     assert.equal(parsePushTarget(JSON.stringify({ ...ok, endpoint })), null);
   assert.equal(parsePushTarget("{}"), null);
 });

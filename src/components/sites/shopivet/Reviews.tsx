@@ -1,10 +1,18 @@
-import type { PublicReview } from "@/server/reviews";
+import type { PublicReview } from "@/domain/reviews";
 import { Stars } from "./icons";
 import s from "./content-page.module.css";
 
 const day = new Intl.DateTimeFormat("ar-AE-u-nu-latn", { dateStyle: "medium", timeZone: "Asia/Dubai" });
 
 export function Reviews({ reviews }: { reviews: PublicReview[] }) {
+  if (!reviews.length)
+    return (
+      <section className={`sv-container ${s.noReviews}`} aria-label="مراجعات العملاء">
+        <h2>مراجعات العملاء</h2>
+        <Stars rating={0} className={s.stars} />
+        <p>كن أول من يكتب مراجعة. بعد استلام طلبك، افتح رابط الطلب وقيّم المنتج.</p>
+      </section>
+    );
   const average = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
   return (
     <section className={`sv-container ${s.reviews}`} aria-label="تقييمات العملاء">

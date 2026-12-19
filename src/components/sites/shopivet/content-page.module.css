@@ -232,3 +232,83 @@
   color: #b3261e;
   font-size: 13px;
 }
+
+.noReviews {
+  margin-bottom: 60px;
+  text-align: center;
+}
+.noReviews h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+.noReviews p {
+  margin: 8px 0 0;
+  color: #56645c;
+  font-size: 14px;
+}
+
+/* ---------------- rescuers' programme ---------------- */
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0 !important;
+  list-style: none !important;
+  counter-reset: step;
+}
+.steps li {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #d6ebdf;
+  border-radius: 14px;
+  background: #f6fbf8;
+  font-size: 15px;
+  line-height: 1.7;
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0f7a3e;
+  color: #fff;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+.applyGrid {
+  display: grid;
+  gap: 0 20px;
+}
+.agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.agree input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  accent-color: #0f7a3e;
+}
+.trap {
+  position: absolute;
+  inset-inline-start: -10000px;
+}
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .applyGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .applyGrid .full {
+    grid-column: 1 / -1;
+  }
+}

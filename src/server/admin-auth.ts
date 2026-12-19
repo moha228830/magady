@@ -1,5 +1,6 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import type { Db } from "./db.ts";
+import { clearHits, withinLimit } from "./rate-limit.ts";
 
 /** One owner account, kept in the environment: ADMIN_EMAIL and ADMIN_PASSWORD_HASH (npm run admin:password). */
 export interface AdminConfig {
@@ -7,8 +8,11 @@ export interface AdminConfig {
   hash: string;
 }
 export const SESSION_HOURS = 12;
-const MAX_FAILS = 5;
-const LOCK_MINUTES = 5;
+/** Wrong tries one address has before it must wait. */
+const MAX_TRIES = 5;
+const WAIT_SECONDS = 5 * 60;
+/** Tries per hour from all addresses together: stops a distributed guess without letting one visitor lock the owner out. */
+const MAX_TRIES_TOTAL = 200;
 
 export function adminConfig(env: Record<string, string | undefined> = process.env): AdminConfig | null {
   const email = env.ADMIN_EMAIL?.trim().toLowerCase();
@@ -39,33 +43,26 @@ const credential = (c: AdminConfig) => sha(`${c.email}\n${c.hash}`);
 
 export type LoginResult = { token: string } | "wrong" | "locked";
 
-/** Five wrong tries in a row lock the form, for everyone, for five minutes. */
-export function login(db: Db, c: AdminConfig, email: string, password: string): Promise<LoginResult> {
-  return db.tx<LoginResult>(async (q) => {
-    // the row lock makes parallel guesses wait for each other
-    const [s] = await q.query<{ fails: number; locked: boolean }>(
-      "SELECT fails, COALESCE(locked_until > now(), false) AS locked FROM admin_login FOR UPDATE",
-    );
-    if (s.locked) return "locked";
-    const ok = (await verify(password.slice(0, 200), c.hash)) && email.trim().toLowerCase() === c.email;
-    if (!ok) {
-      const lock = s.fails + 1 >= MAX_FAILS;
-      await q.query("UPDATE admin_login SET fails = $1, locked_until = now() + make_interval(mins => $2::int)", [
-        lock ? 0 : s.fails + 1,
-        lock ? LOCK_MINUTES : 0,
-      ]);
-      return lock ? "locked" : "wrong";
-    }
-    await q.query("UPDATE admin_login SET fails = 0, locked_until = NULL");
-    await q.query("DELETE FROM admin_sessions WHERE expires_at < now()");
-    const token = randomBytes(32).toString("base64url");
-    await q.query(
-      `INSERT INTO admin_sessions (token_hash, credential, expires_at)
-       VALUES ($1, $2, now() + make_interval(hours => $3::int))`,
-      [sha(token), credential(c), SESSION_HOURS],
-    );
-    return { token };
-  });
+/** Tries are counted before the password is checked, so parallel guesses cannot slip through. */
+export async function login(
+  db: Db,
+  c: AdminConfig,
+  t: { email: string; password: string; address: string; device?: string },
+): Promise<LoginResult> {
+  const mine = `login:${t.address}`;
+  const allowed = (await withinLimit(db, mine, MAX_TRIES, WAIT_SECONDS)) && (await withinLimit(db, "login:all", MAX_TRIES_TOTAL, 3600));
+  if (!allowed) return "locked";
+  const ok = (await verify(t.password.slice(0, 200), c.hash)) && t.email.trim().toLowerCase() === c.email;
+  if (!ok) return "wrong";
+  await clearHits(db, mine);
+  await db.query("DELETE FROM admin_sessions WHERE expires_at < now()");
+  const token = randomBytes(32).toString("base64url");
+  await db.query(
+    `INSERT INTO admin_sessions (token_hash, credential, device, expires_at)
+     VALUES ($1, $2, $3, now() + make_interval(hours => $4::int))`,
+    [sha(token), credential(c), (t.device ?? "").slice(0, 300), SESSION_HOURS],
+  );
+  return { token };
 }
 
 export async function isSession(db: Db, c: AdminConfig, token: string | undefined): Promise<boolean> {
@@ -79,4 +76,22 @@ export async function isSession(db: Db, c: AdminConfig, token: string | undefine
 
 export async function logout(db: Db, token: string) {
   await db.query("DELETE FROM admin_sessions WHERE token_hash = $1", [sha(token)]);
+}
+
+export interface SessionRow {
+  device: string;
+  created_at: Date;
+  current: boolean;
+}
+export function listSessions(db: Db, c: AdminConfig, token: string): Promise<SessionRow[]> {
+  return db.query<SessionRow>(
+    `SELECT device, created_at, token_hash = $1 AS current FROM admin_sessions
+     WHERE credential = $2 AND expires_at > now() ORDER BY current DESC, created_at DESC`,
+    [sha(token), credential(c)],
+  );
+}
+
+/** Ends every session except the one asking. Returns how many. */
+export async function logoutOthers(db: Db, token: string): Promise<number> {
+  return (await db.query("DELETE FROM admin_sessions WHERE token_hash <> $1 RETURNING 1", [sha(token)])).length;
 }

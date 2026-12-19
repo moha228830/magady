@@ -148,6 +148,33 @@ export function ProductSection({ data, layout = SIX_LAYOUT }: { data: ProductSec
 }
 
 /* ---------------------------------------------------------------- WhatsApp CTA */
+export function Rescuers() {
+  const r = content.rescue;
+  return (
+    <Reveal className={`sv-container ${s.section}`}>
+      <section className={s.rb}>
+        <div className={s.rbImg}>
+          <Image src={r.image} alt={r.imageAlt} fill sizes="(min-width:768px) 42vw, 100vw" />
+        </div>
+        <div className={s.rbTxt}>
+          <span className={s.rbPill}>{r.pill}</span>
+          <h2>{r.heading}</h2>
+          <p>{r.body}</p>
+          <ul className={s.rbPts}>
+            {r.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <Link href={r.cta.href} className={s.rbBtn}>
+            {r.cta.title}
+            <ArrowStart width={18} height={18} />
+          </Link>
+        </div>
+      </section>
+    </Reveal>
+  );
+}
+
 export function WhatsAppCta() {
   return (
     <Reveal className={`sv-container ${s.section}`}>

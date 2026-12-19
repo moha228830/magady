@@ -6,6 +6,7 @@ import { OrderBox } from "@/components/sites/shopivet/OrderBox";
 import { ProductGallery } from "@/components/sites/shopivet/ProductGallery";
 import { Reviews } from "@/components/sites/shopivet/Reviews";
 import { ProductSection, SIX_LAYOUT } from "@/components/sites/shopivet/Sections";
+import { ShareLinks } from "@/components/sites/shopivet/ShareLinks";
 import s from "@/components/sites/shopivet/product-page.module.css";
 import {
   decodeHandle,
@@ -42,6 +43,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const exported = await load(params);
   if (!exported) notFound();
   const p = await liveProduct(exported);
+  if (!p) notFound();
   const reviews = await getDb()
     .then((db) => productReviews(db, p.handle))
     .catch(() => []);
@@ -53,10 +55,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <>
       <div className={s.bcBar}>
-        <div className="sv-container">
+        <div className={`sv-container ${s.bcRow}`}>
           <Breadcrumbs
             crumbs={[...(col ? [{ title: col.title, href: `/collections/${encodeURIComponent(col.handle)}` }] : []), { title: p.title }]}
           />
+          {col && (
+            <Link className={s.bcAll} href={`/collections/${encodeURIComponent(col.handle)}`} aria-label={`العودة إلى ${col.title}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+              </svg>
+            </Link>
+          )}
         </div>
       </div>
 
@@ -91,9 +100,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
             title={p.title}
             sku={p.sku}
             available={p.available}
+            price={formatPrice(p.price)}
+            image={p.images[0]?.src ?? null}
           />
 
-          <p className={s.ship}>🚚 التوصيل داخل الإمارات، والدفع عند الاستلام</p>
+          <p className={s.secure}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            الدفع نقداً عند الاستلام، بدون بطاقة
+          </p>
+          <p className={s.ship}>🚚 التوصيل داخل الإمارات خلال 2–3 أيام عمل</p>
 
           <dl className={s.meta}>
             {p.vendor && (
@@ -119,17 +137,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </dl>
 
           {p.html && <div className={s.desc} dangerouslySetInnerHTML={{ __html: p.html }} />}
+          <ShareLinks title={p.title} />
         </div>
       </div>
 
-      {reviews.length > 0 && <Reviews reviews={reviews} />}
-
       {related.length > 0 && (
         <ProductSection
-          data={{ heading: "قد يعجبك أيضاً", items: related.map(toProduct), viewAll: null }}
+          data={{ heading: "منتجات قد تعجبك أيضاً", items: related.map(toProduct), viewAll: null }}
           layout={SIX_LAYOUT}
         />
       )}
+
+      <Reviews reviews={reviews} />
     </>
   );
 }

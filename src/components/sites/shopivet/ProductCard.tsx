@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import type { Product } from "./content";
+import type { Product } from "@/lib/catalog";
 import { CartIcon, EyeIcon, HeartIcon, Stars } from "./icons";
 import s from "./product-card.module.css";
 import { cart } from "./cart-store";

@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
 import { after, before, beforeEach, test } from "node:test";
-import { parseFils, parseQty, type OrderStatus } from "../src/lib/order-status.ts";
-import { adminConfig, hashPassword, isSession, login, logout, type AdminConfig } from "../src/server/admin-auth.ts";
+import { parseFils, parseQty } from "../src/domain/numbers.ts";
+import type { OrderStatus } from "../src/domain/order-status.ts";
+import { adminConfig, hashPassword, isSession, listSessions, login, logout, logoutOthers, type AdminConfig } from "../src/server/admin-auth.ts";
 import { changeStatus, getOrder, listOrders, markPaid, orderTotals, setShippingFils } from "../src/server/admin-orders.ts";
-import { importProducts, migrate, openPglite, openPostgres, type Db } from "../src/server/db.ts";
-import { exportStock, importStock, listStock, parseCsv, setStock } from "../src/server/inventory.ts";
+import { parseCsv } from "../src/server/csv.ts";
+import { importProducts, type Db } from "../src/server/db.ts";
+import { exportStock, importStock, listStock, setStock } from "../src/server/inventory.ts";
 import { getProductRows, OrderError, placeOrder } from "../src/server/orders.ts";
+import { emptyDb, openTestDb, testOrder } from "./setup.ts";
 
 let db: Db;
 let conf: AdminConfig;
@@ -15,28 +17,21 @@ const product = (handle: string, available = true) => ({
 });
 
 before(async () => {
-  db = process.env.TEST_DATABASE_URL ? await openPostgres(process.env.TEST_DATABASE_URL) : await openPglite();
-  await migrate(db);
+  db = await openTestDb();
   conf = { email: "owner@example.com", hash: await hashPassword("test-only-password") };
 });
 after(() => db.close());
 beforeEach(async () => {
-  await db.exec(`DELETE FROM orders; DELETE FROM products; DELETE FROM admin_sessions;
-    UPDATE settings SET shipping_fils = NULL; UPDATE admin_login SET fails = 0, locked_until = NULL`);
+  await emptyDb(db);
   await importProducts(db, [product("a"), product("b"), product("off", false)]);
   await setStock(db, "a", 10);
 });
 
-let n = 0;
-const order = async (lines = [{ h: "a", q: 2 }, { h: "b", q: 1 }], shipping: number | null = null) => {
-  const saved = await placeOrder(db, {
-    key: randomUUID(),
-    lines,
-    expectedFils: lines.reduce((s, l) => s + l.q * 1000, 0),
-    expectedShippingFils: shipping,
-    delivery: { name: "عميل تجريبي", phone: `050${String(++n).padStart(7, "0")}`, emirate: "دبي", address: "عنوان تجريبي", notes: "" },
-  });
-  return saved.number;
+let phone = "";
+const order = async (lines = [{ h: "a", q: 2 }, { h: "b", q: 1 }], expectedShippingFils: number | null = null) => {
+  const request = testOrder(lines, lines.reduce((s, l) => s + l.q * 1000, 0), { expectedShippingFils });
+  phone = request.delivery.phone;
+  return (await placeOrder(db, request)).number;
 };
 const stock = async (h: string) =>
   (await db.query<{ stock: number | null; reserved: number }>("SELECT stock, reserved FROM products WHERE handle = $1", [h]))[0];
@@ -122,28 +117,36 @@ test("stock sheet: exported, filled in and uploaded again", async () => {
 test("searching", async () => {
   const no = await order();
   const total = async (search: string) => (await listOrders(db, { search, page: 1 })).total;
-  for (const search of [no, "عميل", `050${String(n).padStart(7, "0")}`]) assert.equal(await total(search), 1, search);
+  for (const search of [no, "عميل", phone]) assert.equal(await total(search), 1, search);
   for (const search of ["%", "لا أحد"]) assert.equal(await total(search), 0, search);
   assert.equal((await listOrders(db, { status: "shipped", page: 1 })).total, 0);
   assert.equal((await listStock(db, { search: "منتج s-a", page: 1 })).total, 1);
   assert.equal((await listStock(db, { filter: "uncounted", page: 1 })).total, 2);
 });
 
-test("login: wrong tries lock, a new password ends sessions", async () => {
-  assert.equal(await login(db, conf, "other@example.com", "test-only-password"), "wrong");
-  const r = await login(db, conf, " Owner@Example.com ", "test-only-password");
-  assert.ok(typeof r === "object");
-  assert.equal(await isSession(db, conf, r.token), true);
-  assert.equal(await isSession(db, conf, "x"), false);
-  assert.equal(await isSession(db, conf, undefined), false);
-  assert.equal(await isSession(db, { ...conf, hash: "scrypt:other" }, r.token), false);
+const signIn = (password: string, over = {}) => login(db, conf, { email: conf.email, password, address: "x", ...over });
+
+test("login: a new password ends sessions, and one session can end the others", async () => {
+  const good = "test-only-password";
+  assert.equal(await signIn(good, { email: "other@example.com" }), "wrong");
+  const r = await signIn(good, { email: " Owner@Example.com ", device: "phone" });
+  const other = await signIn(good);
+  assert.ok(typeof r === "object" && typeof other === "object");
+  for (const [token, c, ok] of [[r.token, conf, true], ["x", conf, false], [undefined, conf, false], [r.token, { ...conf, hash: "scrypt:other" }, false]] as const)
+    assert.equal(await isSession(db, c, token), ok);
+  assert.deepEqual((await listSessions(db, conf, r.token)).map((x) => [x.device, x.current]), [["phone", true], ["", false]]);
+  assert.equal(await logoutOthers(db, r.token), 1);
+  assert.deepEqual([await isSession(db, conf, r.token), await isSession(db, conf, other.token)], [true, false]);
   await logout(db, r.token);
   assert.equal(await isSession(db, conf, r.token), false);
-  const tries = await Promise.all(Array.from({ length: 6 }, () => login(db, conf, conf.email, "no")));
-  // which parallel try gets the row lock first is up to the database
-  assert.deepEqual(tries.sort().reverse(), ["wrong", "wrong", "wrong", "wrong", "locked", "locked"]);
-  assert.equal(await login(db, conf, conf.email, "test-only-password"), "locked");
   assert.equal(adminConfig({ ADMIN_EMAIL: "a@b.c", ADMIN_PASSWORD_HASH: "plain" }), null);
+});
+
+test("login: five wrong tries lock that address only", async () => {
+  const tries = await Promise.all(Array.from({ length: 7 }, () => signIn("no")));
+  assert.deepEqual(tries.sort(), ["locked", "locked", "wrong", "wrong", "wrong", "wrong", "wrong"]);
+  assert.equal(await signIn("test-only-password"), "locked");
+  assert.equal(typeof (await signIn("test-only-password", { address: "y" })), "object");
 });
 
 test("numbers", () => {

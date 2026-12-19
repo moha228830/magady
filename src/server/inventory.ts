@@ -1,5 +1,5 @@
-import { parseQty } from "../lib/order-status.ts";
-import { contains } from "./admin-orders.ts";
+import { parseQty } from "../domain/numbers.ts";
+import { contains, parseCsv, toCsv } from "./csv.ts";
 import type { Db } from "./db.ts";
 
 export const PRODUCTS_PER_PAGE = 50;
@@ -8,6 +8,8 @@ const FILTERS = {
   uncounted: "stock IS NULL",
   low: `stock - reserved BETWEEN 1 AND ${LOW_STOCK}`,
   out: "stock - reserved <= 0",
+  sale: "compare_fils > price_fils",
+  hidden: "hidden",
 };
 export type StockFilter = keyof typeof FILTERS;
 export const isStockFilter = (v: unknown): v is StockFilter => typeof v === "string" && Object.hasOwn(FILTERS, v);
@@ -20,9 +22,11 @@ export interface StockRow {
   price_fils: number | null;
   compare_fils: number | null;
   available: boolean;
+  hidden: boolean;
   stock: number | null;
   reserved: number;
 }
+const COLUMNS = "handle, title, sku, image, price_fils, compare_fils, available, hidden, stock, reserved";
 
 export async function listStock(db: Db, f: { filter?: StockFilter; search?: string; page: number }) {
   const words = (f.search ?? "").trim().split(/\s+/).filter(Boolean).slice(0, 6);
@@ -33,7 +37,7 @@ export async function listStock(db: Db, f: { filter?: StockFilter; search?: stri
   ].join(" AND ");
   const [{ n }] = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM products WHERE ${where}`, params);
   const rows = await db.query<StockRow>(
-    `SELECT handle, title, sku, image, price_fils, compare_fils, available, stock, reserved FROM products
+    `SELECT ${COLUMNS} FROM products
      WHERE ${where} ORDER BY title, handle LIMIT ${PRODUCTS_PER_PAGE} OFFSET ${(f.page - 1) * PRODUCTS_PER_PAGE}`,
     params,
   );
@@ -42,12 +46,43 @@ export async function listStock(db: Db, f: { filter?: StockFilter; search?: stri
 
 /** `stock` is what is on the shelf, including units reserved for open orders. NULL = stop counting. */
 export async function setStock(db: Db, handle: string, stock: number | null): Promise<boolean> {
-  const rows = await db.query(
-    `UPDATE products SET stock = $2::int
-     WHERE handle = $1 AND ($2::int IS NULL OR reserved <= $2::int) RETURNING handle`,
-    [handle, stock],
-  );
-  return rows.length > 0;
+  return db.tx(async (q) => {
+    const [p] = await q.query<{ stock: number | null; reserved: number }>(
+      "SELECT stock, reserved FROM products WHERE handle = $1 FOR UPDATE",
+      [handle],
+    );
+    if (!p || (stock != null && stock < p.reserved)) return false;
+    if (p.stock === stock) return true;
+    await q.query("UPDATE products SET stock = $2 WHERE handle = $1", [handle, stock]);
+    await q.query("INSERT INTO stock_moves (handle, was, now, why) VALUES ($1, $2, $3, 'count')", [handle, p.stock, stock]);
+    return true;
+  });
+}
+
+/** A hidden product disappears from the store and cannot be ordered. Its old orders stay as they were. */
+export async function setHidden(db: Db, handle: string, hidden: boolean): Promise<boolean> {
+  return (await db.query("UPDATE products SET hidden = $2 WHERE handle = $1 RETURNING handle", [handle, hidden])).length > 0;
+}
+
+export interface StockMove {
+  was: number | null;
+  now: number | null;
+  why: "count" | "sheet" | "shipped" | "returned";
+  order_number: string | null;
+  at: Date;
+}
+export async function getStockItem(db: Db, handle: string) {
+  const [product] = await db.query<StockRow>(`SELECT ${COLUMNS} FROM products WHERE handle = $1`, [handle]);
+  if (!product) return null;
+  const [moves, [sold]] = await Promise.all([
+    db.query<StockMove>("SELECT was, now, why, order_number, at FROM stock_moves WHERE handle = $1 ORDER BY id DESC LIMIT 50", [handle]),
+    db.query<{ units: number; orders: number; fils: number }>(
+      `SELECT COALESCE(sum(i.qty), 0)::int AS units, count(*)::int AS orders, COALESCE(sum(i.qty * i.unit_fils), 0)::float8 AS fils
+       FROM order_items i JOIN orders o ON o.id = i.order_id WHERE i.handle = $1 AND o.status NOT IN ('cancelled','returned')`,
+      [handle],
+    ),
+  ]);
+  return { product, moves, sold };
 }
 
 /** `compare` is the crossed-out price before a discount; it must be higher than the price. */
@@ -61,41 +96,6 @@ export async function setPrice(db: Db, handle: string, price: number, compare: n
 }
 
 /* ------------------------------------------------------------------ spreadsheet */
-
-/** Minimal CSV reader: quotes, and the separators Excel uses (comma, semicolon, tab). */
-export function parseCsv(text: string): string[][] {
-  const src = text.replace(/^\uFEFF/, "");
-  const head = src.split(/\r?\n/, 1)[0];
-  const sep = [",", ";", "\t"].reduce((a, b) => (head.split(b).length > head.split(a).length ? b : a));
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let cell = "";
-  let quoted = false;
-  const endRow = () => {
-    rows.push([...row, cell]);
-    row = [];
-    cell = "";
-  };
-  for (let i = 0; i < src.length; i++) {
-    const ch = src[i];
-    if (quoted) {
-      if (ch !== '"') cell += ch;
-      else if (src[i + 1] === '"') cell += src[++i];
-      else quoted = false;
-    } else if (ch === '"' && !cell) {
-      quoted = true;
-    } else if (ch === sep) {
-      row.push(cell);
-      cell = "";
-    } else if (ch === "\n") {
-      endRow();
-    } else if (ch !== "\r") {
-      cell += ch;
-    }
-  }
-  if (cell || row.length) endRow();
-  return rows;
-}
 
 export interface ImportReport {
   updated: number;
@@ -142,12 +142,16 @@ export async function importStock(db: Db, text: string): Promise<ImportReport | 
       if (r == null) report.problems.push({ line: w.line, product, why: "unknown" });
       else if (w.qty < r) report.problems.push({ line: w.line, product, why: "reserved" });
     }
-    const done = await q.query(
-      `UPDATE products p SET stock = r.qty FROM jsonb_to_recordset($1::jsonb) AS r(handle text, qty int)
-       WHERE p.handle = r.handle AND r.qty >= p.reserved RETURNING p.handle`,
+    const [{ n: updated }] = await q.query<{ n: number }>(
+      `WITH r AS (SELECT r.handle, r.qty, p.stock AS was FROM jsonb_to_recordset($1::jsonb) AS r(handle text, qty int)
+         JOIN products p USING (handle) WHERE r.qty >= p.reserved),
+       done AS (UPDATE products p SET stock = r.qty FROM r WHERE p.handle = r.handle),
+       log AS (INSERT INTO stock_moves (handle, was, now, why)
+         SELECT handle, was, qty, 'sheet' FROM r WHERE was IS DISTINCT FROM qty)
+       SELECT count(*)::int AS n FROM r`,
       [rows],
     );
-    report.updated = done.length;
+    report.updated = updated;
   });
   report.problems.sort((a, b) => a.line - b.line);
   return report;
@@ -156,9 +160,5 @@ export async function importStock(db: Db, text: string): Promise<ImportReport | 
 /** Every product as a sheet to fill in and upload again. */
 export async function exportStock(db: Db): Promise<string> {
   const rows = await db.query<StockRow>("SELECT handle, sku, title, stock FROM products ORDER BY title, handle");
-  const quote = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  // a leading = + - @ would run as a formula in Excel
-  const text = (v: string) => quote(/^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
-  const lines = rows.map((r) => [quote(r.handle), text(r.sku), text(r.title), r.stock ?? ""].join(","));
-  return `\uFEFF${["handle,sku,title,quantity", ...lines].join("\r\n")}\r\n`;
+  return toCsv(["handle", "sku", "title", "quantity"], rows.map((r) => [{ exact: r.handle }, r.sku, r.title, r.stock ?? ""]));
 }

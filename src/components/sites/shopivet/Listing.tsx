@@ -2,6 +2,7 @@ import { BASE } from "@/lib/base-path";
 import Link from "next/link";
 import { type ListQuery, type ListResult, SORTS, toProduct } from "@/lib/catalog";
 import { ProductCard } from "./ProductCard";
+import { ProductGrid, ViewSwitch } from "./ProductGrid";
 import { SortSelect } from "./SortSelect";
 import s from "./listing.module.css";
 
@@ -219,6 +220,7 @@ export function Listing({
               عرض {((result.page - 1) * 20 + 1).toLocaleString("en-US")}–
               {Math.min(result.page * 20, result.total).toLocaleString("en-US")} من {result.total.toLocaleString("en-US")} منتج
             </p>
+            <ViewSwitch />
             <SortSelect
               value={q.sort}
               options={SORTS.map((o) => ({ value: o.value, label: o.label, href: hrefWith(basePath, q, extra, { sort: o.value === "featured" ? null : o.value }) }))}
@@ -226,11 +228,11 @@ export function Listing({
           </div>
         )}
         {result.items.length > 0 ? (
-          <div className={s.grid}>
+          <ProductGrid>
             {result.items.map((c) => (
               <ProductCard key={c.h} product={toProduct(c)} />
             ))}
-          </div>
+          </ProductGrid>
         ) : (
           <div className={s.empty}>{empty}</div>
         )}

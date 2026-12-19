@@ -3,11 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WhatsAppIcon } from "@/components/sites/shopivet/icons";
 import { PageHeading } from "@/components/sites/shopivet/Listing";
-import { ReviewForm } from "@/components/sites/shopivet/ReviewForm";
+import { ReviewForm } from "./ReviewForm";
 import { OrderLines } from "@/components/sites/shopivet/OrderLines";
 import s from "@/components/sites/shopivet/cart.module.css";
 import { formatPrice } from "@/lib/catalog";
-import { STATUS_LABELS } from "@/lib/order-status";
+import { orderTotal, STATUS_LABELS } from "@/domain/order-status";
 import { getDb } from "@/server/db";
 import { getOrderByToken } from "@/server/orders";
 import { reviewedHandles } from "@/server/reviews";
@@ -28,7 +28,7 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
   const message = [
     `مرحباً شوبيفيت، طلبي رقم ${o.number}`,
     ...o.items.map((i) => `- ${i.title} × ${i.qty}`),
-    `المجموع الفرعي: ${fils(o.subtotal_fils)}`,
+    `المجموع بدون الشحن: ${fils(o.subtotal_fils - o.discount_fils)}`,
   ].join("\n");
 
   return (
@@ -96,13 +96,21 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
               total: fils(i.unit_fils * i.qty),
             }))}
           />
+          {o.discount_fils > 0 && (
+            <div className={`${s.totalRow} ${s.saving}`}>
+              <span>
+                خصم <bdi>{o.discount_code}</bdi>
+              </span>
+              <span>−{fils(o.discount_fils)}</span>
+            </div>
+          )}
           <div className={s.totalRow}>
             <span>الشحن</span>
             <span>{o.shipping_fils == null ? "يُحدَّد عند التأكيد" : fils(o.shipping_fils)}</span>
           </div>
           <div className={`${s.totalRow} ${s.grand}`}>
-            <span>{o.shipping_fils == null ? "المجموع الفرعي" : "الإجمالي"}</span>
-            <strong>{fils(o.subtotal_fils + (o.shipping_fils ?? 0))}</strong>
+            <span>{o.shipping_fils == null ? "الإجمالي بدون الشحن" : "الإجمالي"}</span>
+            <strong>{fils(orderTotal(o))}</strong>
           </div>
         </aside>
       </div>

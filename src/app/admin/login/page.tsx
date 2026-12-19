@@ -1,22 +1,36 @@
 import { redirect } from "next/navigation";
 import { adminConfig } from "@/server/admin-auth";
-import s from "../admin.module.css";
-import { LoginForm } from "../forms";
-import { isAdmin } from "../session";
+import { isAdmin } from "../_lib/session";
+import { ActionForm, Field } from "../_ui/form";
+import { Card } from "../_ui/kit";
+import { Brand } from "../_ui/Shell";
+import s from "../_ui/shell.module.css";
+import { loginAction } from "./actions";
+
+export const metadata = { title: "الدخول" };
 
 export default async function LoginPage() {
   if (await isAdmin()) redirect("/admin");
   return (
-    <main className={`${s.shell} ${s.login}`}>
-      <div className={s.card}>
-        <h1>لوحة تحكم شوبيفيت</h1>
-        {adminConfig() ? (
-          <LoginForm />
-        ) : (
-          <p>
-            لسه مفيش حساب. شغّل الأمر <code dir="ltr">npm run admin:password</code> في مجلد المشروع، وبعدها أعد تشغيل الموقع.
-          </p>
-        )}
+    <main className={s.login}>
+      <div>
+        <Brand />
+        <Card title="تسجيل الدخول">
+          {adminConfig() ? (
+            <ActionForm action={loginAction} submit="دخول">
+              <Field label="البريد الإلكتروني">
+                <input name="email" type="email" dir="ltr" autoComplete="username" required />
+              </Field>
+              <Field label="كلمة المرور">
+                <input name="password" type="password" dir="ltr" autoComplete="current-password" required />
+              </Field>
+            </ActionForm>
+          ) : (
+            <p>
+              لا يوجد حساب بعد. شغّل الأمر <code dir="ltr">npm run admin:password</code> في مجلد المشروع، ثم أعد تشغيل الموقع.
+            </p>
+          )}
+        </Card>
       </div>
     </main>
   );

@@ -4,10 +4,26 @@
  */
 import { createHash } from "node:crypto";
 import { readDataFile as readJson } from "./data-files";
-import type { Product } from "@/components/sites/shopivet/content";
 
 const SHARDS = 128;
 export const PAGE_SIZE = 20; // the source lists 20 products per page
+
+/** One product as its card shows it. */
+export interface Product {
+  title: string;
+  href: string;
+  handle: string | null;
+  vendor: string | null;
+  image: string | null;
+  hoverImage: string | null;
+  price: string;
+  compareAt: string | null;
+  salePercent: number | null;
+  rating: number | null;
+  reviews: number;
+  /** false = sold out; missing on the home page's hand-picked products */
+  available?: boolean;
+}
 
 /** Listing fields of one product (short keys keep cards.json small). */
 export interface Card {

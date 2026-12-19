@@ -106,4 +106,72 @@ CREATE TABLE push_subscriptions (
 );
 ALTER TABLE settings ADD COLUMN vapid_public text, ADD COLUMN vapid_private text;`,
   },
+  {
+    id: "004_dashboard",
+    sql: `
+ALTER TABLE products ADD COLUMN hidden boolean NOT NULL DEFAULT false;
+CREATE TABLE stock_moves (
+  id     bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  handle text NOT NULL REFERENCES products(handle) ON DELETE CASCADE,
+  was    integer, -- NULL = it was not counted
+  now    integer,
+  why    text NOT NULL CHECK (why IN ('count','sheet','shipped','returned')),
+  order_number text,
+  at     timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX stock_moves_handle ON stock_moves (handle, id DESC);
+
+CREATE TABLE discounts (
+  code      text PRIMARY KEY CHECK (code = upper(code)),
+  kind      text NOT NULL CHECK (kind IN ('percent','fixed')),
+  value     integer NOT NULL CHECK (value > 0),
+  combines  boolean NOT NULL DEFAULT true,
+  min_fils  integer NOT NULL DEFAULT 0 CHECK (min_fils >= 0),
+  max_uses  integer CHECK (max_uses > 0),
+  uses      integer NOT NULL DEFAULT 0 CHECK (uses >= 0),
+  once      boolean NOT NULL DEFAULT false, -- one order per phone
+  phone     text,                           -- only this customer
+  ends_on   date,                           -- last day, in the store's time zone
+  active    boolean NOT NULL DEFAULT true,
+  note      text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (kind = 'fixed' OR value <= 90),
+  CHECK (kind = 'percent' OR combines)
+);
+ALTER TABLE orders
+  ADD COLUMN discount_code text,
+  ADD COLUMN discount_fils integer NOT NULL DEFAULT 0,
+  ADD CONSTRAINT orders_discount CHECK (discount_fils BETWEEN 0 AND subtotal_fils);
+
+CREATE TABLE rescuers (
+  id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  status     text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
+  phone      text NOT NULL,
+  form       jsonb NOT NULL,
+  code       text REFERENCES discounts(code),
+  note       text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  decided_at timestamptz
+);
+CREATE UNIQUE INDEX rescuers_phone ON rescuers (phone) WHERE status IN ('pending','approved');
+
+CREATE TABLE admin_log (
+  id     bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  what   text NOT NULL,
+  target text NOT NULL DEFAULT '',
+  detail text NOT NULL DEFAULT '',
+  at     timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX admin_log_what ON admin_log (what, id DESC);
+
+CREATE TABLE rate_limits (
+  key       text PRIMARY KEY,
+  hits      integer NOT NULL,
+  resets_at timestamptz NOT NULL
+);
+DROP TABLE admin_login; -- wrong passwords are counted per address in rate_limits now
+ALTER TABLE admin_sessions
+  ADD COLUMN device text NOT NULL DEFAULT '',
+  ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();`,
+  },
 ];

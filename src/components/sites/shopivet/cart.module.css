@@ -619,3 +619,40 @@ a.lineTitle:hover {
   margin: 0;
   overflow-wrap: anywhere;
 }
+.coupon {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.coupon > div {
+  display: flex;
+  gap: 8px;
+}
+.coupon input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #d5e2da;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+.coupon button {
+  flex: none;
+  padding: 0 16px;
+  border: 1px solid #0f7a3e;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f7a3e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.coupon button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.coupon p {
+  margin: 6px 0 0;
+}

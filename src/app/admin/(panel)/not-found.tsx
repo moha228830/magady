@@ -1,9 +1,10 @@
-import Link from "next/link";
+import { Card, Empty, LinkButton } from "../_ui/kit";
 
 export default function NotFound() {
   return (
-    <p>
-      الطلب ده مش موجود. <Link href="/admin">ارجع للطلبات</Link>
-    </p>
+    <Card>
+      <Empty>هذه الصفحة غير موجودة.</Empty>
+      <LinkButton href="/admin">العودة إلى النظرة العامة</LinkButton>
+    </Card>
   );
 }
