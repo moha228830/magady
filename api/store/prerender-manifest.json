@@ -29,6 +29,35 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/_not-found": {
+      "initialStatus": 404,
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 9156,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/_not-found",
+      "dataRoute": "/_not-found.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/apple-icon.png": {
       "initialHeaders": {
         "cache-control": "public, max-age=0, must-revalidate",
@@ -129,8 +158,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "8e1025d3386afe9bc9be93ac2d26e8d8",
-    "previewModeSigningKey": "2885eb4d177ca7ae0c90001327e2a4fe58f90058e92ccbf18548e23970adefc1",
-    "previewModeEncryptionKey": "8fe4bb5ea656d15645ed942aeb893cef84d7f5279a4c75634143f46284d47f9d"
+    "previewModeId": "a015afb07730e86ff0835317c8b0bdd4",
+    "previewModeSigningKey": "4fe1e3100cfd0a6a6bae9168191be7031dc49509c5aff9d01508a4acb62c6cff",
+    "previewModeEncryptionKey": "35dd6227b5667faf2229f223731b2664f94f11f4a047c294098946bf72da1fc9"
   }
 }

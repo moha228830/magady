@@ -7,9 +7,9 @@
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/418EDiyLYXeTUrg5-M1a_/_buildManifest.js",
-    "static/418EDiyLYXeTUrg5-M1a_/_ssgManifest.js",
-    "static/418EDiyLYXeTUrg5-M1a_/_clientMiddlewareManifest.js"
+    "static/w50sokX4cCN-8JXEL0oHj/_buildManifest.js",
+    "static/w50sokX4cCN-8JXEL0oHj/_ssgManifest.js",
+    "static/w50sokX4cCN-8JXEL0oHj/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/1pcw6gskne7pf.js",
@@ -42,7 +42,7 @@
         94553
       ]
     },
-    "/(store)/page": {
+    "/[lang]/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -53,7 +53,7 @@
         94553
       ]
     },
-    "/(store)/blogs/news/page": {
+    "/[lang]/[...rest]/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -64,7 +64,7 @@
         94553
       ]
     },
-    "/(store)/blogs/news/[slug]/page": {
+    "/[lang]/blogs/news/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -75,7 +75,7 @@
         94553
       ]
     },
-    "/(store)/cart/page": {
+    "/[lang]/blogs/news/[slug]/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -86,7 +86,7 @@
         94553
       ]
     },
-    "/(store)/checkout/page": {
+    "/[lang]/cart/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -97,7 +97,7 @@
         94553
       ]
     },
-    "/(store)/collections/[handle]/page": {
+    "/[lang]/checkout/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -108,7 +108,7 @@
         94553
       ]
     },
-    "/(store)/collections/[handle]/products/[product]/page": {
+    "/[lang]/collections/[handle]/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -119,7 +119,7 @@
         94553
       ]
     },
-    "/(store)/orders/[token]/page": {
+    "/[lang]/collections/[handle]/products/[product]/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -130,7 +130,7 @@
         94553
       ]
     },
-    "/(store)/pages/[slug]/page": {
+    "/[lang]/orders/[token]/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -141,7 +141,7 @@
         94553
       ]
     },
-    "/(store)/pages/animal-rescuers/page": {
+    "/[lang]/pages/[slug]/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -152,7 +152,7 @@
         94553
       ]
     },
-    "/(store)/policies/[slug]/page": {
+    "/[lang]/pages/animal-rescuers/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -163,7 +163,7 @@
         94553
       ]
     },
-    "/(store)/products/[handle]/page": {
+    "/[lang]/policies/[slug]/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",
@@ -174,7 +174,18 @@
         94553
       ]
     },
-    "/(store)/search/page": {
+    "/[lang]/products/[handle]/page": {
+      "otherChunks": [
+        "static/chunks/1pcw6gskne7pf.js",
+        "static/chunks/1wnov70f88xjy.js",
+        "static/chunks/092r-mewpaf3q.js",
+        "static/chunks/3dleth4jllq62.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/[lang]/search/page": {
       "otherChunks": [
         "static/chunks/1pcw6gskne7pf.js",
         "static/chunks/1wnov70f88xjy.js",

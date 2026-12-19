@@ -54,7 +54,11 @@ registerHooks({
 /* ---------------- catalog: too big for the project, so it is read from the public repository at start */
 async function loadCatalog() {
   const names = ["cards.json", "collections.json", "search.json", "content.json"];
-  for (let n = 0; n < SHARDS; n++) names.push(`products/${String(n).padStart(3, "0")}.json`);
+  names.push("en/collections.json", "en/content.json");
+  for (let n = 0; n < SHARDS; n++) {
+    const shard = `products/${String(n).padStart(3, "0")}.json`;
+    names.push(shard, `en/${shard}`);
+  }
   const data = new Map();
   const take = async () => {
     for (let name = names.pop(); name; name = names.pop()) {

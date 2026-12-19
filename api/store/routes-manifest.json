@@ -80,31 +80,6 @@
       "namedRegex": "^/admin/products/(?<nxtPhandle>[^/]+?)/edit(?:/)?$"
     },
     {
-      "page": "/blogs/news/[slug]",
-      "regex": "^/blogs/news/([^/]+?)(?:/)?$",
-      "routeKeys": {
-        "nxtPslug": "nxtPslug"
-      },
-      "namedRegex": "^/blogs/news/(?<nxtPslug>[^/]+?)(?:/)?$"
-    },
-    {
-      "page": "/collections/[handle]",
-      "regex": "^/collections/([^/]+?)(?:/)?$",
-      "routeKeys": {
-        "nxtPhandle": "nxtPhandle"
-      },
-      "namedRegex": "^/collections/(?<nxtPhandle>[^/]+?)(?:/)?$"
-    },
-    {
-      "page": "/collections/[handle]/products/[product]",
-      "regex": "^/collections/([^/]+?)/products/([^/]+?)(?:/)?$",
-      "routeKeys": {
-        "nxtPhandle": "nxtPhandle",
-        "nxtPproduct": "nxtPproduct"
-      },
-      "namedRegex": "^/collections/(?<nxtPhandle>[^/]+?)/products/(?<nxtPproduct>[^/]+?)(?:/)?$"
-    },
-    {
       "page": "/media/[id]",
       "regex": "^/media/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -113,45 +88,128 @@
       "namedRegex": "^/media/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
-      "page": "/orders/[token]",
-      "regex": "^/orders/([^/]+?)(?:/)?$",
+      "page": "/[lang]",
+      "regex": "^/([^/]+?)(?:/)?$",
       "routeKeys": {
-        "nxtPtoken": "nxtPtoken"
+        "nxtPlang": "nxtPlang"
       },
-      "namedRegex": "^/orders/(?<nxtPtoken>[^/]+?)(?:/)?$"
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)(?:/)?$"
     },
     {
-      "page": "/pages/[slug]",
-      "regex": "^/pages/([^/]+?)(?:/)?$",
+      "page": "/[lang]/blogs/news",
+      "regex": "^/([^/]+?)/blogs/news(?:/)?$",
       "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/blogs/news(?:/)?$"
+    },
+    {
+      "page": "/[lang]/blogs/news/[slug]",
+      "regex": "^/([^/]+?)/blogs/news/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
         "nxtPslug": "nxtPslug"
       },
-      "namedRegex": "^/pages/(?<nxtPslug>[^/]+?)(?:/)?$"
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/blogs/news/(?<nxtPslug>[^/]+?)(?:/)?$"
     },
     {
-      "page": "/policies/[slug]",
-      "regex": "^/policies/([^/]+?)(?:/)?$",
+      "page": "/[lang]/cart",
+      "regex": "^/([^/]+?)/cart(?:/)?$",
       "routeKeys": {
-        "nxtPslug": "nxtPslug"
+        "nxtPlang": "nxtPlang"
       },
-      "namedRegex": "^/policies/(?<nxtPslug>[^/]+?)(?:/)?$"
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/cart(?:/)?$"
     },
     {
-      "page": "/products/[handle]",
-      "regex": "^/products/([^/]+?)(?:/)?$",
+      "page": "/[lang]/checkout",
+      "regex": "^/([^/]+?)/checkout(?:/)?$",
       "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/checkout(?:/)?$"
+    },
+    {
+      "page": "/[lang]/collections/[handle]",
+      "regex": "^/([^/]+?)/collections/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
         "nxtPhandle": "nxtPhandle"
       },
-      "namedRegex": "^/products/(?<nxtPhandle>[^/]+?)(?:/)?$"
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/collections/(?<nxtPhandle>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/collections/[handle]/products/[product]",
+      "regex": "^/([^/]+?)/collections/([^/]+?)/products/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPhandle": "nxtPhandle",
+        "nxtPproduct": "nxtPproduct"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/collections/(?<nxtPhandle>[^/]+?)/products/(?<nxtPproduct>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/orders/[token]",
+      "regex": "^/([^/]+?)/orders/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/orders/(?<nxtPtoken>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/pages/animal-rescuers",
+      "regex": "^/([^/]+?)/pages/animal\\-rescuers(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/pages/animal\\-rescuers(?:/)?$"
+    },
+    {
+      "page": "/[lang]/pages/[slug]",
+      "regex": "^/([^/]+?)/pages/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/pages/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/policies/[slug]",
+      "regex": "^/([^/]+?)/policies/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/policies/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/products/[handle]",
+      "regex": "^/([^/]+?)/products/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPhandle": "nxtPhandle"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/products/(?<nxtPhandle>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/search",
+      "regex": "^/([^/]+?)/search(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/search(?:/)?$"
+    },
+    {
+      "page": "/[lang]/[...rest]",
+      "regex": "^/([^/]+?)/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPrest": "nxtPrest"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/(?<nxtPrest>.+?)(?:/)?$"
     }
   ],
   "staticRoutes": [
-    {
-      "page": "/",
-      "regex": "^/(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/(?:/)?$"
-    },
     {
       "page": "/_global-error",
       "regex": "^/_global\\-error(?:/)?$",
@@ -327,24 +385,6 @@
       "namedRegex": "^/apple\\-icon\\.png(?:/)?$"
     },
     {
-      "page": "/blogs/news",
-      "regex": "^/blogs/news(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/blogs/news(?:/)?$"
-    },
-    {
-      "page": "/cart",
-      "regex": "^/cart(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/cart(?:/)?$"
-    },
-    {
-      "page": "/checkout",
-      "regex": "^/checkout(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/checkout(?:/)?$"
-    },
-    {
       "page": "/icon.svg",
       "regex": "^/icon\\.svg(?:/)?$",
       "routeKeys": {},
@@ -355,18 +395,6 @@
       "regex": "^/opengraph\\-image\\.png(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/opengraph\\-image\\.png(?:/)?$"
-    },
-    {
-      "page": "/pages/animal-rescuers",
-      "regex": "^/pages/animal\\-rescuers(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/pages/animal\\-rescuers(?:/)?$"
-    },
-    {
-      "page": "/search",
-      "regex": "^/search(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/search(?:/)?$"
     }
   ],
   "dataRoutes": [],

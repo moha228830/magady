@@ -1,6 +1,6 @@
 {
   "app": {
-    "[project]/src/app/(store)/blogs/news/[slug]/page": [
+    "[project]/src/app/[lang]/[...rest]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -8,7 +8,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/blogs/news/page": [
+    "[project]/src/app/[lang]/blogs/news/[slug]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -16,7 +16,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/cart/page": [
+    "[project]/src/app/[lang]/blogs/news/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -24,7 +24,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/checkout/page": [
+    "[project]/src/app/[lang]/cart/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -32,7 +32,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/collections/[handle]/page": [
+    "[project]/src/app/[lang]/checkout/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -40,7 +40,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/collections/[handle]/products/[product]/page": [
+    "[project]/src/app/[lang]/collections/[handle]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -48,7 +48,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/orders/[token]/page": [
+    "[project]/src/app/[lang]/collections/[handle]/products/[product]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -56,7 +56,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/page": [
+    "[project]/src/app/[lang]/orders/[token]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -64,7 +64,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/pages/[slug]/page": [
+    "[project]/src/app/[lang]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -72,7 +72,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/pages/animal-rescuers/page": [
+    "[project]/src/app/[lang]/pages/[slug]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -80,7 +80,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/policies/[slug]/page": [
+    "[project]/src/app/[lang]/pages/animal-rescuers/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -88,7 +88,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/products/[handle]/page": [
+    "[project]/src/app/[lang]/policies/[slug]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -96,7 +96,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/(store)/search/page": [
+    "[project]/src/app/[lang]/products/[handle]/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
@@ -104,7 +104,7 @@
       "static/media/620e33e8fcc6a645-s.p.2sj2lzsmxnb-e.woff2",
       "static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
     ],
-    "[project]/src/app/_not-found/page": [
+    "[project]/src/app/[lang]/search/page": [
       "static/media/33937fdcfd95f425-s.p.24y4-vc3jpn8m.woff2",
       "static/media/25749dd09fc345e8-s.p.0ji0xjltb6ro5.woff2",
       "static/media/f24afcaf82da7927-s.p.14yttwb5hb7vt.woff2",
