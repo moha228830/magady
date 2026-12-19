@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { cart, MAX_QTY } from "./cart-store";
 import { CartIcon, HeartIcon, WhatsAppIcon } from "./icons";
 import { useWishlist } from "./ProductCard";
+import { QtyInput } from "./QtyInput";
 import { loaderFor } from "./shopify-image";
 import s from "./product-page.module.css";
 
@@ -18,7 +19,7 @@ function Quantity({ title, qty, onChange }: { title: string; qty: number; onChan
       <button type="button" onClick={() => set(qty - 1)} aria-label={`تقليل الكمية لـ ${title}`}>
         −
       </button>
-      <input type="number" min={1} max={MAX_QTY} value={qty} onChange={(e) => set(parseInt(e.target.value, 10))} aria-label="الكمية" />
+      <QtyInput qty={qty} onChange={set} label="الكمية" />
       <button type="button" onClick={() => set(qty + 1)} aria-label={`زيادة الكمية لـ ${title}`}>
         +
       </button>

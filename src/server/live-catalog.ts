@@ -86,10 +86,11 @@ function cardOf(ch: Changes, handle: string): Card | null {
     : base;
   if (!text) return null;
   const priced = l.price_set || !base;
+  const price = (priced ? dirhams(l.price_fils) : base.p) || null;
   return {
     ...text,
-    a: l.free ?? base?.a ?? l.available,
-    p: priced ? dirhams(l.price_fils) : base.p,
+    a: price != null && (l.free ?? base?.a ?? l.available), // nothing is given away for want of a price
+    p: price,
     c: priced ? dirhams(l.compare_fils) : base.c,
     r: l.rating ?? undefined,
     n: l.reviews ?? undefined,
@@ -113,7 +114,7 @@ export function collectionFrom(ch: Changes, handle: string): Card[] {
 }
 
 export function searchFrom(ch: Changes, term: string): Card[] {
-  const edited = cardsFrom(ch, handlesWhere(ch, (l) => l.detail));
+  const edited = cardsFrom(ch, handlesWhere(ch, (l) => l.detail)).map((card) => ({ card, sku: ch.products.get(card.h)?.detail?.sku ?? "" }));
   return cardsFrom(ch, searchCards(term, edited).map((c) => c.h));
 }
 

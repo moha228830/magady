@@ -20,7 +20,10 @@ export async function passwordAction(_: FormState, form: FormData): Promise<Form
   if (result === "wrong") return { error: "كلمة المرور الحالية غير صحيحة." };
   if (result === "locked") return { error: "محاولات كثيرة. انتظر 5 دقائق ثم حاول مرة أخرى." };
   await record(db, me, "password");
-  if (me.mustChange) redirect(ROLES[me.role].home);
+  if (me.mustChange) {
+    revalidatePath("/admin", "layout"); // the menu was locked until now
+    redirect(ROLES[me.role].home);
+  }
   revalidatePath("/admin/account");
   return { ok: "تم تغيير كلمة المرور، وخرجت الأجهزة الأخرى من حسابك." };
 }

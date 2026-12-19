@@ -76,7 +76,7 @@ const shardCache = new Map<number, Record<string, ProductDetail>>();
 
 export function getCards(): Card[] {
   if (!cardList) {
-    cardList = readJson<Card[]>("cards.json");
+    cardList = readJson<Card[]>("cards.json").map((c) => ({ ...c, p: c.p || null })); // 0 in the export = no price yet
     cardMap = new Map(cardList.map((c) => [c.h, c]));
   }
   return cardList;
@@ -106,7 +106,8 @@ export function getProduct(handle: string): ProductDetail | undefined {
     shard = readJson<Record<string, ProductDetail>>(`products/${String(n).padStart(3, "0")}.json`);
     shardCache.set(n, shard);
   }
-  return shard[handle];
+  const p = shard[handle];
+  return p && { ...p, price: p.price || null };
 }
 
 /** Route params arrive percent-encoded for non-Latin handles. */
@@ -390,17 +391,17 @@ function searchEntry(card: Card, extra = ""): SearchEntry {
 }
 let searchIndex: SearchEntry[] | null = null;
 
-/** `edited`: cards that are new or differ from the export; they are searched by what they say now. */
-export function searchCards(query: string, edited: Card[] = []): Card[] {
+/** `edited`: cards that are new or differ from the export, with their SKU; they are searched by what they say now. */
+export function searchCards(query: string, edited: { card: Card; sku: string }[] = []): Card[] {
   const words = normalize(query).split(" ").filter(Boolean);
   if (!words.length) return [];
   if (!searchIndex) {
     const extra = readJson<Record<string, string>>("search.json");
     searchIndex = getCards().map((card) => searchEntry(card, extra[card.h]));
   }
-  const replaced = new Set(edited.map((c) => c.h));
+  const replaced = new Set(edited.map((e) => e.card.h));
   const same = replaced.size ? searchIndex.filter((e) => !replaced.has(e.card.h)) : searchIndex;
-  const index = [...edited.map((c) => searchEntry(c)), ...same];
+  const index = [...edited.map((e) => searchEntry(e.card, e.sku)), ...same];
   // each word matches itself, its form without a prefix (ال، لل، بال، وال، فال), or an English equivalent
   const alts = words.map((w) => {
     const prefix = ["وال", "بال", "فال", "كال", "لل", "ال"].find((p) => w.startsWith(p) && w.length - p.length >= 2);

@@ -40,6 +40,12 @@ export function useWishlist(handle: string) {
   return [on, toggle] as const;
 }
 
+/** The handles on the wishlist, or undefined until the page runs in the browser. */
+export function useWishlistHandles(): string[] | undefined {
+  const raw = useSyncExternalStore(subscribe, () => readList().join("\n"), () => undefined);
+  return raw?.split("\n").filter(Boolean);
+}
+
 /** How many products are on the wishlist (header badge). */
 export function useWishlistCount() {
   return useSyncExternalStore(subscribe, () => readList().length, () => 0);

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { cart, MAX_QTY, money, type CartItemData, type CartLine } from "./cart-store";
 import { CartIcon, CloseIcon } from "./icons";
 import s from "./cart.module.css";
+import { QtyInput } from "./QtyInput";
 import { loaderFor } from "./shopify-image";
 
 export type CartRow = { line: CartLine; data: CartItemData | null };
@@ -66,15 +67,7 @@ export function CartLines({
                   >
                     −
                   </button>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={MAX_QTY}
-                    value={line.q}
-                    onChange={(e) => cart.setQty(line.h, parseInt(e.target.value, 10))}
-                    aria-label={`كمية ${title}`}
-                  />
+                  <QtyInput qty={line.q} onChange={(n) => cart.setQty(line.h, n)} label={`كمية ${title}`} />
                   <button
                     type="button"
                     onClick={() => cart.setQty(line.h, line.q + 1)}

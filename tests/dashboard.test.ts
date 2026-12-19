@@ -55,6 +55,11 @@ test("a discount never exceeds the cart, and a sale price keeps the better of th
   for (const bad of ["", "a b", "ab", "كود", "x".repeat(31)]) assert.equal(normalizeCode(bad), null);
 });
 
+test("a fixed amount can be a code, with the percent-only box left empty", async () => {
+  assert.equal(await code({ kind: "fixed", value: 300 }), true);
+  assert.equal((await placeOrder(db, withCode(300))).number.startsWith("SV-"), true);
+});
+
 test("an order keeps its discount, counts one use, and gives it back when cancelled", async () => {
   await code();
   const { number } = await placeOrder(db, withCode(200));

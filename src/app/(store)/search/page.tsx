@@ -26,7 +26,7 @@ export default async function SearchPage({ searchParams }: Props) {
     return (
       <>
         <PageHeading title="قائمة الأمنيات" crumbs={[{ title: "قائمة الأمنيات" }]} />
-        <WishlistLoader hasItems={handles.length > 0} />
+        <WishlistLoader shown={handles} />
         <Listing
           result={listCards(await cardsOf(handles), q)}
           q={q}

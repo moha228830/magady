@@ -81,7 +81,7 @@ export async function createDiscount(q: Queryable, d: NewDiscount): Promise<bool
   const rows = await q.query(
     `INSERT INTO discounts (code, kind, value, combines, min_fils, max_uses, once, phone, ends_on, note)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ON CONFLICT (code) DO NOTHING RETURNING code`,
-    [d.code, d.kind, d.value, d.combines, d.min_fils, d.max_uses, d.once, d.phone, d.ends_on, d.note],
+    [d.code, d.kind, d.value, d.kind === "fixed" || d.combines, d.min_fils, d.max_uses, d.once, d.phone, d.ends_on, d.note],
   );
   return rows.length > 0;
 }

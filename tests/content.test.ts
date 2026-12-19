@@ -3,16 +3,17 @@ import { after, before, beforeEach, test } from "node:test";
 import { productProblem, slugify, type ProductContent } from "../src/domain/product.ts";
 import { htmlToText, textToHtml } from "../src/domain/rich-text.ts";
 import { isEmail, mayUse, ROLES, STAFF_ROLES, type Area } from "../src/domain/staff.ts";
-import { getCards, getCollection } from "../src/lib/catalog.ts";
+import { getCards, getCollection, getProduct } from "../src/lib/catalog.ts";
+import { siteContent } from "../src/lib/site-content.ts";
 import { adminConfig, changePassword, hashPassword, listSessions, login, sessionAccount, type AdminConfig } from "../src/server/admin-auth.ts";
 import { getOrder, updateDelivery, changeStatus } from "../src/server/admin-orders.ts";
 import { createCollection, deleteCollection, getCollectionInfo, listCollections, saveCollection } from "../src/server/collections.ts";
 import { importProducts, type Db } from "../src/server/db.ts";
 import { createDiscount } from "../src/server/discounts.ts";
-import { getStockItem, listStock, setHidden } from "../src/server/inventory.ts";
+import { getStockItem, listStock, setHidden, setStock } from "../src/server/inventory.ts";
 import { cardsFrom, collectionFrom, loadChanges, productFrom, searchFrom } from "../src/server/live-catalog.ts";
 import { areOurImages, imageType, readImage, saveImage } from "../src/server/media.ts";
-import { OrderError, placeOrderFor } from "../src/server/orders.ts";
+import { getProductRows, OrderError, placeOrder, placeOrderFor } from "../src/server/orders.ts";
 import { createProduct, deleteProduct, getContent, saveContent } from "../src/server/products.ts";
 import { createStaff, listStaff, removeStaff, resetStaffPassword, setStaffActive, setStaffRole } from "../src/server/staff.ts";
 import { getText, originalText, saveText } from "../src/server/texts.ts";
@@ -224,4 +225,25 @@ test("an order from the dashboard follows the store's rules; its address can cha
   await changeStatus(db, { number, from: "pending", to: "confirmed", shippingFils: 0 });
   await changeStatus(db, { number, from: "confirmed", to: "shipped" });
   assert.equal(await updateDelivery(db, number, to), false);
+});
+
+test("a product without a price is never sold, whatever its stock", async () => {
+  const unpriced = getCards().find((c) => c.p == null)!;
+  await importProducts(db, [testProduct(unpriced.h, { price_fils: 0, available: true })]);
+  await setStock(db, unpriced.h, 5);
+  const [card] = cardsFrom(await loadChanges(db), [unpriced.h]);
+  assert.deepEqual([card.a, card.p], [false, null]);
+  assert.equal((await getProductRows(db, [unpriced.h]))[0].available, false);
+  await assert.rejects(placeOrder(db, testOrder([{ h: unpriced.h, q: 1 }], 0)), (e) => e instanceof OrderError && e.code === "unavailable");
+});
+
+test("products are found by their SKU, also after an edit", async () => {
+  const { h, sku } = getCards().map((c) => ({ h: c.h, sku: getProduct(c.h)!.sku })).find((p) => p.sku.length > 5)!;
+  assert.ok(searchFrom(await loadChanges(db), sku).some((c) => c.h === h));
+  const handle = await createProduct(db, content({ sku: "ZRQ-778" }), SALE);
+  assert.deepEqual(searchFrom(await loadChanges(db), "zrq-778").map((c) => c.h), [handle]);
+});
+
+test("saved articles have no links to the old shop's cart", () => {
+  for (const a of siteContent().articles) assert.equal(a.html.includes("/cart/add"), false, a.slug);
 });

@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { mayUse, ROLES, type Area, type Role } from "@/domain/staff";
 import { OrderWatch } from "./OrderWatch";
 import s from "./shell.module.css";
@@ -89,6 +89,12 @@ export function Shell({ waiting, me, logout, children }: {
 }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
   const isOn = (href: string) => (href === "/admin" ? path === href : path === href || path.startsWith(`${href}/`));
   const may = (area: Area) => mayUse(me.role, area) && (!me.locked || area === "account");
   const menu = MENU.map((g) => ({ ...g, items: g.items.filter((i) => may(i.area)) })).filter((g) => g.items.length);
@@ -108,7 +114,7 @@ export function Shell({ waiting, me, logout, children }: {
         )}
       </div>
       {open && <button type="button" className={s.shade} onClick={() => setOpen(false)} aria-label="إغلاق القائمة" />}
-      <aside className={`${s.side} ${open ? s.open : ""}`} onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
+      <aside className={`${s.side} ${open ? s.open : ""}`}>
         <Brand />
         {menu.map((g) => (
           <nav key={g.title} className={s.group} aria-label={g.title}>

@@ -22,7 +22,7 @@ export class OrderError extends Error {
 }
 
 /** Units a customer can order; NULL = not counted, so no limit. A count overrides the catalog's flag. */
-const FREE = `CASE WHEN price_fils IS NULL OR hidden THEN 0 WHEN stock IS NOT NULL THEN stock - reserved
+const FREE = `CASE WHEN COALESCE(price_fils, 0) = 0 OR hidden THEN 0 WHEN stock IS NOT NULL THEN stock - reserved
   WHEN available THEN NULL ELSE 0 END`;
 
 /**
@@ -56,7 +56,7 @@ export async function placeOrder(db: Db, req: OrderRequest): Promise<{ number: s
     for (const l of lines) {
       const [p] = await q.query<{ title: string; sku: string; image: string | null; price_fils: number; compare_fils: number | null }>(
         `UPDATE products SET reserved = reserved + $2
-         WHERE handle = $1 AND price_fils IS NOT NULL AND NOT hidden
+         WHERE handle = $1 AND price_fils > 0 AND NOT hidden
            AND CASE WHEN stock IS NULL THEN available ELSE stock - reserved >= $2 END
          RETURNING title, sku, image, price_fils, compare_fils`,
         [l.h, l.q],
