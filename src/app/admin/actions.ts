@@ -1,5 +1,6 @@
 "use server";
 
+import { BASE } from "@/lib/base-path";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -34,7 +35,7 @@ export async function loginAction(_: FormState, form: FormData): Promise<FormSta
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path: "/admin",
+    path: `${BASE}/admin`,
     maxAge: SESSION_HOURS * 3600,
   });
   redirect("/admin");
@@ -44,7 +45,7 @@ export async function logoutAction() {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
   if (token) await logout(await getDb(), token);
-  jar.delete({ name: COOKIE, path: "/admin" });
+  jar.delete({ name: COOKIE, path: `${BASE}/admin` });
   redirect("/admin/login");
 }
 

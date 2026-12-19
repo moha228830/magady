@@ -3,11 +3,9 @@
  * Files are read once per server process and kept in memory.
  */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { readDataFile as readJson } from "./data-files";
 import type { Product } from "@/components/sites/shopivet/content";
 
-const DATA_DIR = path.join(process.cwd(), "data");
 const SHARDS = 128;
 export const PAGE_SIZE = 20; // the source lists 20 products per page
 
@@ -53,10 +51,6 @@ export interface ProductDetail {
   html: string;
   tags: string[];
   collections: string[];
-}
-
-function readJson<T>(file: string): T {
-  return JSON.parse(readFileSync(path.join(DATA_DIR, file), "utf8")) as T;
 }
 
 let cardList: Card[] | null = null;

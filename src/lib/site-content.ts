@@ -1,6 +1,5 @@
 /** Articles, guides and policies saved from the store (data/content.json, built by scripts/build_content.py). */
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { readDataFile } from "./data-files";
 
 export interface FullArticle {
   slug: string;
@@ -18,6 +17,6 @@ interface SiteContentFile {
 
 let cache: SiteContentFile | null = null;
 export function siteContent(): SiteContentFile {
-  cache ??= JSON.parse(readFileSync(path.join(process.cwd(), "data", "content.json"), "utf8")) as SiteContentFile;
+  cache ??= readDataFile<SiteContentFile>("content.json");
   return cache;
 }

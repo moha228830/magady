@@ -7,7 +7,7 @@ self.addEventListener("push", (event) => {
       tag: number,
       dir: "rtl",
       lang: "ar",
-      data: `/admin/orders/${encodeURIComponent(number)}`,
+      data: `${self.registration.scope}orders/${encodeURIComponent(number)}`,
     }),
   );
 });

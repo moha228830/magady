@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base-path";
 import Link from "next/link";
 import { isOrderStatus, STATUS_LABELS, type OrderStatus } from "@/lib/order-status";
 import { listOrders, ORDERS_PER_PAGE, orderTotals } from "@/server/admin-orders";
@@ -20,7 +21,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     <>
       <div className={s.head}>
         <h1>الطلبات</h1>
-        <form action="/admin" className={s.search} role="search">
+        <form action={`${BASE}/admin`} className={s.search} role="search">
           {status && <input type="hidden" name="status" value={status} />}
           <input name="q" type="search" defaultValue={search} placeholder="رقم الطلب أو الاسم أو الجوال" aria-label="بحث في الطلبات" />
           <button className={s.small}>بحث</button>

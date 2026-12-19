@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/base-path";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { pushOffAction, pushOnAction } from "./actions";
@@ -37,7 +38,7 @@ export function OrderWatch({ latest, pending }: { latest: number; pending: numbe
 }
 
 type PushState = "checking" | "unsupported" | "blocked" | "off" | "on" | "busy" | "failed";
-const SCOPE = "/admin/";
+const SCOPE = `${BASE}/admin/`;
 
 /** Alerts that arrive even when the dashboard is closed. Each phone or computer turns them on for itself. */
 export function PushToggle({ publicKey }: { publicKey: string }) {
@@ -55,7 +56,7 @@ export function PushToggle({ publicKey }: { publicKey: string }) {
     setState("busy");
     try {
       if ((await Notification.requestPermission()) !== "granted") return setState("blocked");
-      await navigator.serviceWorker.register("/admin/sw.js", { scope: SCOPE });
+      await navigator.serviceWorker.register(`${SCOPE}sw.js`, { scope: SCOPE });
       const reg = await navigator.serviceWorker.getRegistration(SCOPE);
       const sub = await reg!.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: publicKey });
       setState((await pushOnAction(JSON.stringify(sub))) ? "on" : "failed");

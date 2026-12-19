@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { BASE } from "@/lib/base-path";
 
 /**
  * The cart lives in localStorage (handles + quantities only). Titles, prices and stock always come
@@ -118,7 +119,7 @@ export function useCartItems(lines: CartLine[]) {
     if (!missing.length) return;
     let alive = true;
     const qs = missing.map((h) => `h=${encodeURIComponent(h)}`).join("&");
-    fetch(`/api/cart?${qs}`)
+    fetch(`${BASE}/api/cart?${qs}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((data: { items: CartItemData[]; shippingFils: number | null }) => {
         shippingFee = data.shippingFils == null ? null : data.shippingFils / 100;

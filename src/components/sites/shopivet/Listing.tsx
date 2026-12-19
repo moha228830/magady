@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base-path";
 import Link from "next/link";
 import { type ListQuery, type ListResult, SORTS, toProduct } from "@/lib/catalog";
 import { ProductCard } from "./ProductCard";
@@ -95,7 +96,7 @@ function Filters({ result, q, basePath, extra }: { result: ListResult; q: ListQu
           <FilterLink href={url({ stock: q.inStock ? null : "1" })} on={q.inStock} label="متوفر" count={result.facets.inStock} />
         </ul>
       </div>
-      <form className={s.widget} action={basePath} key={`${q.min}-${q.max}`}>
+      <form className={s.widget} action={BASE + basePath} key={`${q.min}-${q.max}`}>
         <h2 className={s.widgetTitle}>السعر (درهم)</h2>
         {[...new URLSearchParams(url({ min: null, max: null }).split("?")[1] ?? "")].map(([k, v]) => (
           <input key={k} type="hidden" name={k} value={v} />

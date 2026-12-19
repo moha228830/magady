@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/base-path";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
@@ -66,7 +67,7 @@ export function Checkout() {
     setProblem(null);
     requestKey.current ??= newKey();
     try {
-      const res = await fetch("/api/orders", {
+      const res = await fetch(`${BASE}/api/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

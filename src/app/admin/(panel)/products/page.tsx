@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base-path";
 import Link from "next/link";
 import { productHref } from "@/lib/catalog";
 import { getDb } from "@/server/db";
@@ -29,7 +30,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
     <>
       <div className={s.head}>
         <h1>المنتجات</h1>
-        <form action="/admin/products" className={s.search} role="search">
+        <form action={`${BASE}/admin/products`} className={s.search} role="search">
           {filter && <input type="hidden" name="filter" value={filter} />}
           <input name="q" type="search" defaultValue={search} placeholder="اسم المنتج أو SKU" aria-label="بحث في المنتجات" />
           <button className={s.small}>بحث</button>
@@ -99,7 +100,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
         <section className={s.card}>
           <h2>تحديث الكميات من Excel</h2>
           <p>
-            1. <a href="/admin/products/export" download>نزّل ملف المنتجات</a>
+            1. <a href={`${BASE}/admin/products/export`} download>نزّل ملف المنتجات</a>
           </p>
           <p>2. اكتب الكميات في عمود quantity واحفظه بصيغة CSV UTF-8.</p>
           <p>3. ارفع الملف هنا:</p>

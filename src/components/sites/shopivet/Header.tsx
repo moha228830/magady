@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/base-path";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -64,7 +65,7 @@ function SearchForm({ className = "", autoFocus = false }: { className?: string;
     r.start();
   };
   return (
-    <form action="/search" method="get" role="search" className={`${s.search} ${className}`}>
+    <form action={`${BASE}/search`} method="get" role="search" className={`${s.search} ${className}`}>
       <input
         ref={input}
         type="search"

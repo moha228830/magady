@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
 import path from "node:path";
+import { readDataFile } from "../lib/data-files.ts";
 import { MIGRATIONS } from "./schema.ts";
 
 export interface Queryable {
@@ -92,15 +92,14 @@ export async function importProducts(db: Db, rows: SeedProduct[]) {
 
 /** The exported catalog (./data) as database rows. */
 export function readCatalogProducts(): SeedProduct[] {
-  const read = (f: string) => JSON.parse(readFileSync(path.join(process.cwd(), "data", f), "utf8"));
   const sku = new Map<string, string>();
   for (let n = 0; n < 128; n++) {
-    const shard: Record<string, { sku?: string }> = read(`products/${String(n).padStart(3, "0")}.json`);
+    const shard: Record<string, { sku?: string }> = readDataFile(`products/${String(n).padStart(3, "0")}.json`);
     for (const [h, p] of Object.entries(shard)) sku.set(h, p.sku ?? "");
   }
   const fils = (n: number | null) => (n == null ? null : Math.round(n * 100));
   type Row = { h: string; t: string; i: string | null; p: number | null; c: number | null; a: boolean };
-  return (read("cards.json") as Row[]).map((c) => ({
+  return readDataFile<Row[]>("cards.json").map((c) => ({
     handle: c.h,
     title: c.t,
     sku: sku.get(c.h) ?? "",
@@ -112,9 +111,11 @@ export function readCatalogProducts(): SeedProduct[] {
 }
 
 async function openDefault(): Promise<Db> {
-  const url = process.env.DATABASE_URL;
-  if (!url && process.env.NODE_ENV === "production") throw new Error("DATABASE_URL is required in production");
-  const db = url ? await openPostgres(url) : await openPglite(path.join(process.cwd(), ".pglite"));
+  // a throw-away demo: everything is forgotten when it stops
+  const memory = process.env.EMBEDDED_DB === "memory";
+  const url = memory ? undefined : process.env.DATABASE_URL;
+  if (!url && !memory && process.env.NODE_ENV === "production") throw new Error("DATABASE_URL is required in production");
+  const db = url ? await openPostgres(url) : await openPglite(memory ? undefined : path.join(process.cwd(), ".pglite"));
   try {
     await migrate(db);
     // only an empty database is filled here; `npm run db:setup` refreshes the catalog of a live one
