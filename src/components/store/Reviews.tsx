@@ -7,15 +7,19 @@ const day = new Intl.DateTimeFormat("ar-AE-u-nu-latn", { dateStyle: "medium", ti
 export function Reviews({ reviews }: { reviews: PublicReview[] }) {
   if (!reviews.length)
     return (
-      <section className={`sv-container ${s.noReviews}`} aria-label="مراجعات العملاء">
-        <h2>مراجعات العملاء</h2>
-        <Stars rating={0} className={s.stars} />
-        <p>كن أول من يكتب مراجعة. بعد استلام طلبك، افتح رابط الطلب وقيّم المنتج.</p>
+      <section className="sv-container" aria-label="مراجعات العملاء">
+        <div className={s.noReviews}>
+          <div>
+            <h2>مراجعات العملاء</h2>
+            <p>كن أول من يكتب مراجعة. بعد استلام طلبك، افتح رابط الطلب وقيّم المنتج.</p>
+          </div>
+          <Stars rating={0} className={s.stars} />
+        </div>
       </section>
     );
   const average = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
   return (
-    <section className={`sv-container ${s.reviews}`} aria-label="تقييمات العملاء">
+    <section id="reviews" className={`sv-container ${s.reviews}`} aria-label="تقييمات العملاء">
       <h2>
         تقييمات العملاء <span>{average.toFixed(1)} من 5 ({reviews.length})</span>
       </h2>

@@ -56,13 +56,15 @@ export function OrderBox({
   const [passed, setPassed] = useState(false);
   useEffect(() => {
     if (!box.current) return;
-    const o = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting && e.boundingClientRect.top < 0));
+    const o = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), {
+      rootMargin: "0px 0px 100000px", // below the screen still counts as seen: only scrolling past it shows the bar
+    });
     o.observe(box.current);
     return () => o.disconnect();
   }, []);
   return (
     <div className={s.order} ref={box}>
-      <Quantity title={title} qty={qty} onChange={setQty} />
+      {available && <Quantity title={title} qty={qty} onChange={setQty} />}
       {available ? (
         <button type="button" className={s.orderBtn} onClick={() => cart.add(handle, qty)}>
           <CartIcon />
@@ -105,6 +107,7 @@ export function OrderBox({
       {available && (
         <div className={s.bar} hidden={!passed}>
           {image && <Image src={image} loader={loaderFor(image)} alt="" width={60} height={60} />}
+          <bdi className={s.barTitle}>{title}</bdi>
           <span className={s.barPrice}>{price}</span>
           <Quantity title={title} qty={qty} onChange={setQty} />
           <button type="button" className={s.orderBtn} onClick={() => cart.add(handle, qty)}>

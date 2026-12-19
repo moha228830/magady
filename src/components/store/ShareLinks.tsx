@@ -17,6 +17,7 @@ export function ShareLinks({ title }: { title: string }) {
   ];
   return (
     <div className={s.share}>
+      <span>شارك المنتج</span>
       {links.map((l) => (
         <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer nofollow" aria-label={`مشاركة على ${l.name}`}>
           {l.icon}

@@ -103,6 +103,11 @@ export const CashIcon = (p: P) => (
     <circle cx="12" cy="12.5" r="2.4" />
   </svg>
 );
+export const ReturnIcon = (p: P) => (
+  <svg {...stroke} {...p}>
+    <path d="M4 8h11a5 5 0 0 1 0 10H8M8 4 4 8l4 4" />
+  </svg>
+);
 export const StarIcon = (p: P) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
     <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />

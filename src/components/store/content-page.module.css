@@ -162,36 +162,45 @@
   height: 16px;
 }
 .reviews {
-  margin-bottom: 40px;
+  margin-bottom: clamp(56px, 7vw, 100px);
+  scroll-margin-top: 180px;
 }
 .reviews h2 {
-  margin: 0 0 16px;
-  font-size: 21px;
-  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 0 0 26px;
+  font-size: clamp(25px, 3.4vw, 42px);
+  font-weight: 900;
+  line-height: 1.25;
 }
-.reviews h2 span,
-.reviews small {
+.reviews h2 span {
   color: var(--ink-soft);
-  font-size: 15px;
-  font-weight: 400;
+  font-size: 17px;
+  font-weight: 500;
 }
 .reviews ul {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 28px 40px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .reviews li {
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-medium);
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
 }
 .reviews p {
-  margin: 6px 0;
-  font-size: 16px;
+  margin: 10px 0;
+  font-size: 18px;
   line-height: 1.8;
   overflow-wrap: anywhere;
+}
+.reviews small {
+  color: var(--ink-soft);
+  font-size: 15px;
 }
 .reviewForm {
   display: grid;
@@ -264,17 +273,29 @@
 }
 
 .noReviews {
-  margin-bottom: 60px;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 40px;
+  margin-bottom: clamp(56px, 7vw, 100px);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: clamp(24px, 3vw, 36px);
+  background: var(--surface-soft);
 }
 .noReviews h2 {
-  margin: 0 0 10px;
-  font-size: 21px;
+  margin: 0;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 800;
 }
 .noReviews p {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   color: var(--ink-soft);
   font-size: 16px;
+}
+.noReviews .stars svg {
+  width: 26px;
+  height: 26px;
 }
 
 /* ---------------- rescuers' programme ---------------- */

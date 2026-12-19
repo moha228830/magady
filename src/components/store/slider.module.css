@@ -108,6 +108,7 @@
   margin-top: 22px;
 }
 .dot {
+  position: relative;
   width: 11px;
   height: 11px;
   padding: 0;
@@ -115,6 +116,11 @@
   border-radius: var(--pill);
   background: var(--line-strong);
   transition: width 0.25s, background 0.2s, border-color 0.2s;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -16px -6px; /* a fingertip, not a dot */
 }
 .dotActive {
   width: 26px;

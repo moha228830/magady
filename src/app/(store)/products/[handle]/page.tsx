@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/store/Listing";
-import { CashIcon, TruckIcon } from "@/components/store/icons";
+import { Description } from "@/components/store/Description";
+import { CashIcon, ReturnIcon, Stars, TruckIcon } from "@/components/store/icons";
 import { OrderBox } from "@/components/store/OrderBox";
 import { ProductGallery } from "@/components/store/ProductGallery";
 import { Reviews } from "@/components/store/Reviews";
@@ -50,44 +51,51 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const off = salePercent(p.price, p.compareAt);
   const related = await relatedCards(p);
 
+  const rating = reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : 0;
+  const [amount, unit] = formatPrice(p.price).split(" ");
+  const colHref = col ? `/collections/${encodeURIComponent(col.handle)}` : undefined;
+  const brandHref = `/collections/all?vendor=${encodeURIComponent(p.vendor)}`;
+
   return (
     <>
-      <div className={s.bcBar}>
-        <div className={`sv-container ${s.bcRow}`}>
-          <Breadcrumbs
-            crumbs={[...(col ? [{ title: col.title, href: `/collections/${encodeURIComponent(col.handle)}` }] : []), { title: p.title }]}
-          />
-          {col && (
-            <Link className={s.bcAll} href={`/collections/${encodeURIComponent(col.handle)}`} aria-label={`العودة إلى ${col.title}`}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
-              </svg>
-            </Link>
-          )}
-        </div>
-      </div>
-
       <div className={`sv-container ${s.layout}`}>
         <ProductGallery images={p.images} title={p.title} />
 
         <div className={s.info}>
-          {p.vendor && <bdi className={s.vendor}>{p.vendor}</bdi>}
+          <Breadcrumbs crumbs={[...(col ? [{ title: col.title, href: colHref }] : []), { title: p.title }]} className={s.trail} />
+
+          {p.vendor && (
+            <Link href={brandHref} className={s.vendor}>
+              <bdi>{p.vendor}</bdi>
+            </Link>
+          )}
           <h1 className={s.title}>{p.title}</h1>
           {p.titleEn && p.titleEn !== p.title && <p className={s.titleEn}>{p.titleEn}</p>}
+          {reviews.length > 0 && (
+            <a href="#reviews" className={s.rating}>
+              <Stars rating={rating} className={s.stars} />
+              {rating.toFixed(1)} من 5 · {reviews.length === 1 ? "تقييم واحد" : `${reviews.length} تقييمات`}
+            </a>
+          )}
 
-          <div className={s.price}>
-            <span className="sr-only">{off ? "سعر التخفيض" : "السعر العادي"}</span>
-            <span className={s.now}>{formatPrice(p.price)}</span>
-            {off && (
-              <>
-                <s className={s.was}>
-                  <span className="sr-only">السعر العادي</span>
-                  {formatPrice(p.compareAt)}
-                </s>
-                <span className={s.off}>-{off}%</span>
-              </>
-            )}
-          </div>
+          {amount && (
+            <div className={s.price}>
+              <p className={s.now}>
+                <span className="sr-only">{off ? "سعر التخفيض" : "السعر العادي"}</span>
+                {amount} <small>{unit}</small>
+              </p>
+              {off && (
+                <>
+                  <s className={s.was}>
+                    <span className="sr-only">السعر العادي</span>
+                    {formatPrice(p.compareAt)}
+                  </s>
+                  <span className={s.off}>وفّر {off}%</span>
+                </>
+              )}
+              <span className={s.tax}>شامل الضريبة</span>
+            </div>
+          )}
 
           <p className={`${s.stock} ${p.available ? s.inStock : s.outStock}`}>
             <span className={s.dot} aria-hidden="true" />
@@ -107,45 +115,61 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <ul className={s.promises}>
             <li>
               <TruckIcon />
-              التوصيل داخل الإمارات خلال 2–3 أيام عمل
+              <b>توصيل 2–3 أيام عمل</b>
+              داخل الإمارات
             </li>
             <li>
               <CashIcon />
-              الدفع نقداً عند الاستلام
+              <b>الدفع عند الاستلام</b>
+              نقداً لما يوصلك طلبك
+            </li>
+            <li>
+              <ReturnIcon />
+              <b>الاسترجاع</b>
+              <Link href="/policies/refund-policy">اقرأ السياسة</Link>
             </li>
           </ul>
-
-          <dl className={s.meta}>
-            {p.sku && (
-              <div>
-                <dt>SKU:</dt>
-                <dd dir="ltr">{p.sku}</dd>
-              </div>
-            )}
-            {col && (
-              <div>
-                <dt>القسم:</dt>
-                <dd>
-                  <Link href={`/collections/${encodeURIComponent(col.handle)}`}>{col.title}</Link>
-                </dd>
-              </div>
-            )}
-          </dl>
-
-          {p.html && <div className={s.desc} dangerouslySetInnerHTML={{ __html: p.html }} />}
-          <ShareLinks title={p.title} />
         </div>
       </div>
 
-      {related.length > 0 && (
-        <ProductSection
-          heading="منتجات قد تعجبك أيضاً"
-          items={related.map(toProduct)}
-        />
-      )}
+      <section className={s.details} aria-label="تفاصيل المنتج">
+        <div className={`sv-container ${s.detailsRow}`}>
+          <div className={s.facts}>
+            <h2>تفاصيل المنتج</h2>
+            <dl>
+              {p.vendor && (
+                <div>
+                  <dt>العلامة التجارية</dt>
+                  <dd>
+                    <bdi>{p.vendor}</bdi>
+                  </dd>
+                </div>
+              )}
+              {col && colHref && (
+                <div>
+                  <dt>القسم</dt>
+                  <dd>
+                    <Link href={colHref}>{col.title}</Link>
+                  </dd>
+                </div>
+              )}
+              {p.sku && (
+                <div>
+                  <dt>رمز المنتج</dt>
+                  <dd>
+                    <bdi dir="ltr">{p.sku}</bdi>
+                  </dd>
+                </div>
+              )}
+            </dl>
+            <ShareLinks title={p.title} />
+          </div>
+          {p.html && <Description html={p.html} />}
+        </div>
+      </section>
 
+      <ProductSection heading="منتجات قد تعجبك أيضاً" items={related.map(toProduct)} />
       <Reviews reviews={reviews} />
     </>
   );
 }
-
