@@ -13,7 +13,8 @@ const { DATA_URL, SHARDS, EXTERNALS } = require("./sandbox.json");
 const BASE = "/api";
 
 /* ---------------- the build, with its real file names
-   The host drops names with brackets and binary files, so build.mjs stores them escaped and as base64. The data folder is
+   The host drops names with brackets and binary files, so build.mjs stores them escaped and as base64,
+   and the smallest files together in one. The data folder is
    the one place the app may write. */
 const HOME = path.join(process.env.DATA_DIR, "app");
 const STORED = path.join(__dirname, "store");
@@ -30,6 +31,7 @@ for (const f of readdirSync(STORED, { recursive: true, withFileTypes: true })) {
   restore(name, readFileSync(from));
 }
 for (const [name, text] of Object.entries(require("./binary.json"))) restore(name, Buffer.from(text, "base64"));
+for (const [name, text] of Object.entries(require("./small.json"))) restore(name, text);
 
 process.env.NODE_ENV = "production";
 process.env.EMBEDDED_DB = "memory";

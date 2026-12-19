@@ -3,7 +3,7 @@
  * Reads the catalog from the public repository at the current commit, so push that commit first.
  */
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, globSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, globSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const out = path.resolve(process.argv[2] ?? "");
@@ -17,9 +17,11 @@ run("npx next build", { env: { ...process.env, TAPNOVA: "1", NEXT_PUBLIC_BASE_PA
 
 mkdirSync(api, { recursive: true });
 // The host takes plain file names and text only: other characters are escaped, binary files travel as base64.
-// server.js puts both back at start.
+// It also holds 500 files at most, so the many tiny server files travel together. server.js puts all of them back at start.
 const skip = /(\.map|\.nft\.json)$|^((build|cache|node_modules|diagnostics|types|standalone)\/|(trace|trace-build|turbopack|lock)$)/;
+const SMALL_BYTES = 2000;
 const binary = {};
+const small = {};
 for (const f of globSync("store/**/*", { withFileTypes: true })) {
   if (!f.isFile()) continue;
   const from = path.join(f.parentPath, f.name);
@@ -29,12 +31,17 @@ for (const f of globSync("store/**/*", { withFileTypes: true })) {
     binary[name] = readFileSync(from, "base64");
     continue;
   }
+  if (name.startsWith("server/") && statSync(from).size < SMALL_BYTES) {
+    small[name] = readFileSync(from, "utf8");
+    continue;
+  }
   if (/_x[0-9A-F]{2}_/.test(name)) throw new Error(`cannot escape ${name}`);
   const to = path.join(api, "store", name.replace(/[^\w./-]/g, (c) => `_x${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}_`));
   mkdirSync(path.dirname(to), { recursive: true });
   cpSync(from, to);
 }
 json(path.join(api, "binary.json"), binary);
+json(path.join(api, "small.json"), small);
 
 // the build writes this computer's folder into its settings
 const here = JSON.stringify(process.cwd()).slice(1, -1);
