@@ -19,6 +19,13 @@ mkdirSync(api, { recursive: true });
 const skip = /(\.map|\.nft\.json|\.woff2)$|[\\/]store[\\/](build|cache|node_modules|diagnostics|types|trace|standalone)([\\/]|-|$)/;
 cpSync("store", path.join(api, "store"), { recursive: true, filter: (f) => !skip.test(path.resolve(f)) });
 
+// the build writes this computer's folder into its settings
+const here = JSON.stringify(process.cwd()).slice(1, -1);
+for (const f of ["images-manifest.json", "required-server-files.js", "required-server-files.json"]) {
+  const file = path.join(api, "store", f);
+  if (existsSync(file)) writeFileSync(file, readFileSync(file, "utf8").replaceAll(here, "."));
+}
+
 // files of api/ are text, so the fonts travel as base64
 const media = path.join("store", "static", "media");
 const fonts = readdirSync(media).filter((f) => f.endsWith(".woff2"));
